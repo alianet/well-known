@@ -1,0 +1,260 @@
+# Alianet Well-Known
+
+`alianet/well-known` is a framework-agnostic PHP library for publishing
+well-known URIs. It requires PHP 8.3 or later within PHP 8.x
+and uses the `Alianet\WellKnown` PSR-4 namespace.
+
+
+[![Latest Version](https://img.shields.io/packagist/v/alianet/well-known)](https://packagist.org/packages/alianet/well-known)
+[![Total Downloads](https://img.shields.io/packagist/dt/alianet/well-known)](https://packagist.org/packages/alianet/well-known)
+[![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![PHP Version](https://img.shields.io/badge/PHP-%5E8.3-777BB4?logo=php&logoColor=white)](https://www.php.net/)
+
+[![Tested PHP Versions](https://img.shields.io/badge/PHP%20tested-8.3--8.6-brightgreen)](https://github.com/alianet/well-known/actions)
+[![Platforms](https://img.shields.io/badge/Platforms-Linux%20%7C%20Windows%20%7C%20macOS-blue)](https://github.com/alianet/well-known/actions)
+[![CI](https://github.com/alianet/well-known/actions/workflows/ci.yml/badge.svg)](https://github.com/alianet/well-known/actions/workflows/ci.yml)
+[![Platform Qualification](https://github.com/alianet/well-known/actions/workflows/platform-qualification.yml/badge.svg)](https://github.com/alianet/well-known/actions/workflows/platform-qualification.yml)
+
+
+![Runtime Dependencies](https://img.shields.io/badge/Runtime%20dependencies-0-brightgreen)
+![Framework Agnostic](https://img.shields.io/badge/Framework-agnostic-blue)
+
+## Installation and first document
+
+Install the library with Composer:
+
+```sh
+composer require alianet/well-known
+```
+
+Follow the [runnable Core-only quick start](docs/quick-start.md) for a complete
+example and development setup using a local source checkout.
+
+Runtime requirements are PHP ^8.3 and ext-date, ext-filter, ext-hash, ext-json,
+ext-pcre and ext-random. There are no third-party runtime libraries.
+Core does not require the separately distributed CLI or Symfony Bundle.
+The library was tested natively on Windows and macOS with PHP 8.3–8.6 using
+lowest and latest dependencies, and on Linux with PHP 8.3–8.5. Filesystem publication requires
+local locking, hardlinks and atomic replacement under trusted cooperative roots.
+Arbitrary network filesystems and unsupported Windows reparse types are outside
+the supported filesystem scope.
+It neither loads YAML nor installs web routes; adapters own trusted request mapping
+and response emission. All endpoints are disabled until explicitly enabled.
+
+Read the [supported publication profiles](docs/release-scope-0.1.0.md),
+[validation profiles](docs/validation-profiles.md), [roadmap](docs/roadmap.md)
+and [security policy](SECURITY.md). Core performs no network requests,
+cryptographic verification or trust/ownership assurance. Rendering is not proof
+of protocol interoperability or vendor acceptance.
+
+## Key features
+
+- Offline IANA registry with search, categories and application extensions.
+- Typed document authoring, validation, rendering and editor schemas.
+- Static publication plans, previews, ownership tracking and conflict checks.
+- Framework-neutral HTTP results with origin isolation and per-resource policies.
+- Strict production validation and explicit development/testing profiles.
+
+## Quick start
+
+After installing, create a disclosure contact document:
+
+```php
+<?php
+
+require __DIR__ . '/vendor/autoload.php';
+
+$document = \Alianet\WellKnown\Document\Standard::Security->provide([
+    'contact' => ['mailto:security@example.com'],
+    'expires' => (new DateTimeImmutable('+30 days'))->format('Y-m-d\TH:i:s\Z'),
+]);
+```
+
+This creates a document only. The [complete quick start](docs/quick-start.md)
+shows publication assessment, static planning and HTTP rendering with an explicit
+trusted origin. Review contacts and expiry before enabling an endpoint.
+
+## Documentation
+
+Start with [documents](docs/documents.md), [static publishing](docs/static-publishing.md)
+and [HTTP discovery](docs/http.md). See the [profile matrix](docs/release-scope-0.1.0.md),
+[public API](docs/public-api.md), [authoring schema](docs/authoring-schema.md) and
+[validation profiles](docs/validation-profiles.md) for integration contracts.
+
+## Supported Well-Known URIs
+
+<!-- BEGIN GENERATED STANDARD CATALOG -->
+
+[Browse the standard guides](docs/standards/README.md) · [Complete registry catalog](docs/registry.md)
+
+Publication is opt-in. Core levels describe catalog entries (L0), proof publication (L1), validated and rendered documents (L2), and HTTP lookups or redirects (L3). Consumer level C0 records catalog metadata for offline consumers.
+
+The registry also lists resources without a publication profile. Its `matrix` registration covers the two concrete Matrix paths below. The base path has no endpoint.
+
+OAuth and OpenID Connect discovery support static publication for root identifiers. Identifiers with path segments require an HTTP adapter.
+
+### Security and privacy
+
+| URI | Purpose | Core level | Consumer level | Publication | Authoring | Guide |
+| --- | --- | --- | --- | --- | --- | --- |
+| `/.well-known/change-password` | Password change page discovery. | L3 | C0 | Redirect | Route options | [Guide](docs/standards/change-password.md) |
+| `/.well-known/gpc.json` | Global Privacy Control declaration. | L2 | C0 | Static, Dynamic | Fields | [Guide](docs/standards/gpc.json.md) |
+| `/.well-known/security.txt` | Vulnerability disclosure contacts and policy. | L2 | C0 | Static, Dynamic | Fields | [Guide](docs/standards/security.txt.md) |
+| `/.well-known/tdmrep.json` | Text and data mining reservation rules. | L2 | C0 | Static, Dynamic | Fields | [Guide](docs/standards/tdmrep.json.md) |
+
+### Authentication and identity
+
+| URI | Purpose | Core level | Consumer level | Publication | Authoring | Guide |
+| --- | --- | --- | --- | --- | --- | --- |
+| `/.well-known/atproto-did` | AT Protocol handle to DID mapping. | L2 | C0 | Static, Dynamic | Fields | [Guide](docs/standards/atproto-did.md) |
+| `/.well-known/did.json` | Domain-level did:web identity document. | L2 | C0 | Static, Dynamic | Fields | [Guide](docs/standards/did.json.md) |
+| `/.well-known/jwks.json` | Public JSON Web Key Set at a conventional path. | L2 | C0 | Static, Dynamic | Fields | [Guide](docs/standards/jwks.json.md) |
+| `/.well-known/nostr.json` | Nostr names, public keys and relay hints with browser CORS. | L2 | C0 | Static, Dynamic | Fields | [Guide](docs/standards/nostr.json.md) |
+| `/.well-known/oauth-authorization-server` | OAuth authorization server metadata. | L2 | C0 | Static, Dynamic | Fields | [Guide](docs/standards/oauth-authorization-server.md) |
+| `/.well-known/oauth-protected-resource` | OAuth protected resource metadata. | L2 | C0 | Static, Dynamic | Fields | [Guide](docs/standards/oauth-protected-resource.md) |
+| `/.well-known/openid-configuration` | OpenID Connect provider discovery. | L2 | C0 | Static, Dynamic | Fields | [Guide](docs/standards/openid-configuration.md) |
+| `/.well-known/webauthn` | Related origins for a WebAuthn relying party ID. | L2 | C0 | Static, Dynamic | Fields | [Guide](docs/standards/webauthn.md) |
+
+### Mobile applications
+
+| URI | Purpose | Core level | Consumer level | Publication | Authoring | Guide |
+| --- | --- | --- | --- | --- | --- | --- |
+| `/.well-known/apple-app-site-association` | Apple Universal Links and other Associated Domains relationships. | L2 | C0 | Static, Dynamic | Fields | [Guide](docs/standards/apple-app-site-association.md) |
+| `/.well-known/assetlinks.json` | Digital Asset Links for Android apps and websites. | L2 | C0 | Static, Dynamic | Fields | [Guide](docs/standards/assetlinks.json.md) |
+
+### Domain verification
+
+| URI | Purpose | Core level | Consumer level | Publication | Authoring | Guide |
+| --- | --- | --- | --- | --- | --- | --- |
+| `/.well-known/apple-developer-merchantid-domain-association` | Apple Pay Web Merchant Registration API proof. | L1 | C0 | Static, Dynamic | Fields | [Guide](docs/standards/apple-developer-merchantid-domain-association.md) |
+| `/.well-known/apple-developer-merchantid-domain-association.txt` | Apple Pay merchant portal proof. | L1 | C0 | Static, Dynamic | Fields | [Guide](docs/standards/apple-developer-merchantid-domain-association.txt.md) |
+| `/.well-known/microsoft-identity-association.json` | Microsoft Entra publisher domain association. | L2 | C0 | Static, Dynamic | Fields | [Guide](docs/standards/microsoft-identity-association.json.md) |
+
+### Email and messaging
+
+| URI | Purpose | Core level | Consumer level | Publication | Authoring | Guide |
+| --- | --- | --- | --- | --- | --- | --- |
+| `/.well-known/matrix/client` | Matrix client discovery with browser CORS and OPTIONS. | L2 | C0 | Static, Dynamic | Fields | [Guide](docs/standards/matrix-client.md) |
+| `/.well-known/mta-sts.txt` | SMTP transport security policy. | L2 | C0 | Static, Dynamic | Fields | [Guide](docs/standards/mta-sts.txt.md) |
+
+### Calendars and contacts
+
+| URI | Purpose | Core level | Consumer level | Publication | Authoring | Guide |
+| --- | --- | --- | --- | --- | --- | --- |
+| `/.well-known/caldav` | CalDAV service URL discovery. | L3 | C0 | Redirect | Route options | [Guide](docs/standards/caldav.md) |
+| `/.well-known/carddav` | CardDAV service URL discovery. | L3 | C0 | Redirect | Route options | [Guide](docs/standards/carddav.md) |
+
+### Federation
+
+| URI | Purpose | Core level | Consumer level | Publication | Authoring | Guide |
+| --- | --- | --- | --- | --- | --- | --- |
+| `/.well-known/matrix/server` | Matrix federation server delegation with a 24-hour publication cache. | L2 | C0 | Static, Dynamic | Fields | [Guide](docs/standards/matrix-server.md) |
+| `/.well-known/nodeinfo` | Links to NodeInfo 2.1 server metadata. | L2 | C0 | Static, Dynamic | Fields | [Guide](docs/standards/nodeinfo.md) |
+| `/.well-known/webfinger` | Public resource descriptors looked up by URI. | L3 | C0 | Dynamic | Route options | [Guide](docs/standards/webfinger.md) |
+
+### APIs and artificial intelligence
+
+| URI | Purpose | Core level | Consumer level | Publication | Authoring | Guide |
+| --- | --- | --- | --- | --- | --- | --- |
+| `/.well-known/agent-card.json` | Agent-to-Agent discovery metadata. | L2 | C0 | Static, Dynamic | Fields | [Guide](docs/standards/agent-card.json.md) |
+| `/.well-known/api-catalog` | JSON Linkset with a catalog Link on GET and HEAD in dynamic and generated Apache/Nginx hosting. | L2 | C0 | Static, Dynamic | Fields | [Guide](docs/standards/api-catalog.md) |
+
+### Open source and funding
+
+| URI | Purpose | Core level | Consumer level | Publication | Authoring | Guide |
+| --- | --- | --- | --- | --- | --- | --- |
+| `/.well-known/funding-manifest-urls` | Links to project funding manifests. | L2 | C0 | Static, Dynamic | Fields | [Guide](docs/standards/funding-manifest-urls.md) |
+
+### Legacy and catalog-only resources
+
+| URI | Purpose | Core level | Consumer level | Publication | Authoring | Guide |
+| --- | --- | --- | --- | --- | --- | --- |
+| `/.well-known/apple-developer-domain-association.txt` | Legacy Sign in with Apple association filename. | L0 | C0 | Catalog only | — | [Guide](docs/standards/apple-developer-domain-association.txt.md) |
+
+<!-- END GENERATED STANDARD CATALOG -->
+
+## Registry
+
+The [well-known URI catalog](docs/registry.md) loads the bundled IANA snapshot
+offline. Every entry is at support level L0 (catalog metadata only).
+
+```php
+use Alianet\WellKnown\Registry\Category;
+use Alianet\WellKnown\Registry\Entry;
+use Alianet\WellKnown\Registry\Registry;
+
+$registry = Registry::default();
+$entry = $registry->get('security.txt'); // Entry or null
+$matches = $registry->search('oauth'); // Case-insensitive suffix substring
+$security = $registry->byCategory(Category::Security);
+
+$registryWithExtensions = Registry::default([
+    new Entry('example-service', Category::Discovery, ''),
+]);
+```
+
+Lookups use the exact, case-sensitive suffix. Lists are sorted by suffix.
+IANA entries keep the original status and registration metadata. Vendor and
+application extensions have a null IANA status. A duplicate suffix throws
+an exception. Categories are curated locally, with `Other` as the fallback.
+
+## Documents
+
+[Configure and render documents](docs/documents.md) with the PHP document API.
+The profile matrix lists the supported authoring profiles. Every endpoint is disabled by
+default.
+
+## Static publishing
+
+[Plan, preview and publish static files](docs/static-publishing.md) with a
+private ownership manifest and conflict checks.
+
+## HTTP discovery
+
+[Resolve and serve discovery endpoints](docs/http.md) with a framework-independent
+HTTP engine and explicit per-origin configuration.
+
+## Metadata and verification files
+
+See the [discovery and verification profiles](docs/standards/discovery.md)
+for OAuth metadata, OIDC, public JWK Sets, and other discovery resources. The
+profile matrix records the available modes and specification limits.
+
+## Configuration authoring metadata
+
+Use the [versioned authoring schema](docs/authoring-schema.md) for offline forms
+and JSON or YAML editor validation. For publication eligibility, assess the
+document with the selected origin, mode, profile and clock.
+
+## Releases
+
+Review the [changelog](CHANGELOG.md), [0.1.0 release notes](docs/release-notes/0.1.0.md).
+
+## Development
+
+```sh
+composer install
+composer qa
+composer validate --strict
+composer audit
+```
+
+`composer qa` runs strict manifest validation, PHPUnit, PHPStan, PHP_CodeSniffer
+and PHP CS Fixer in dry-run mode. Follow [CONTRIBUTING.md](CONTRIBUTING.md)
+for individual checks and the Docker workflow. See [SECURITY.md](SECURITY.md)
+for reporting security issues.
+
+The project is licensed under the [MIT License](LICENSE).
+
+Third-party material retains its original terms; see [third-party notices](THIRD-PARTY-NOTICES.md).
+
+See the [public API boundary and pre-1.0 change policy](docs/public-api.md) for
+supported integration points and compatibility guarantees.
+
+The [Core 0.1.0 feature scope](docs/release-scope-0.1.0.md) records supported profiles, exclusions and the limited Apple Pay scope.
+
+Core documentation can be checked in a standalone checkout with
+`php tools/standard-catalog.php --check --core-only`. This verifies every Core
+catalog section and guide index; it does not check adapter documentation.
+Omit `--core-only` to require and verify all three workspace checkouts.
+Markdown comparisons accept LF and CRLF; protocol and proof bytes are unchanged.

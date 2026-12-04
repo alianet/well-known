@@ -1,0 +1,74 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Alianet\WellKnown\Capability;
+
+use Alianet\WellKnown\Document\PublicationPolicy;
+use Alianet\WellKnown\Document\Standard;
+use Alianet\WellKnown\Document\ValidationIssue;
+use Alianet\WellKnown\Document\ValidationProfile;
+use Alianet\WellKnown\Http\Origin;
+use Alianet\WellKnown\Http\Route;
+
+final readonly class ResourceCapability
+{
+    public string $basePath;
+    public PathStrategy $pathStrategy;
+    public ?string $mediaType;
+    public ConsumerLevel $consumerLevel;
+
+    /**
+     * @internal Use ResourceCatalog to look up descriptors.
+     * @param 'L0'|'L1'|'L2'|'L3' $implementationLevel
+     * @param 'none'|'raw'|'basic'|'extended'|'complete-scoped' $authoringCoverage
+     * @param Route|null $httpRoute Key for the method and response policies in Route and ResponsePolicy.
+     * @param 'registered'|'registered-subpath'|'vendor'|'historical-vendor'|'implementation-convention' $classification
+     */
+    public function __construct(
+        public string $id,
+        public string $classification,
+        public ?string $registrationSuffix,
+        public string $specificationVersion,
+        public string $specificationReference,
+        public string $implementationLevel,
+        public string $authoringCoverage,
+        public ?Standard $standard,
+        public ?Route $httpRoute,
+    ) {
+        $this->basePath = $standard?->path() ?? '/.well-known/' . $id;
+        $this->pathStrategy = $standard?->pathStrategy() ?? PathStrategy::Fixed;
+        $this->mediaType = $standard?->mediaType() ?? ($httpRoute === Route::WebFinger ? Route::WEBFINGER_MEDIA_TYPE : null);
+        $this->consumerLevel = ConsumerLevel::Catalog;
+    }
+
+    /**
+     * @return list<PublicationMode> Managed Core modes. External ownership is an adapter capability.
+     * Static generation supports root identifiers for the two OAuth resources and OpenID Discovery.
+     */
+    public function publicationModes(): array
+    {
+        $modes = $this->standard === null ? [] : [PublicationMode::Static];
+        if ($this->httpRoute !== null) {
+            $modes[] = $this->httpRoute->isRedirect() ? PublicationMode::Redirect : PublicationMode::Dynamic;
+        }
+
+        return $modes;
+    }
+
+    /** @return list<string> Methods for the Core HTTP route. Static snippets implement the supported response policies. */
+    public function httpMethods(): array
+    {
+        return $this->httpRoute?->methods() ?? [];
+    }
+
+    /** Evaluate the origin policy for a managed resource after parsing the origin. */
+    public function publicationOriginIssue(
+        Origin $origin,
+        ValidationProfile $profile = ValidationProfile::Strict,
+    ): ?ValidationIssue {
+        $endpoint = $this->standard ?? $this->httpRoute;
+
+        return $endpoint === null ? null : PublicationPolicy::issue($endpoint, $origin, $profile);
+    }
+}

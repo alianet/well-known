@@ -1,0 +1,16 @@
+{
+    "registry": "https://www.iana.org/assignments/well-known-uris/",
+    "updatedOn": "2026-10-26",
+    "retrievedOn": "2026-11-30",
+    "recordCount": 107,
+    "sources": {
+        "well-known-uris.csv": {
+            "url": "https://www.iana.org/assignments/well-known-uris/well-known-uris-1.csv",
+            "sha256": "c239a4f62a03c37f1a3f9aea556280e6e7b098753c11f4f53cb6c7df4fa87750"
+        },
+        "well-known-uris.xml": {
+            "url": "https://www.iana.org/assignments/well-known-uris/well-known-uris.xml",
+            "sha256": "9f397a67b3415ebed5d58178ad0852e865c18abc17d8e5768e97b868c0c5f7f3"
+        }
+    }
+}

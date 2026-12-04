@@ -1,0 +1,1 @@
+{"applinks":{"details":[{"appIDs":["ABCDE12345.com.example.test"],"components":[{"/":"/private/*","exclude":true},{"/":"/public/*","?":{"id":"????"}}]}]},"webcredentials":{"apps":["ABCDE12345.com.example.test"]},"appclips":{"apps":["ABCDE12345.com.example.test.Clip"]}}

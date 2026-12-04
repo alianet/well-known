@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+
+set -eu
+
+script_directory=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+project_directory=$(CDPATH= cd -- "${script_directory}/.." && pwd)
+versions_file="${script_directory}/php-versions"
+version=${1:-}
+mode=${2:-}
+
+if [ "$#" -gt 2 ] || { [ "$#" -eq 2 ] && [ "${mode}" != "--install-only" ]; } \
+    || ! grep -Fxq -- "${version}" "${versions_file}"; then
+    supported_versions=$(awk 'BEGIN { separator = "" } { printf "%s%s", separator, $0; separator = ", " } END { print "" }' "${versions_file}")
+    printf 'Usage: %s <PHP version> [--install-only]\nSupported versions: %s\n' "$0" "${supported_versions}" >&2
+    exit 2
+fi
+
+safe_version=${version//./-}
+run_id="${safe_version}-$$"
+image="well-known-qa:${run_id}"
+
+cleanup() {
+    docker image rm --force "${image}" >/dev/null 2>&1 || true
+}
+trap cleanup EXIT HUP INT TERM
+
+docker build \
+    --file "${project_directory}/docker/php/Dockerfile" \
+    --build-arg "PHP_VERSION=${version}" \
+    --tag "${image}" \
+    "${project_directory}"
+
+container_args=(
+    --rm
+    --user "$(id -u):$(id -g)"
+    --mount "type=bind,source=${project_directory},target=/app"
+)
+
+if [ "${mode}" = "--install-only" ]; then
+    set -- composer install --no-interaction --prefer-dist
+else
+    set --
+fi
+
+docker run "${container_args[@]}" "${image}" "$@"

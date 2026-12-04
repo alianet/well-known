@@ -1,0 +1,596 @@
+{
+  "agent-card.json": {
+    "type": "object",
+    "properties": {
+      "name": {"type": "string", "minLength": 1},
+      "description": {"type": "string", "minLength": 1},
+      "version": {"type": "string", "minLength": 1},
+      "defaultInputModes": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1},
+      "defaultOutputModes": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1},
+      "supportedInterfaces": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "url": {"type": "string", "minLength": 1},
+            "protocolBinding": {"enum": ["JSONRPC"]},
+            "protocolVersion": {"enum": ["1.0"]}
+          },
+          "additionalProperties": false,
+          "required": ["url", "protocolBinding", "protocolVersion"]
+        },
+        "minItems": 1
+      },
+      "skills": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {"type": "string", "minLength": 1},
+            "name": {"type": "string", "minLength": 1},
+            "description": {"type": "string", "minLength": 1},
+            "tags": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1}
+          },
+          "additionalProperties": false,
+          "required": ["id", "name", "description", "tags"]
+        },
+        "minItems": 1
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "name",
+      "description",
+      "version",
+      "defaultInputModes",
+      "defaultOutputModes",
+      "supportedInterfaces",
+      "skills"
+    ]
+  },
+  "api-catalog": {
+    "type": "object",
+    "properties": {
+      "anchor": {"type": "string", "minLength": 1},
+      "urls": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1}
+    },
+    "additionalProperties": false,
+    "required": ["anchor", "urls"]
+  },
+  "apple-app-site-association": {
+    "type": "object",
+    "properties": {
+      "applinks": {
+        "type": "object",
+        "properties": {
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "components": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "/": {"type": "string", "minLength": 1},
+                      "#": {"type": "string", "minLength": 1},
+                      "comment": {"type": "string", "minLength": 1},
+                      "?": {
+                        "anyOf": [
+                          {"type": "string", "minLength": 1},
+                          {
+                            "type": "object",
+                            "additionalProperties": {"type": "string", "minLength": 1},
+                            "minProperties": 1
+                          }
+                        ]
+                      },
+                      "exclude": {"type": "boolean"},
+                      "caseSensitive": {"type": "boolean"},
+                      "percentEncoded": {"type": "boolean"}
+                    },
+                    "additionalProperties": false,
+                    "anyOf": [{"required": ["/"]}, {"required": ["?"]}, {"required": ["#"]}]
+                  },
+                  "minItems": 1
+                },
+                "appID": {"type": "string", "minLength": 1},
+                "appIDs": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1},
+                "defaults": {
+                  "type": "object",
+                  "properties": {
+                    "/": {"type": "string", "minLength": 1},
+                    "#": {"type": "string", "minLength": 1},
+                    "comment": {"type": "string", "minLength": 1},
+                    "?": {
+                      "anyOf": [
+                        {"type": "string", "minLength": 1},
+                        {
+                          "type": "object",
+                          "additionalProperties": {"type": "string", "minLength": 1},
+                          "minProperties": 1
+                        }
+                      ]
+                    },
+                    "exclude": {"type": "boolean"},
+                    "caseSensitive": {"type": "boolean"},
+                    "percentEncoded": {"type": "boolean"}
+                  },
+                  "additionalProperties": false,
+                  "minProperties": 1
+                }
+              },
+              "additionalProperties": false,
+              "required": ["components"],
+              "oneOf": [{"required": ["appID"]}, {"required": ["appIDs"]}]
+            },
+            "minItems": 1
+          },
+          "defaults": {
+            "type": "object",
+            "properties": {
+              "/": {"type": "string", "minLength": 1},
+              "#": {"type": "string", "minLength": 1},
+              "comment": {"type": "string", "minLength": 1},
+              "?": {
+                "anyOf": [
+                  {"type": "string", "minLength": 1},
+                  {
+                    "type": "object",
+                    "additionalProperties": {"type": "string", "minLength": 1},
+                    "minProperties": 1
+                  }
+                ]
+              },
+              "exclude": {"type": "boolean"},
+              "caseSensitive": {"type": "boolean"},
+              "percentEncoded": {"type": "boolean"}
+            },
+            "additionalProperties": false,
+            "minProperties": 1
+          }
+        },
+        "additionalProperties": false,
+        "required": ["details"]
+      },
+      "webcredentials": {
+        "type": "object",
+        "properties": {"apps": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1}},
+        "additionalProperties": false,
+        "required": ["apps"]
+      },
+      "appclips": {
+        "type": "object",
+        "properties": {"apps": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1}},
+        "additionalProperties": false,
+        "required": ["apps"]
+      }
+    },
+    "additionalProperties": false,
+    "anyOf": [{"required": ["applinks"]}, {"required": ["webcredentials"]}, {"required": ["appclips"]}]
+  },
+  "apple-developer-merchantid-domain-association": {
+    "type": "object",
+    "properties": {
+      "content": {
+        "type": "string",
+        "minLength": 1,
+        "writeOnly": true,
+        "x-sensitive": true,
+        "maxLength": 65536,
+        "description": "Original Apple-issued hexadecimal proof text, including surrounding whitespace. Supply the issued content directly. Core checks bytes and excludes private key material."
+      }
+    },
+    "additionalProperties": false,
+    "required": ["content"]
+  },
+  "apple-developer-merchantid-domain-association.txt": {
+    "type": "object",
+    "properties": {
+      "content": {
+        "type": "string",
+        "minLength": 1,
+        "writeOnly": true,
+        "x-sensitive": true,
+        "maxLength": 65536,
+        "description": "Original Apple-issued hexadecimal proof text, including surrounding whitespace. Supply the issued content directly. Core checks bytes and excludes private key material."
+      }
+    },
+    "additionalProperties": false,
+    "required": ["content"]
+  },
+  "assetlinks.json": {
+    "type": "object",
+    "properties": {
+      "statements": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "relation": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1},
+            "target": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "namespace": {"enum": ["android_app"]},
+                    "package_name": {"type": "string", "minLength": 1},
+                    "sha256_cert_fingerprints": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1}
+                  },
+                  "additionalProperties": false,
+                  "required": ["namespace", "package_name", "sha256_cert_fingerprints"]
+                },
+                {
+                  "type": "object",
+                  "properties": {"namespace": {"enum": ["web"]}, "site": {"type": "string", "minLength": 1}},
+                  "additionalProperties": false,
+                  "required": ["namespace", "site"]
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": ["relation", "target"]
+        },
+        "minItems": 1
+      }
+    },
+    "additionalProperties": false,
+    "required": ["statements"]
+  },
+  "atproto-did": {
+    "type": "object",
+    "properties": {"did": {"type": "string", "minLength": 1}},
+    "additionalProperties": false,
+    "required": ["did"]
+  },
+  "did.json": {
+    "type": "object",
+    "properties": {
+      "id": {"type": "string", "minLength": 1},
+      "verificationMethod": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {"type": "string", "minLength": 1},
+            "type": {"enum": ["JsonWebKey2020"]},
+            "controller": {"type": "string", "minLength": 1},
+            "publicKeyJwk": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "kty": {"enum": ["RSA"]},
+                    "n": {"type": "string", "minLength": 1},
+                    "e": {"type": "string", "minLength": 1},
+                    "kid": {"type": "string", "minLength": 1},
+                    "use": {"type": "string", "minLength": 1},
+                    "alg": {"type": "string", "minLength": 1}
+                  },
+                  "additionalProperties": false,
+                  "required": ["kty", "n", "e"]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kty": {"enum": ["EC"]},
+                    "crv": {"enum": ["P-256", "P-384", "P-521"]},
+                    "x": {"type": "string", "minLength": 1},
+                    "y": {"type": "string", "minLength": 1},
+                    "kid": {"type": "string", "minLength": 1},
+                    "use": {"type": "string", "minLength": 1},
+                    "alg": {"type": "string", "minLength": 1}
+                  },
+                  "additionalProperties": false,
+                  "required": ["kty", "crv", "x", "y"]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kty": {"enum": ["OKP"]},
+                    "crv": {"enum": ["Ed25519", "Ed448", "X25519", "X448"]},
+                    "x": {"type": "string", "minLength": 1},
+                    "kid": {"type": "string", "minLength": 1},
+                    "use": {"type": "string", "minLength": 1},
+                    "alg": {"type": "string", "minLength": 1}
+                  },
+                  "additionalProperties": false,
+                  "required": ["kty", "crv", "x"]
+                }
+              ],
+              "description": "Public JWK only. Core checks canonical base64url and rejects private and symmetric material."
+            }
+          },
+          "additionalProperties": false,
+          "required": ["id", "type", "controller", "publicKeyJwk"]
+        },
+        "minItems": 1
+      },
+      "authentication": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1},
+      "assertionMethod": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1},
+      "keyAgreement": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1},
+      "capabilityInvocation": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1},
+      "capabilityDelegation": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1}
+    },
+    "additionalProperties": false,
+    "required": ["id"]
+  },
+  "funding-manifest-urls": {
+    "type": "object",
+    "properties": {
+      "url": {"type": "string", "minLength": 1},
+      "urls": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1}
+    },
+    "additionalProperties": false,
+    "oneOf": [{"required": ["url"]}, {"required": ["urls"]}],
+    "examples": [{"url": "https://example.invalid/funding.json"}]
+  },
+  "gpc.json": {
+    "type": "object",
+    "properties": {"gpc": {"type": "boolean"}, "lastUpdate": {"type": "string", "minLength": 1}},
+    "additionalProperties": false,
+    "required": ["gpc", "lastUpdate"],
+    "examples": [{"gpc": true, "lastUpdate": "2026-01-01"}]
+  },
+  "jwks.json": {
+    "type": "object",
+    "properties": {
+      "keys": {
+        "type": "array",
+        "items": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "kty": {"enum": ["RSA"]},
+                "n": {"type": "string", "minLength": 1},
+                "e": {"type": "string", "minLength": 1},
+                "kid": {"type": "string", "minLength": 1},
+                "use": {"type": "string", "minLength": 1},
+                "alg": {"type": "string", "minLength": 1}
+              },
+              "additionalProperties": false,
+              "required": ["kty", "n", "e"]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kty": {"enum": ["EC"]},
+                "crv": {"enum": ["P-256", "P-384", "P-521"]},
+                "x": {"type": "string", "minLength": 1},
+                "y": {"type": "string", "minLength": 1},
+                "kid": {"type": "string", "minLength": 1},
+                "use": {"type": "string", "minLength": 1},
+                "alg": {"type": "string", "minLength": 1}
+              },
+              "additionalProperties": false,
+              "required": ["kty", "crv", "x", "y"]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kty": {"enum": ["OKP"]},
+                "crv": {"enum": ["Ed25519", "Ed448", "X25519", "X448"]},
+                "x": {"type": "string", "minLength": 1},
+                "kid": {"type": "string", "minLength": 1},
+                "use": {"type": "string", "minLength": 1},
+                "alg": {"type": "string", "minLength": 1}
+              },
+              "additionalProperties": false,
+              "required": ["kty", "crv", "x"]
+            }
+          ],
+          "description": "Public JWK only. Core checks canonical base64url and rejects private and symmetric material."
+        },
+        "minItems": 1
+      }
+    },
+    "additionalProperties": false,
+    "required": ["keys"]
+  },
+  "matrix/client": {
+    "type": "object",
+    "properties": {
+      "homeserver": {"type": "string", "minLength": 1},
+      "identity_server": {"type": "string", "minLength": 1}
+    },
+    "additionalProperties": false,
+    "required": ["homeserver"]
+  },
+  "matrix/server": {
+    "type": "object",
+    "properties": {"server": {"type": "string", "minLength": 1}},
+    "additionalProperties": false,
+    "required": ["server"]
+  },
+  "microsoft-identity-association.json": {
+    "type": "object",
+    "properties": {
+      "associatedApplications": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {"applicationId": {"type": "string", "minLength": 1}},
+          "additionalProperties": false,
+          "required": ["applicationId"]
+        },
+        "minItems": 1
+      }
+    },
+    "additionalProperties": false,
+    "required": ["associatedApplications"]
+  },
+  "mta-sts.txt": {
+    "type": "object",
+    "properties": {
+      "policy_mode": {"enum": ["none", "testing", "enforce"]},
+      "max_age": {"type": "integer", "minimum": 0, "maximum": 31557600},
+      "mx": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1}
+    },
+    "additionalProperties": false,
+    "required": ["policy_mode", "max_age"],
+    "if": {"properties": {"policy_mode": {"enum": ["testing", "enforce"]}}},
+    "then": {"required": ["mx"]}
+  },
+  "nodeinfo": {
+    "type": "object",
+    "properties": {"urls": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1}},
+    "additionalProperties": false,
+    "required": ["urls"]
+  },
+  "nostr.json": {
+    "type": "object",
+    "properties": {
+      "names": {
+        "anyOf": [
+          {
+            "type": "object",
+            "additionalProperties": {"type": "string", "minLength": 1, "pattern": "^[0-9a-f]{64}$"}
+          },
+          {"type": "array", "items": {"type": "string", "minLength": 1, "pattern": "^[0-9a-f]{64}$"}}
+        ],
+        "description": "Name map. Contiguous decimal keys can be supplied as a list in the PHP input shape."
+      },
+      "relays": {
+        "anyOf": [
+          {
+            "type": "object",
+            "additionalProperties": {"type": "array", "items": {"type": "string", "minLength": 1}}
+          },
+          {"type": "array", "maxItems": 0}
+        ]
+      }
+    },
+    "additionalProperties": false,
+    "required": ["names"]
+  },
+  "oauth-authorization-server": {
+    "type": "object",
+    "properties": {
+      "issuer": {"type": "string", "minLength": 1},
+      "response_types_supported": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1},
+      "authorization_endpoint": {"type": "string", "minLength": 1},
+      "token_endpoint": {"type": "string", "minLength": 1},
+      "registration_endpoint": {"type": "string", "minLength": 1},
+      "service_documentation": {"type": "string", "minLength": 1},
+      "jwks_uri": {"type": "string", "minLength": 1},
+      "op_policy_uri": {"type": "string", "minLength": 1},
+      "op_tos_uri": {"type": "string", "minLength": 1},
+      "revocation_endpoint": {"type": "string", "minLength": 1},
+      "introspection_endpoint": {"type": "string", "minLength": 1},
+      "scopes_supported": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1},
+      "grant_types_supported": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1},
+      "token_endpoint_auth_methods_supported": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1},
+      "code_challenge_methods_supported": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1},
+      "token_endpoint_auth_signing_alg_values_supported": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1},
+      "response_modes_supported": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1},
+      "ui_locales_supported": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1},
+      "revocation_endpoint_auth_methods_supported": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1},
+      "revocation_endpoint_auth_signing_alg_values_supported": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1},
+      "introspection_endpoint_auth_methods_supported": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1},
+      "introspection_endpoint_auth_signing_alg_values_supported": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1}
+    },
+    "additionalProperties": false,
+    "required": ["issuer", "response_types_supported"],
+    "description": "Authorization and token endpoints depend on grants. JWT authentication methods require signing algorithms. Core checks both rules."
+  },
+  "oauth-protected-resource": {
+    "type": "object",
+    "properties": {
+      "resource": {"type": "string", "minLength": 1},
+      "resource_name": {"type": "string", "minLength": 1},
+      "resource_documentation": {"type": "string", "minLength": 1},
+      "jwks_uri": {"type": "string", "minLength": 1},
+      "resource_policy_uri": {"type": "string", "minLength": 1},
+      "resource_tos_uri": {"type": "string", "minLength": 1},
+      "tls_client_certificate_bound_access_tokens": {"type": "boolean"},
+      "dpop_bound_access_tokens_required": {"type": "boolean"},
+      "authorization_servers": {"type": "array", "items": {"type": "string", "minLength": 1}},
+      "scopes_supported": {"type": "array", "items": {"type": "string", "minLength": 1}},
+      "resource_signing_alg_values_supported": {"type": "array", "items": {"type": "string", "minLength": 1}},
+      "authorization_details_types_supported": {"type": "array", "items": {"type": "string", "minLength": 1}},
+      "dpop_signing_alg_values_supported": {"type": "array", "items": {"type": "string", "minLength": 1}},
+      "bearer_methods_supported": {"type": "array", "items": {"enum": ["header", "body", "query"]}}
+    },
+    "additionalProperties": false,
+    "required": ["resource"]
+  },
+  "openid-configuration": {
+    "type": "object",
+    "properties": {
+      "issuer": {"type": "string", "minLength": 1},
+      "authorization_endpoint": {"type": "string", "minLength": 1},
+      "jwks_uri": {"type": "string", "minLength": 1},
+      "response_types_supported": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1},
+      "subject_types_supported": {"type": "array", "items": {"enum": ["public", "pairwise"]}, "minItems": 1},
+      "id_token_signing_alg_values_supported": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1},
+      "token_endpoint": {"type": "string", "minLength": 1},
+      "registration_endpoint": {"type": "string", "minLength": 1},
+      "service_documentation": {"type": "string", "minLength": 1},
+      "userinfo_endpoint": {"type": "string", "minLength": 1},
+      "scopes_supported": {"type": "array", "items": {"type": "string", "minLength": 1}},
+      "grant_types_supported": {"type": "array", "items": {"type": "string", "minLength": 1}},
+      "token_endpoint_auth_methods_supported": {"type": "array", "items": {"type": "string", "minLength": 1}},
+      "code_challenge_methods_supported": {"type": "array", "items": {"type": "string", "minLength": 1}},
+      "token_endpoint_auth_signing_alg_values_supported": {"type": "array", "items": {"type": "string", "minLength": 1}},
+      "claims_supported": {"type": "array", "items": {"type": "string", "minLength": 1}}
+    },
+    "additionalProperties": false,
+    "required": [
+      "issuer",
+      "authorization_endpoint",
+      "jwks_uri",
+      "response_types_supported",
+      "subject_types_supported",
+      "id_token_signing_alg_values_supported"
+    ],
+    "description": "Core requires a token endpoint except for supported implicit-only metadata and requires RS256 support."
+  },
+  "security.txt": {
+    "type": "object",
+    "properties": {
+      "contact": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1},
+      "expires": {
+        "type": "string",
+        "minLength": 1,
+        "description": "RFC 3339 expiration evaluated against the current time by Core."
+      },
+      "acknowledgments": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1},
+      "canonical": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1},
+      "encryption": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1},
+      "hiring": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1},
+      "policy": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1},
+      "preferred_languages": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1}
+    },
+    "additionalProperties": false,
+    "required": ["contact", "expires"]
+  },
+  "tdmrep.json": {
+    "type": "object",
+    "properties": {
+      "rules": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "location": {"type": "string", "minLength": 1},
+            "tdm-reservation": {"enum": [0, 1]},
+            "tdm-policy": {"type": "string", "minLength": 1}
+          },
+          "additionalProperties": false,
+          "required": ["location", "tdm-reservation"]
+        }
+      }
+    },
+    "additionalProperties": false,
+    "required": ["rules"]
+  },
+  "webauthn": {
+    "type": "object",
+    "properties": {"origins": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1}},
+    "additionalProperties": false,
+    "required": ["origins"]
+  }
+}

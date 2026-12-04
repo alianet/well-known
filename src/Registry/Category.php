@@ -1,0 +1,26 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Alianet\WellKnown\Registry;
+
+enum Category: string
+{
+    case Discovery = 'discovery';
+    case Identity = 'identity';
+    case Mail = 'mail';
+    case Security = 'security';
+    case Other = 'other';
+
+    public static function forSuffix(string $suffix): self
+    {
+        return match ($suffix) {
+            'agent-card.json', 'api-catalog', 'host-meta', 'host-meta.json', 'nodeinfo', 'webfinger' => self::Discovery,
+            'assetlinks.json', 'did.json', 'did-configuration.json', 'oauth-authorization-server',
+            'oauth-protected-resource', 'openid-configuration', 'openid-federation', 'webauthn' => self::Identity,
+            'jmap', 'mta-sts.txt' => self::Mail,
+            'acme-challenge', 'csaf', 'csaf-aggregator', 'pki-validation', 'sbom', 'security.txt' => self::Security,
+            default => self::Other,
+        };
+    }
+}

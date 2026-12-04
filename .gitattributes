@@ -1,0 +1,33 @@
+/resources/iana/*.csv -text
+/resources/iana/*.xml -text
+/resources/iana/*.json text eol=lf
+/docs/registry.md text eol=lf
+
+# Preserve exact M2 rendering fixture bytes on every platform.
+tests/Fixtures/documents/*.expected -text
+
+# Source and editorial text; never apply this to protocol/proof fixtures.
+*.php text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+
+# Keep source archives aligned with Composer distribution exclusions.
+/.github export-ignore
+/docker export-ignore
+/docs/progress export-ignore
+/tests export-ignore
+/tools export-ignore
+/vendor export-ignore
+/.dockerignore export-ignore
+/.gitattributes export-ignore
+/.gitignore export-ignore
+/.php-cs-fixer.cache export-ignore
+/.php-cs-fixer.dist.php export-ignore
+/.phpstan-cache export-ignore
+/.phpunit.cache export-ignore
+/composer.lock export-ignore
+/phpcs.xml.dist export-ignore
+/phpstan.neon.dist export-ignore
+/phpunit.xml.dist export-ignore
+/.idea export-ignore

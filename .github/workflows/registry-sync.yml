@@ -1,0 +1,104 @@
+name: IANA registry synchronization
+
+on:
+  schedule:
+    - cron: '23 6 * * 1'
+  workflow_dispatch:
+
+concurrency:
+  group: iana-registry-sync
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    outputs:
+      patch: ${{ steps.candidate.outputs.patch }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Fetch official snapshots
+        id: fetch
+        run: |
+          set -euo pipefail
+          source=https://www.iana.org/assignments/well-known-uris
+          snapshots=$(mktemp -d)
+          curl -fsS --proto '=https' --max-time 60 --max-filesize 1000000 \
+            "$source/well-known-uris-1.csv" -o "$snapshots/well-known-uris.csv"
+          curl -fsS --proto '=https' --max-time 60 --max-filesize 1000000 \
+            "$source/well-known-uris.xml" -o "$snapshots/well-known-uris.xml"
+          if cmp -s "$snapshots/well-known-uris.csv" resources/iana/well-known-uris.csv &&
+             cmp -s "$snapshots/well-known-uris.xml" resources/iana/well-known-uris.xml; then
+            exit 0
+          fi
+          cp "$snapshots"/well-known-uris.* resources/iana/
+          echo 'changed=true' >> "$GITHUB_OUTPUT"
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0 (v2)
+        if: steps.fetch.outputs.changed == 'true'
+        with:
+          php-version: '8.3'
+          extensions: dom, mbstring, simplexml, tokenizer, xml, xmlwriter
+          coverage: none
+          tools: composer:v2
+      - name: Verify and generate candidate
+        if: steps.fetch.outputs.changed == 'true'
+        run: |
+          composer install --no-interaction --prefer-dist
+          php tools/registry-snapshot.php "$(date -u +%F)"
+          php tools/registry-snapshot.php --check
+          composer qa
+      - name: Export allowlisted candidate patch
+        id: candidate
+        if: steps.fetch.outputs.changed == 'true'
+        run: |
+          set -euo pipefail
+          git diff --binary -- resources/iana docs/registry.md > /tmp/candidate.patch
+          test "$(wc -c < /tmp/candidate.patch)" -le 200000
+          echo "patch=$(base64 -w0 /tmp/candidate.patch)" >> "$GITHUB_OUTPUT"
+
+  review-pr:
+    needs: sync
+    if: needs.sync.outputs.patch != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Open review pull request
+        env:
+          CANDIDATE_PATCH: ${{ needs.sync.outputs.patch }}
+          GH_TOKEN: ${{ github.token }}
+          BASE_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+          printf '%s' "$CANDIDATE_PATCH" | base64 --decode > /tmp/candidate.patch
+          test "$(wc -c < /tmp/candidate.patch)" -le 200000
+          git apply --check --include=resources/iana/well-known-uris.csv --include=resources/iana/well-known-uris.xml --include=resources/iana/provenance.json --include=docs/registry.md /tmp/candidate.patch
+          git apply --include=resources/iana/well-known-uris.csv --include=resources/iana/well-known-uris.xml --include=resources/iana/provenance.json --include=docs/registry.md /tmp/candidate.patch
+          digest=$(sha256sum /tmp/candidate.patch | cut -c1-16)
+          branch="iana-sync/$digest"
+          open_prs=$(gh pr list --state open --head "$branch" --json number --jq length)
+          if [[ "$open_prs" != 0 ]]; then
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c "$branch"
+          git add -- resources/iana/well-known-uris.csv resources/iana/well-known-uris.xml resources/iana/provenance.json docs/registry.md
+          git -c core.hooksPath=/dev/null commit -m 'Update IANA Well-Known URI snapshot'
+          gh auth setup-git
+          remote_branch=$(git ls-remote --heads origin "refs/heads/$branch")
+          if [[ -z "$remote_branch" ]]; then
+            git push origin "HEAD:refs/heads/$branch"
+          fi
+          gh pr create --base "$BASE_BRANCH" --head "$branch" \
+            --title 'Update IANA Well-Known URI snapshot' \
+            --body 'CSV/XML consistency is not independent source authentication. Human review of source, catalog and provenance diffs is required before merging.'

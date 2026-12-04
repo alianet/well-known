@@ -1,0 +1,111 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Alianet\WellKnown\Tests;
+
+use Alianet\WellKnown\Capability\ConsumerLevel;
+use Alianet\WellKnown\Capability\PathStrategy;
+use Alianet\WellKnown\Capability\PublicationMode;
+use Alianet\WellKnown\Capability\ResourceCatalog;
+use Alianet\WellKnown\Document\Configuration;
+use Alianet\WellKnown\Document\Severity;
+use Alianet\WellKnown\Document\Standard;
+use Alianet\WellKnown\Document\ValidationProfile;
+use Alianet\WellKnown\Http\Origin;
+use Alianet\WellKnown\Http\Route;
+use Alianet\WellKnown\Registry\Registry;
+use InvalidArgumentException;
+use PHPUnit\Framework\TestCase;
+
+final class ResourceCatalogTest extends TestCase
+{
+    private const string HISTORICAL = 'apple-developer-domain-association.txt';
+
+    public function testCatalogCoversEveryConcreteEndpointInStableOrder(): void
+    {
+        $all = ResourceCatalog::all();
+        $expected = array_unique([
+            ...array_column(Standard::cases(), 'value'),
+            ...array_column(Route::cases(), 'value'),
+            self::HISTORICAL,
+        ]);
+        sort($expected, \SORT_STRING);
+        self::assertCount(28, $all);
+        self::assertSame($expected, array_column($all, 'id'));
+        self::assertSame(Standard::cases(), ResourceCatalog::staticDocuments());
+
+        $registry = Registry::default();
+        foreach ($all as $capability) {
+            $id = $capability->id;
+            $standard = Standard::tryFrom($id);
+            $route = Route::tryFrom($id);
+            self::assertSame($standard, $capability->standard);
+            self::assertSame($route, $capability->httpRoute);
+            self::assertSame($route?->methods() ?? [], $capability->httpMethods());
+            self::assertSame(ConsumerLevel::Catalog, $capability->consumerLevel);
+            self::assertSame($standard?->path() ?? '/.well-known/' . $id, $capability->basePath);
+            self::assertSame($standard?->mediaType() ?? ($route === Route::WebFinger ? 'application/jrd+json' : null), $capability->mediaType);
+            $modes = $standard === null ? [] : [PublicationMode::Static];
+            if ($route !== null) {
+                $modes[] = $route->isRedirect() ? PublicationMode::Redirect : PublicationMode::Dynamic;
+            }
+
+            self::assertSame($modes, $capability->publicationModes());
+            if ($capability->registrationSuffix !== null) {
+                self::assertNotNull($registry->get($capability->registrationSuffix)?->status);
+            } else {
+                self::assertNull($registry->get($id)?->status);
+            }
+        }
+    }
+
+    public function testNamespaceLookupIsExactAndHistoricalEntryCannotPublish(): void
+    {
+        $registry = Registry::default();
+        self::assertNotNull($registry->get('matrix')?->status);
+        self::assertNull(ResourceCatalog::get('matrix'));
+        foreach (['matrix/client', 'matrix/server'] as $id) {
+            self::assertNull($registry->get($id));
+            self::assertSame('matrix', ResourceCatalog::get($id)?->registrationSuffix);
+        }
+
+        self::assertNull($registry->get('jwks.json'));
+        self::assertSame('implementation-convention', ResourceCatalog::get('jwks.json')?->classification);
+        foreach (['apple-developer-merchantid-domain-association', 'apple-developer-merchantid-domain-association.txt'] as $id) {
+            $proof = ResourceCatalog::get($id);
+            self::assertNotNull($proof);
+            self::assertSame('L1', $proof->implementationLevel);
+            self::assertSame('raw', $proof->authoringCoverage);
+            self::assertNull($proof->registrationSuffix);
+        }
+
+        self::assertNotNull($registry->get(self::HISTORICAL));
+        $historical = ResourceCatalog::get(self::HISTORICAL);
+        self::assertNotNull($historical);
+        self::assertSame('L0', $historical->implementationLevel);
+        self::assertSame([], $historical->publicationModes());
+        self::assertNull(ResourceCatalog::get('Security.txt'));
+        self::assertNull(ResourceCatalog::get('/.well-known/security.txt'));
+        self::assertNull(ResourceCatalog::get('missing'));
+        self::assertSame([], Configuration::fromArray(['endpoints' => ['security.txt' => []]])->documents);
+
+        $this->expectException(InvalidArgumentException::class);
+        Configuration::fromArray(['endpoints' => [self::HISTORICAL => ['enabled' => true]]]);
+    }
+
+    public function testDescriptorLinksToPathAndOriginPolicies(): void
+    {
+        self::assertSame(PathStrategy::Fixed, ResourceCatalog::get('matrix/client')?->pathStrategy);
+        self::assertSame(PathStrategy::WellKnownBeforeIdentifierPath, ResourceCatalog::get('oauth-authorization-server')?->pathStrategy);
+        self::assertSame(PathStrategy::WellKnownBeforeIdentifierPath, ResourceCatalog::get('oauth-protected-resource')?->pathStrategy);
+        self::assertSame(PathStrategy::WellKnownAfterIdentifierPath, ResourceCatalog::get('openid-configuration')?->pathStrategy);
+
+        $origin = Origin::fromString('http://localhost:8080');
+        $security = ResourceCatalog::get('security.txt');
+        self::assertNotNull($security);
+        self::assertSame(Severity::Error, $security->publicationOriginIssue($origin)?->severity);
+        self::assertSame(Severity::Warning, $security->publicationOriginIssue($origin, ValidationProfile::Development)?->severity);
+        self::assertSame(Severity::Warning, $security->publicationOriginIssue($origin, ValidationProfile::Testing)?->severity);
+    }
+}

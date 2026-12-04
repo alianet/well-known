@@ -1,0 +1,60 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Alianet\WellKnown\Document;
+
+use InvalidArgumentException;
+
+final readonly class Configuration
+{
+    /** @param array<string, Document> $documents */
+    private function __construct(public array $documents) {}
+
+    /** @param array<array-key, mixed> $config */
+    public static function fromArray(array $config): self
+    {
+        if (array_diff_key($config, ['endpoints' => true]) !== []) {
+            throw new InvalidArgumentException('Unknown configuration key.');
+        }
+
+        $endpoints = \array_key_exists('endpoints', $config) ? $config['endpoints'] : [];
+        if (!\is_array($endpoints)) {
+            throw new InvalidArgumentException('Endpoints must be an associative array.');
+        }
+
+        $documents = [];
+        foreach ($endpoints as $id => $settings) {
+            $document = self::enabledDocument($id, $settings);
+            if ($document === null) {
+                continue;
+            }
+
+            $documents[$document->endpoint] = $document;
+        }
+
+        ksort($documents);
+        return new self($documents);
+    }
+
+    private static function enabledDocument(int|string $id, mixed $settings): ?Document
+    {
+        $standard = \is_string($id) ? Standard::tryFrom($id) : null;
+        if ($standard === null || !\is_array($settings)) {
+            throw new InvalidArgumentException('Expected a supported endpoint mapped to its configuration.');
+        }
+
+        $enabled = \array_key_exists('enabled', $settings) ? $settings['enabled'] : false;
+        $mode = \array_key_exists('mode', $settings) ? $settings['mode'] : 'static';
+        if (!\is_bool($enabled) || $mode !== 'static') {
+            throw new InvalidArgumentException('Expected a boolean enabled flag and static mode.');
+        }
+
+        if (!$enabled) {
+            return null;
+        }
+
+        unset($settings['enabled'], $settings['mode']);
+        return $standard->provide($settings);
+    }
+}

@@ -1,0 +1,59 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project follows [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+## [0.1.0] - 2026-12-04
+
+First public release of Alianet Well-Known.
+
+### Added
+
+- Framework-independent PHP library for working with well-known URIs.
+- Offline IANA Well-Known URI registry containing 107 registered entries and six separately maintained vendor/convention additions (113 default registry entries).
+- Resource capability catalog with 28 entries: 23 document profiles, four route-only profiles and one historical catalog-only entry.
+- Registry lookup, searching, categorization and application-defined extensions.
+- Document configuration, validation and rendering.
+- Machine-readable authoring schema.
+- Static publication planning and filesystem generation.
+- Dry-run support, conflict detection and ownership tracking.
+- Framework-neutral HTTP endpoint resolution.
+- Origin-aware endpoint configuration and publication assessment.
+- HTTP response policies, including content types, cache headers, CORS and HEAD handling.
+- Strict, development and testing validation profiles.
+- Support for documented publication profiles including security.txt, WebFinger, OpenID Connect discovery, OAuth metadata, MTA-STS, WebAuthn, Matrix, Nostr, Apple Associated Domains and Android Digital Asset Links.
+- Individual documentation and configuration examples for supported standards.
+- Offline IANA registry verification and synchronization tooling.
+
+### Security characteristics
+
+- All managed endpoints are disabled by default.
+- Strict validation is enabled by default.
+- No network requests are performed by the Core library.
+- No third-party runtime libraries are required.
+- Static publication includes ownership tracking, filesystem conflict detection and protection of unmanaged files.
+- Private state must be stored outside the public document root.
+- Public key document validation rejects supported private key material.
+- Explicit security boundaries and operator responsibilities are documented.
+
+### Compatibility
+
+- PHP 8.3 and later within the PHP 8.x series.
+- Framework-independent runtime.
+- Native Windows and macOS qualification across PHP 8.3–8.6.
+- Linux qualification across PHP 8.3–8.5.
+- Composer PSR-4 autoloading.
+
+### Limitations
+
+- Publication support covers documented standard profiles rather than complete protocol implementations.
+- Remote resource inspection, network discovery, cryptographic trust verification and vendor acceptance verification are outside the Core scope.
+- Framework integrations are distributed separately.
+- Static filesystem publication requires trusted, cooperative local filesystem roots.
+
+See the [release notes](docs/release-notes/0.1.0.md) and
+[supported profiles](docs/release-scope-0.1.0.md) for additional information.

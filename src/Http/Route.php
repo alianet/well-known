@@ -1,0 +1,64 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Alianet\WellKnown\Http;
+
+enum Route: string
+{
+    case ChangePassword = 'change-password';
+    case CalDav = 'caldav';
+    case CardDav = 'carddav';
+    case WebFinger = 'webfinger';
+    case MatrixClient = 'matrix/client';
+    case MatrixServer = 'matrix/server';
+
+    case OAuthServer = 'oauth-authorization-server';
+    case OAuthResource = 'oauth-protected-resource';
+    case OpenId = 'openid-configuration';
+    case Jwks = 'jwks.json';
+    case WebAuthn = 'webauthn';
+    case AgentCard = 'agent-card.json';
+    case ApiCatalog = 'api-catalog';
+    case AssetLinks = 'assetlinks.json';
+    case Gpc = 'gpc.json';
+    case Security = 'security.txt';
+    case MtaSts = 'mta-sts.txt';
+    case Funding = 'funding-manifest-urls';
+    case NodeInfo = 'nodeinfo';
+    case DidWeb = 'did.json';
+    case Nostr = 'nostr.json';
+    case Atproto = 'atproto-did';
+    case AppleAssociation = 'apple-app-site-association';
+    case AppleMerchant = 'apple-developer-merchantid-domain-association';
+    case AppleMerchantTxt = 'apple-developer-merchantid-domain-association.txt';
+    case TdmRep = 'tdmrep.json';
+    case Microsoft = 'microsoft-identity-association.json';
+
+    public const string WEBFINGER_MEDIA_TYPE = 'application/jrd+json';
+
+    public static function match(string $path): ?self
+    {
+        $prefix = '/.well-known/';
+
+        return str_starts_with($path, $prefix) ? self::tryFrom(substr($path, \strlen($prefix))) : null;
+    }
+
+    /** @return non-empty-list<string> */
+    public function methods(): array
+    {
+        return match ($this) {
+            self::CalDav, self::CardDav => ['GET', 'HEAD', 'OPTIONS', 'PROPFIND'],
+            self::MatrixClient => ['GET', 'HEAD', 'OPTIONS'],
+            default => ['GET', 'HEAD'],
+        };
+    }
+
+    public function isRedirect(): bool
+    {
+        return match ($this) {
+            self::ChangePassword, self::CalDav, self::CardDav => true,
+            default => false,
+        };
+    }
+}
