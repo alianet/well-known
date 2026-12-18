@@ -14,4 +14,4 @@ RUN apt-get update \
 ENV HOME=/tmp COMPOSER_HOME=/tmp/composer
 WORKDIR /app
 
-CMD ["sh", "-ec", "rm composer.lock && composer install --no-interaction --prefer-dist && composer qa"]
+CMD ["sh", "-ec", "rm -f composer.lock && composer install --no-interaction --prefer-dist && composer qa"]
