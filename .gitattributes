@@ -3,7 +3,7 @@
 /resources/iana/*.json text eol=lf
 /docs/registry.md text eol=lf
 
-# Preserve exact M2 rendering fixture bytes on every platform.
+# Preserve exact rendering fixture bytes on every platform.
 tests/Fixtures/documents/*.expected -text
 
 # Source and editorial text; never apply this to protocol/proof fixtures.
