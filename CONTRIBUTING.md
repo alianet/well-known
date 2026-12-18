@@ -52,9 +52,9 @@ the vendor catalog as part of the reviewed change to resolve the collision.
 
 ## Standard documentation catalog
 
-From the Core repository, with Composer dependencies installed and the CLI
-and Bundle checked out as sibling directories, regenerate the README
-catalog sections and the three guide indexes.
+From the Core repository, with Composer dependencies installed, regenerate
+the README catalog section and the standard guide index. The tool reads and
+writes files only within this repository.
 
 ```sh
 php tools/standard-catalog.php
@@ -63,8 +63,7 @@ php tools/standard-catalog.php --check
 
 Update the tool's editorial group and description when adding a resource.
 The tool discovers publication modes from Core's document and route
-definitions and checks that each package has the corresponding guide.
-Review the adapter guides when their configuration or command support changes.
+definitions and checks that Core has the corresponding guide.
 
 ## Contributions and compatibility
 
@@ -74,8 +73,6 @@ supported specification profiles and exclusions. Include positive, negative and
 security regressions where behavior changes. Run `composer validate --strict`
 and the affected checks before proposing a pull request.
 
-For a standalone Core checkout, verify the generated guide catalog with
-`php tools/standard-catalog.php --check --core-only`.
 Contributions to owner-controlled code are under the [MIT License](LICENSE);
 preserve attribution and [third-party notices](THIRD-PARTY-NOTICES.md).
 Report vulnerabilities through the private channel in [SECURITY.md](SECURITY.md).

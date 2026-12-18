@@ -254,7 +254,6 @@ supported integration points and compatibility guarantees.
 The [Core 0.1.0 feature scope](docs/release-scope-0.1.0.md) records supported profiles, exclusions and the limited Apple Pay scope.
 
 Core documentation can be checked in a standalone checkout with
-`php tools/standard-catalog.php --check --core-only`. This verifies every Core
-catalog section and guide index; it does not check adapter documentation.
-Omit `--core-only` to require and verify all three workspace checkouts.
+`php tools/standard-catalog.php --check`. This verifies the Core catalog
+section and guide index using only this repository.
 Markdown comparisons accept LF and CRLF; protocol and proof bytes are unchanged.

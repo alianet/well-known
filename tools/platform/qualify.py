@@ -95,7 +95,7 @@ if acquisition == 0:
                              '--log-junit', str(evidence / 'filesystem.junit.xml'), '--display-skipped',
                              '--display-warnings', '--display-phpunit-deprecations', '--fail-on-warning'])
     run('registry', ['php', 'tools/registry-snapshot.php', '--check'])
-    run('catalog', ['php', 'tools/standard-catalog.php', '--check', '--core-only'])
+    run('catalog', ['php', 'tools/standard-catalog.php', '--check'])
     run('native-controls', ['php', 'tools/platform/controls.php', 'vendor/autoload.php'])
 (evidence / 'sha256.json').write_text(json.dumps({
     str(path.relative_to(evidence)): hashlib.sha256(path.read_bytes()).hexdigest()
