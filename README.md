@@ -34,7 +34,7 @@ Runtime requirements are PHP ^8.3 and ext-date, ext-filter, ext-hash, ext-json,
 ext-pcre and ext-random. There are no third-party runtime libraries.
 Core does not require the separately distributed CLI or Symfony Bundle.
 The library was tested natively on Windows and macOS with PHP 8.3–8.6 using
-lowest and latest dependencies, and on Linux with PHP 8.3–8.5. Filesystem publication requires
+lowest and latest dependencies, and on Linux with PHP 8.3–8.6. Filesystem publication requires
 local locking, hardlinks and atomic replacement under trusted cooperative roots.
 Arbitrary network filesystems and unsupported Windows reparse types are outside
 the supported filesystem scope.
@@ -228,7 +228,7 @@ document with the selected origin, mode, profile and clock.
 
 ## Releases
 
-Review the [changelog](CHANGELOG.md), [0.1.0 release notes](docs/release-notes/0.1.0.md).
+Review the [changelog](CHANGELOG.md) and the [0.1.0 release notes](docs/release-notes/0.1.0.md).
 
 ## Development
 

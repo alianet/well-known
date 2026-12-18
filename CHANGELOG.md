@@ -45,7 +45,7 @@ First public release of Alianet Well-Known.
 - PHP 8.3 and later within the PHP 8.x series.
 - Framework-independent runtime.
 - Native Windows and macOS qualification across PHP 8.3–8.6.
-- Linux qualification across PHP 8.3–8.5.
+- Linux qualification across PHP 8.3–8.6.
 - Composer PSR-4 autoloading.
 
 ### Limitations
