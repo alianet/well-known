@@ -20,9 +20,24 @@ jobs:
         with:
           php-version: ${{ matrix.php }}
           extensions: dom, mbstring, simplexml, tokenizer, xml, xmlwriter
-          coverage: none
+          coverage: ${{ matrix.php == '8.3' && 'pcov' || 'none' }}
           tools: composer:v2
       - run: composer install --no-interaction --prefer-dist
       - run: composer qa
       - run: php tools/registry-snapshot.php --check
       - run: composer audit --locked --no-interaction
+      - name: Generate coverage report
+        if: ${{ matrix.php == '8.3' }}
+        run: vendor/bin/phpunit --coverage-clover coverage.xml
+      - name: Upload coverage to Codecov
+        if: >-
+          ${{ matrix.php == '8.3'
+              && github.actor != 'dependabot[bot]'
+              && (github.event_name != 'pull_request'
+                  || github.event.pull_request.head.repo.full_name == github.repository) }}
+        uses: codecov/codecov-action@4481f553995cc5011b158ce191746ac1a1d0f815 # v5.5.3
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          files: ./coverage.xml
+          disable_search: true
+          fail_ci_if_error: true

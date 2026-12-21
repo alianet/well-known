@@ -244,6 +244,10 @@ and PHP CS Fixer in dry-run mode. Follow [CONTRIBUTING.md](CONTRIBUTING.md)
 for individual checks and the Docker workflow. See [SECURITY.md](SECURITY.md)
 for reporting security issues.
 
+CI generates Clover coverage with PCOV on PHP 8.3.
+It uploads the report to Codecov using the `CODECOV_TOKEN` Actions secret.
+Uploads are skipped for fork pull requests and Dependabot runs; upload errors fail CI.
+
 The project is licensed under the [MIT License](LICENSE).
 
 Third-party material retains its original terms; see [third-party notices](THIRD-PARTY-NOTICES.md).
