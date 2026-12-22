@@ -167,7 +167,7 @@ final class AuthoringSchema
         $standard = $resource->standard;
         $status = match (true) {
             $standard !== null => 'document',
-            $resource->httpRoute !== null => 'adapter-options',
+            $resource->publicationModes() !== [] => 'adapter-options',
             default => 'catalog-only',
         };
 

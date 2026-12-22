@@ -8,6 +8,7 @@ use Alianet\WellKnown\Document\PublicationPolicy;
 use Alianet\WellKnown\Document\Standard;
 use Alianet\WellKnown\Document\ValidationIssue;
 use Alianet\WellKnown\Document\ValidationProfile;
+use Alianet\WellKnown\Http\AcmeChallenge;
 use Alianet\WellKnown\Http\Origin;
 use Alianet\WellKnown\Http\Route;
 use Alianet\WellKnown\Registry\Registry;
@@ -39,10 +40,17 @@ final readonly class ResourceCapability
         public ?Route $httpRoute,
         public ?HandlingKind $handlingKind = null,
     ) {
+        $this->consumerLevel = ConsumerLevel::Catalog;
+        if ($id === AcmeChallenge::ID) {
+            $this->basePath = AcmeChallenge::path()->template;
+            $this->pathStrategy = PathStrategy::Template;
+            $this->mediaType = AcmeChallenge::MEDIA_TYPE;
+
+            return;
+        }
         $this->basePath = $standard?->path() ?? '/.well-known/' . $id;
         $this->pathStrategy = $standard?->pathStrategy() ?? PathStrategy::Fixed;
-        $this->mediaType = $standard?->mediaType() ?? ($httpRoute === Route::WebFinger ? Route::WEBFINGER_MEDIA_TYPE : null);
-        $this->consumerLevel = ConsumerLevel::Catalog;
+        $this->mediaType = $httpRoute === Route::WebFinger ? Route::WEBFINGER_MEDIA_TYPE : $standard?->mediaType();
     }
 
     public function isWithdrawn(Registry $registry): bool
@@ -59,6 +67,9 @@ final readonly class ResourceCapability
      */
     public function publicationModes(): array
     {
+        if ($this->id === AcmeChallenge::ID) {
+            return [PublicationMode::Dynamic, PublicationMode::Redirect];
+        }
         $modes = $this->standard === null ? [] : [PublicationMode::Static];
         if ($this->httpRoute !== null) {
             $modes[] = $this->httpRoute->isRedirect() ? PublicationMode::Redirect : PublicationMode::Dynamic;
@@ -70,7 +81,7 @@ final readonly class ResourceCapability
     /** @return list<string> Methods for the Core HTTP route. Static snippets implement the supported response policies. */
     public function httpMethods(): array
     {
-        return $this->httpRoute?->methods() ?? [];
+        return $this->id === AcmeChallenge::ID ? AcmeChallenge::METHODS : ($this->httpRoute?->methods() ?? []);
     }
 
     /** Evaluate the origin policy for a managed resource after parsing the origin. */

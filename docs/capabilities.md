@@ -15,7 +15,7 @@ $modes = $jwks?->publicationModes(); // Static and Dynamic
 $methods = $jwks?->httpMethods(); // GET and HEAD
 ```
 
-Lookups are case-sensitive. `ResourceCatalog::all()` lists descriptors in concrete ID order. `get()` returns null for unknown IDs, including registry-only entries such as `matrix`. `basePath` is the root path. For path-bearing OAuth or OpenID discovery, use the linked `Standard::publicationPath()` with the document, configured origin and validation profile. The capability's managed modes describe the available workflows. Static generation supports root identifiers for these protocols.
+Lookups are case-sensitive. `ResourceCatalog::all()` lists descriptors in concrete ID order. `get()` returns null for unknown IDs, including registry-only entries such as `matrix`. For `PathStrategy::Template`, `basePath` contains the service template, as in [ACME HTTP-01](standards/acme-challenge.md). Otherwise `basePath` is the root path. For path-bearing OAuth or OpenID discovery, use the linked `Standard::publicationPath()` with the document, configured origin and validation profile. The capability's managed modes describe the available workflows. Static generation supports root identifiers for these protocols.
 
 For an origin-only policy check, pass a parsed `Origin` to `publicationOriginIssue()`. A null result means the origin policy produced no issue. Check the managed modes first, since the historical L0 record has no publication policy. Use [publication assessment](publication-assessment.md) to check a document or route for a specific mode. See the [validation profiles](validation-profiles.md) and [authority and compatibility decision](adr/0002-resource-capabilities.md).
 

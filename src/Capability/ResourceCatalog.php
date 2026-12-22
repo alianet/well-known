@@ -6,12 +6,19 @@ namespace Alianet\WellKnown\Capability;
 
 use Alianet\WellKnown\Document\Definitions;
 use Alianet\WellKnown\Document\Standard;
+use Alianet\WellKnown\Http\AcmeChallenge;
 use Alianet\WellKnown\Http\Route;
 
 final class ResourceCatalog
 {
     // Classification, IANA suffix, specification version and URL, and authoring scope by concrete ID.
     private const array NON_DOCUMENTS = [
+        AcmeChallenge::ID => [
+            'registered', AcmeChallenge::ID,
+            'RFC 8555 §§8.1, 8.3',
+            'https://www.rfc-editor.org/rfc/rfc8555.html#section-8.3',
+            'basic',
+        ],
         'apple-developer-domain-association.txt' => [
             'historical-vendor', null,
             'Apple Sign in with Apple account help, living',
@@ -65,11 +72,11 @@ final class ResourceCatalog
             $registration,
             $version,
             $reference,
-            $route === null ? 'L0' : 'L3',
+            $route === null && $id !== AcmeChallenge::ID ? 'L0' : 'L3',
             $authoring,
             null,
             $route,
-            $route === null ? null : HandlingKind::Route,
+            $id === AcmeChallenge::ID ? HandlingKind::Service : ($route === null ? null : HandlingKind::Route),
         );
     }
 

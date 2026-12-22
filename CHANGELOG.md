@@ -7,6 +7,10 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- Serve ACME HTTP-01 from an origin-scoped store or delegate to a fixed origin.
+
 ### Fixed
 
 - Reject removal dates containing null bytes with the same CSV exception as

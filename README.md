@@ -126,6 +126,7 @@ OAuth and OpenID Connect discovery support static publication for root identifie
 
 | URI | Purpose | Core level | Consumer level | Publication | Authoring | Guide |
 | --- | --- | --- | --- | --- | --- | --- |
+| `/.well-known/acme-challenge/{token}` | ACME HTTP-01 key authorization lookup. | L3 | C0 | Dynamic, Redirect | Route options | [Guide](docs/standards/acme-challenge.md) |
 | `/.well-known/apple-developer-merchantid-domain-association` | Apple Pay Web Merchant Registration API proof. | L1 | C0 | Static, Dynamic | Fields | [Guide](docs/standards/apple-developer-merchantid-domain-association.md) |
 | `/.well-known/apple-developer-merchantid-domain-association.txt` | Apple Pay merchant portal proof. | L1 | C0 | Static, Dynamic | Fields | [Guide](docs/standards/apple-developer-merchantid-domain-association.txt.md) |
 | `/.well-known/microsoft-identity-association.json` | Microsoft Entra publisher domain association. | L2 | C0 | Static, Dynamic | Fields | [Guide](docs/standards/microsoft-identity-association.json.md) |

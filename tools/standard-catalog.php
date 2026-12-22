@@ -31,6 +31,7 @@ $groups = [
         'assetlinks.json' => 'Digital Asset Links for Android apps and websites.',
     ],
     'Domain verification' => [
+        'acme-challenge' => 'ACME HTTP-01 key authorization lookup.',
         'apple-developer-merchantid-domain-association' => 'Apple Pay Web Merchant Registration API proof.',
         'apple-developer-merchantid-domain-association.txt' => 'Apple Pay merchant portal proof.',
         'microsoft-identity-association.json' => 'Microsoft Entra publisher domain association.',

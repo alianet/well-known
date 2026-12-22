@@ -29,6 +29,7 @@ See the [supported URI catalog](../../README.md#supported-well-known-uris) for m
 
 ## Domain verification
 
+- [`acme-challenge`](acme-challenge.md)
 - [`apple-developer-merchantid-domain-association`](apple-developer-merchantid-domain-association.md)
 - [`apple-developer-merchantid-domain-association.txt`](apple-developer-merchantid-domain-association.txt.md)
 - [`microsoft-identity-association.json`](microsoft-identity-association.json.md)
