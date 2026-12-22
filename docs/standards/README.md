@@ -8,6 +8,7 @@ See the [supported URI catalog](../../README.md#supported-well-known-uris) for m
 
 - [`brski`](brski.md)
 - [`change-password`](change-password.md)
+- [`cmp`](cmp.md)
 - [`gpc.json`](gpc.json.md)
 - [`security.txt`](security.txt.md)
 - [`tdmrep.json`](tdmrep.json.md)

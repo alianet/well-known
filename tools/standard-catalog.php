@@ -12,6 +12,7 @@ require __DIR__ . '/../vendor/autoload.php';
 $groups = [
     'Security and privacy' => [
         'brski' => 'Device bootstrapping with application-managed vouchers.',
+        'cmp' => 'Certificate management over HTTP with an application PKI handler.',
         'security.txt' => 'Vulnerability disclosure contacts and policy.',
         'gpc.json' => 'Global Privacy Control declaration.',
         'tdmrep.json' => 'Text and data mining reservation rules.',

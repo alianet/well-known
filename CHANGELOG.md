@@ -9,6 +9,8 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Add CMP HTTP dispatch, profile routes and temporary redirects.
+
 - Dispatch BRSKI operations to application handlers and support voucher request delegation.
 
 - Describe external BACnet/WS discovery and check its public port.

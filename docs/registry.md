@@ -27,7 +27,7 @@ The L0 column describes catalog metadata. Categories are assigned by this librar
 | <code>carddav</code> | permanent | other | L0 | <code>[RFC 6764]</code> |
 | <code>cdmi</code> | provisional | other | L0 | <code>[https://www.snia.org/sites/default/files/technical-work/cdmi/Public_Review/well_known_0.0.1.pdf]</code> |
 | <code>change-password</code> | provisional | other | L0 | <code>[https://w3c.github.io/webappsec-change-password-url/#the-change-password-well-known-uri]</code> |
-| <code>cmp</code> | permanent | other | L0 | <code>[RFC 9811]; [RFC 9482]</code> |
+| <code>cmp</code> | permanent | security | L0 | <code>[RFC 9811]; [RFC 9482]</code> |
 | <code>coap</code> | permanent | other | L0 | <code>[RFC 8323]</code> |
 | <code>coap-eap</code> | permanent | other | L0 | <code>[RFC 9820]</code> |
 | <code>core</code> | permanent | other | L0 | <code>[RFC 6690]</code> |
