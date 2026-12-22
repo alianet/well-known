@@ -43,6 +43,7 @@ enum Route: string
     case RelatedWebsiteSet = 'related-website-set.json';
     case Tpcd = 'tpcd/grace-period.json';
     case DntPolicy = 'dnt-policy.txt';
+    case Trust = 'trust.txt';
 
     public const string WEBFINGER_MEDIA_TYPE = 'application/jrd+json';
 

@@ -170,6 +170,23 @@
     "additionalProperties": false,
     "anyOf": [{"required": ["applinks"]}, {"required": ["webcredentials"]}, {"required": ["appclips"]}]
   },
+  "trust.txt": {
+    "type": "object",
+    "properties": {
+      "records": {
+        "type": "array",
+        "minItems": 1,
+        "description": "Ordered JournalList declarations. Use controlledby and datatrainingallowed at most once each.",
+        "items": {
+          "type": "string",
+          "pattern": "^((member|belongto|control|controlledby|social|vendor|customer|disclosure|contact)=.+|datatrainingallowed=(yes|no))$"
+        }
+      }
+    },
+    "additionalProperties": false,
+    "required": ["records"],
+    "examples": [{"records": ["belongto=https://press.example.org/", "datatrainingallowed=no"]}]
+  },
   "dnt-policy.txt": {
     "type": "object",
     "properties": {

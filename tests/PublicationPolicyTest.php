@@ -30,7 +30,8 @@ final class PublicationPolicyTest extends TestCase
             Standard::MatrixClient, Standard::MatrixServer, Standard::Microsoft, Standard::Nostr, Standard::WebAuthn,
         ];
         $atCustomPort = [Standard::AssetLinks, Standard::DidWeb];
-        $special = [Standard::HttpOpportunistic, Standard::TdmRep, Standard::MtaSts, ...$atDefaultPort, ...$atCustomPort];
+        $anyOrigin = [Standard::TdmRep, Standard::Trust];
+        $special = [Standard::HttpOpportunistic, ...$anyOrigin, Standard::MtaSts, ...$atDefaultPort, ...$atCustomPort];
         $https = array_values(array_filter(
             [...Standard::cases(), Route::CalDav, Route::CardDav, Route::ChangePassword, Route::WebFinger],
             static fn(Standard|Route $endpoint): bool => !\in_array($endpoint, $special, true),
@@ -61,7 +62,8 @@ final class PublicationPolicyTest extends TestCase
                 foreach ($origins as $origin => $allowed) {
                     $strict = $profile === ValidationProfile::Strict
                         || ($standard === Standard::DidWeb && !Origin::fromString($origin)->isDnsHost());
-                    $expected = \in_array($standard, $allowed, true) || $standard === Standard::TdmRep ? null
+                    $expected = \in_array($standard, $allowed, true) || \in_array($standard, $anyOrigin, true)
+                        ? null
                         : ($strict ? Severity::Error : Severity::Warning);
                     yield $endpoint::class . " $endpoint->value $profile->value $origin" => [
                         $endpoint, $profile, $origin, $expected,

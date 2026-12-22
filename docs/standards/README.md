@@ -24,6 +24,7 @@ See the [supported URI catalog](../../README.md#supported-well-known-uris) for m
 - [`stun-key`](stun-key.md)
 - [`tdmrep.json`](tdmrep.json.md)
 - [`tpcd/grace-period.json`](tpcd.md)
+- [`trust.txt`](trust.txt.md)
 
 ## Authentication and identity
 

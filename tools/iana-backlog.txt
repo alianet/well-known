@@ -48,7 +48,6 @@ time
 timezone
 tor-relay
 traffic-advice
-trust.txt
 ucp
 uma2-configuration
 vacation-rental.json

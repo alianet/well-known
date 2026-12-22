@@ -95,6 +95,17 @@ final class Definitions
                 'Strict Privacy Sandbox attestation publication requires HTTPS.',
                 fileTypes: PrivacySandboxAttestations::TYPES,
             ),
+            Standard::Trust->value => new StandardDefinition(
+                'https://journallist.net/reference-document-for-trust-txt-specifications',
+                new DocumentMetadata('JournalList trust.txt 1.5', 'extended'),
+                TrustTxt::encode(...),
+                OriginRule::Any,
+                null,
+                mediaType: 'text/plain; charset=utf-8',
+                limit: $discoveryLimit,
+                privateKeyMessage: 'Private keys are forbidden in publisher declarations.',
+                binding: TrustTxt::bind(...),
+            ),
             Standard::DntPolicy->value => new StandardDefinition(
                 'https://www.eff.org/dnt-policy',
                 new DocumentMetadata('EFF DNT Policy 1.0 and listed drafts', 'raw'),
