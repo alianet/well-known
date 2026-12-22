@@ -1,5 +1,4 @@
 amphtml
-ashrae
 bluejetty
 broadband-labels
 brski

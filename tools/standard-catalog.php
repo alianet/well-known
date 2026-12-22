@@ -51,6 +51,7 @@ $groups = [
         'webfinger' => 'Public resource descriptors looked up by URI.',
     ],
     'APIs and artificial intelligence' => [
+        'ashrae' => 'BACnet/WS server discovery.',
         'api-catalog' => 'JSON Linkset with a catalog Link on GET and HEAD in dynamic'
             . ' and generated Apache/Nginx hosting.',
         'agent-card.json' => 'Agent-to-Agent discovery metadata.',
@@ -108,6 +109,9 @@ foreach ($groups as $group => $entries) {
         $modes = $capability->publicationModes();
         $publication = $modes === [] ? ($capability->httpRoute === null ? 'Catalog only' : 'HTTP adapter required')
             : implode(', ', array_map(static fn(PublicationMode $mode): string => ucfirst($mode->value), $modes));
+        if ($capability->handlingKind === Alianet\WellKnown\Capability\HandlingKind::ExternalService) {
+            $publication = 'External';
+        }
         $file = str_replace('/', '-', $id) . '.md';
         if (!is_file("$packageRoot/docs/standards/$file")) {
             fwrite(STDERR, "Core is missing docs/standards/$file\n");

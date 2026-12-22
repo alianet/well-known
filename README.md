@@ -160,6 +160,7 @@ OAuth and OpenID Connect discovery support static publication for root identifie
 | --- | --- | --- | --- | --- | --- | --- |
 | `/.well-known/agent-card.json` | Agent-to-Agent discovery metadata. | L2 | C0 | Static, Dynamic | Fields | [Guide](docs/standards/agent-card.json.md) |
 | `/.well-known/api-catalog` | JSON Linkset with a catalog Link on GET and HEAD in dynamic and generated Apache/Nginx hosting. | L2 | C0 | Static, Dynamic | Fields | [Guide](docs/standards/api-catalog.md) |
+| `/.well-known/ashrae` | BACnet/WS server discovery. | L0 | C0 | External | — | [Guide](docs/standards/ashrae.md) |
 
 ### Open source and funding
 

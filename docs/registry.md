@@ -17,7 +17,7 @@ The L0 column describes catalog metadata. Categories are assigned by this librar
 | <code>apple-developer-merchantid-domain-association</code> |  | identity | L0 | <code>https://developer.apple.com/documentation/applepaywebmerchantregistrationapi/preparing-merchant-domains-for-verification</code> |
 | <code>apple-developer-merchantid-domain-association.txt</code> |  | identity | L0 | <code>https://developer.apple.com/documentation/technotes/tn3103-apple-pay-on-the-web-troubleshooting-guide</code> |
 | <code>appspecific</code> | provisional | other | L0 | <code>[https://github.com/Vroo/well-known-uri-appspecific/blob/main/well-known-uri-for-application-specific-purposes.txt]</code> |
-| <code>ashrae</code> | permanent | other | L0 | <code>[http://www.bacnet.org/Addenda/Add-135-2012am-ppr3-draft-17_chair_approved.pdf]</code> |
+| <code>ashrae</code> | permanent | discovery | L0 | <code>[http://www.bacnet.org/Addenda/Add-135-2012am-ppr3-draft-17_chair_approved.pdf]</code> |
 | <code>assetlinks.json</code> | permanent | identity | L0 | <code>[https://github.com/google/digitalassetlinks/blob/master/well-known/specification.md]</code> |
 | <code>atproto-did</code> |  | identity | L0 | <code>https://atproto.com/specs/handle#https-well-known-method</code> |
 | <code>bluejetty</code> | provisional | other | L0 | <code>[https://bluejettyai.com/standards/iana-well-known/bluejetty]</code> |

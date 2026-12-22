@@ -8,6 +8,7 @@ use Alianet\WellKnown\Document\Definitions;
 use Alianet\WellKnown\Document\Standard;
 use Alianet\WellKnown\Http\AcmeChallenge;
 use Alianet\WellKnown\Http\AppSpecific;
+use Alianet\WellKnown\Http\Ashrae;
 use Alianet\WellKnown\Http\Route;
 
 final class ResourceCatalog
@@ -25,6 +26,12 @@ final class ResourceCatalog
             'Application-specific purposes, 2021-05-25, Usage 1–5',
             AppSpecific::REFERENCE,
             'basic',
+        ],
+        Ashrae::ID => [
+            'registered', Ashrae::ID,
+            'ANSI/ASHRAE 135-2012 Addendum am (2016), W.2',
+            Ashrae::REFERENCE,
+            'none',
         ],
         'apple-developer-domain-association.txt' => [
             'historical-vendor', null,
@@ -72,7 +79,7 @@ final class ResourceCatalog
 
         [$classification, $registration, $version, $reference, $authoring] = $metadata;
         $route = Route::tryFrom($id);
-        $service = \in_array($id, [AcmeChallenge::ID, AppSpecific::ID], true);
+        $kind = self::nonDocumentKind($id, $route);
 
         return new ResourceCapability(
             $id,
@@ -80,11 +87,11 @@ final class ResourceCatalog
             $registration,
             $version,
             $reference,
-            $route === null && !$service ? 'L0' : 'L3',
+            \in_array($kind, [HandlingKind::Route, HandlingKind::Service], true) ? 'L3' : 'L0',
             $authoring,
             null,
             $route,
-            $service ? HandlingKind::Service : ($route === null ? null : HandlingKind::Route),
+            $kind,
         );
     }
 
@@ -110,6 +117,15 @@ final class ResourceCatalog
     public static function staticDocuments(): array
     {
         return Standard::cases();
+    }
+
+    private static function nonDocumentKind(string $id, ?Route $route): ?HandlingKind
+    {
+        return match ($id) {
+            Ashrae::ID => HandlingKind::ExternalService,
+            AcmeChallenge::ID, AppSpecific::ID => HandlingKind::Service,
+            default => $route === null ? null : HandlingKind::Route,
+        };
     }
 
     private static function document(Standard $standard): ResourceCapability

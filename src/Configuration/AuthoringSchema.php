@@ -9,6 +9,7 @@ use Alianet\WellKnown\Capability\ResourceCapability;
 use Alianet\WellKnown\Capability\ResourceCatalog;
 use Alianet\WellKnown\Document\Standard;
 use Alianet\WellKnown\Document\ValidationProfile;
+use Alianet\WellKnown\Http\Ashrae;
 use Alianet\WellKnown\Http\EndpointUri;
 use Alianet\WellKnown\Http\Route;
 use JsonException;
@@ -180,9 +181,14 @@ final class AuthoringSchema
             'schemaReason' => match ($status) {
                 'document' => null,
                 'adapter-options' => 'Route inputs depend on the HTTP adapter.',
-                'catalog-only' => 'No authoring or publication capability.',
+                'catalog-only' => self::catalogReason($resource),
             },
         ] + self::routeMetadata($resource->httpRoute);
+    }
+
+    private static function catalogReason(ResourceCapability $resource): string
+    {
+        return $resource->id === Ashrae::ID ? Ashrae::NOTICE : 'No authoring or publication capability.';
     }
 
     /** @return array<string, mixed> */

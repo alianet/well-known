@@ -15,7 +15,7 @@ enum Category: string
     public static function forSuffix(string $suffix): self
     {
         return match ($suffix) {
-            'agent-card.json', 'api-catalog', 'host-meta', 'host-meta.json', 'nodeinfo', 'webfinger' => self::Discovery,
+            'agent-card.json', 'api-catalog', 'ashrae', 'host-meta', 'host-meta.json', 'nodeinfo', 'webfinger' => self::Discovery,
             'assetlinks.json', 'did.json', 'did-configuration.json', 'oauth-authorization-server',
             'oauth-protected-resource', 'openid-configuration', 'openid-federation', 'webauthn' => self::Identity,
             'jmap', 'mta-sts.txt' => self::Mail,

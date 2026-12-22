@@ -50,8 +50,8 @@ local conventions and archived removals stay outside the total. The report
 measures library support independently of site configuration or compliance.
 
 `HandlingKind` distinguishes a generated document, supplied proof, route,
-application service and external service. The latter two kinds are reserved
-for future descriptors. The historical Apple L0 descriptor has a null kind.
+application service and external service. External BACnet/WS discovery has an L0 descriptor
+with a fixed path and an origin policy. Its managed modes and methods are empty. The historical Apple L0 descriptor has a null kind.
 `isWithdrawn($registry)` checks deprecated and obsoleted registrations and
 retained removals without changing the kind or publication modes.
 

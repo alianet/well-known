@@ -10,6 +10,7 @@ use Alianet\WellKnown\Document\ValidationIssue;
 use Alianet\WellKnown\Document\ValidationProfile;
 use Alianet\WellKnown\Http\AcmeChallenge;
 use Alianet\WellKnown\Http\AppSpecific;
+use Alianet\WellKnown\Http\Ashrae;
 use Alianet\WellKnown\Http\Origin;
 use Alianet\WellKnown\Http\Route;
 use Alianet\WellKnown\Registry\Registry;
@@ -43,9 +44,8 @@ final readonly class ResourceCapability
         public ?HandlingKind $handlingKind = null,
     ) {
         $this->consumerLevel = ConsumerLevel::Catalog;
-        if ($handlingKind === HandlingKind::Service) {
-            [$this->basePath, $this->mediaType] = self::serviceMetadata($id);
-            $this->pathStrategy = PathStrategy::Template;
+        if (\in_array($handlingKind, [HandlingKind::Service, HandlingKind::ExternalService], true)) {
+            [$this->basePath, $this->mediaType, $this->pathStrategy] = self::serviceMetadata($id);
 
             return;
         }
@@ -94,6 +94,9 @@ final readonly class ResourceCapability
         Origin $origin,
         ValidationProfile $profile = ValidationProfile::Strict,
     ): ?ValidationIssue {
+        if ($this->id === Ashrae::ID) {
+            return Ashrae::originIssue($origin, $profile);
+        }
         if ($this->id === AppSpecific::ID) {
             return AppSpecific::originIssue($origin, $profile);
         }
@@ -102,12 +105,13 @@ final readonly class ResourceCapability
         return $endpoint === null ? null : PublicationPolicy::issue($endpoint, $origin, $profile);
     }
 
-    /** @return array{string, ?string} */
+    /** @return array{string, ?string, PathStrategy} */
     private static function serviceMetadata(string $id): array
     {
         return match ($id) {
-            AppSpecific::ID => [AppSpecific::TEMPLATE, null],
-            AcmeChallenge::ID => [AcmeChallenge::path()->template, AcmeChallenge::MEDIA_TYPE],
+            AppSpecific::ID => [AppSpecific::TEMPLATE, null, PathStrategy::Template],
+            Ashrae::ID => [Ashrae::path()->template, 'text/plain', PathStrategy::Fixed],
+            AcmeChallenge::ID => [AcmeChallenge::path()->template, AcmeChallenge::MEDIA_TYPE, PathStrategy::Template],
             default => throw new LogicException('Missing service metadata.'),
         };
     }
