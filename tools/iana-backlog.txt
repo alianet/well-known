@@ -42,7 +42,6 @@ tea
 terraform.json
 time
 timezone
-tor-relay
 traffic-advice
 ucp
 uma2-configuration

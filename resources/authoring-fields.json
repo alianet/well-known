@@ -664,6 +664,36 @@
     "additionalProperties": false,
     "required": ["templates"]
   },
+  "tor-relay/rsa-fingerprint.txt": {
+    "type": "object",
+    "properties": {
+      "fingerprints": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 24390,
+        "uniqueItems": true,
+        "items": {"type": "string", "minLength": 40, "maxLength": 40, "pattern": "^[A-Fa-f0-9]{40}$"},
+        "description": "Public relay RSA SHA-1 fingerprints, unique ignoring case. Never list bridges."
+      }
+    },
+    "additionalProperties": false,
+    "required": ["fingerprints"]
+  },
+  "tor-relay/ed25519-master-pubkey.txt": {
+    "type": "object",
+    "properties": {
+      "publicKeys": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 22727,
+        "uniqueItems": true,
+        "items": {"type": "string", "minLength": 43, "maxLength": 43, "pattern": "^[A-Za-z0-9+/]{42}[AEIMQUYcgkosw048]$"},
+        "description": "Relay Ed25519 public master keys in unpadded Base64. Never supply seeds or private keys."
+      }
+    },
+    "additionalProperties": false,
+    "required": ["publicKeys"]
+  },
   "ic-domains": {
     "type": "object",
     "properties": {

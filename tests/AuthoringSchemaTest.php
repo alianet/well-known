@@ -63,7 +63,11 @@ final class AuthoringSchemaTest extends TestCase
     {
         $now = new DateTimeImmutable('2026-12-02T00:00:00Z');
         foreach (Standard::cases() as $standard) {
-            $guide = $standard === Standard::Tpcd ? 'tpcd' : str_replace('/', '-', $standard->value);
+            $guide = match ($standard) {
+                Standard::Tpcd => 'tpcd',
+                Standard::TorRelayRsa, Standard::TorRelayEd25519 => 'tor-relay',
+                default => str_replace('/', '-', $standard->value),
+            };
             $markdown = file_get_contents(__DIR__ . "/../docs/standards/$guide.md");
             self::assertIsString($markdown);
             // Exercise both checkout styles on every host without changing payload fixtures.

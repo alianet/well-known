@@ -56,6 +56,8 @@ See the [supported URI catalog](../../README.md#supported-well-known-uris) for m
 - [`appspecific`](appspecific.md)
 - [`microsoft-identity-association.json`](microsoft-identity-association.json.md)
 - [`pki-validation`](pki-validation.md)
+- [`tor-relay/ed25519-master-pubkey.txt`](tor-relay.md)
+- [`tor-relay/rsa-fingerprint.txt`](tor-relay.md)
 
 ## Email and messaging
 

@@ -108,7 +108,7 @@ The L0 column describes catalog metadata. Categories are assigned by this librar
 | <code>thread</code> | permanent | other | L0 | <code>[https://www.threadgroup.org/support#specifications]</code> |
 | <code>time</code> | permanent | other | L0 | <code>[http://phk.freebsd.dk/time/20151129/]</code> |
 | <code>timezone</code> | permanent | other | L0 | <code>[RFC 7808]</code> |
-| <code>tor-relay</code> | provisional | other | L0 | <code>[The &quot;tor-relay&quot; Well-Known Resource Identifier]</code> |
+| <code>tor-relay</code> | provisional | security | L0 | <code>[The &quot;tor-relay&quot; Well-Known Resource Identifier]</code> |
 | <code>tpcd</code> | deprecated | security | L0 | <code>[The &quot;tpcd/grace-period.json&quot; Well-Known Resource Identifier]</code> |
 | <code>traffic-advice</code> | provisional | other | L0 | <code>[https://buettner.github.io/private-prefetch-proxy/traffic-advice.html]</code> |
 | <code>trust.txt</code> | provisional | other | L0 | <code>[https://journallist.net/reference-document-for-trust-txt-specifications]</code> |

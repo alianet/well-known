@@ -89,7 +89,7 @@ and [HTTP discovery](docs/http.md). See the [profile matrix](docs/release-scope-
 
 Publication is opt-in. Core levels describe catalog entries (L0), proof publication (L1), validated and rendered documents (L2), and HTTP lookups or redirects (L3). Consumer level C0 records catalog metadata for offline consumers.
 
-The registry also lists resources without a publication profile. Its `matrix` registration covers the two concrete Matrix paths below. The base path has no endpoint.
+The registry also lists resources without a publication profile. Each of `matrix` and `tor-relay` has two supported paths below. Neither base path has an endpoint.
 
 OAuth and OpenID Connect discovery support static publication for root identifiers. Identifiers with path segments require an HTTP adapter.
 
@@ -153,6 +153,8 @@ OAuth and OpenID Connect discovery support static publication for root identifie
 | `/.well-known/appspecific/{name}` | Application files named by reverse DNS. | L3 | C0 | Dynamic, Redirect | Route options | [Guide](docs/standards/appspecific.md) |
 | `/.well-known/microsoft-identity-association.json` | Microsoft Entra publisher domain association. | L2 | C0 | Static, Dynamic | Fields | [Guide](docs/standards/microsoft-identity-association.json.md) |
 | `/.well-known/pki-validation/{filename}` | Domain control proofs for certificate authorities. | L3 | C0 | Dynamic, Redirect | Route options | [Guide](docs/standards/pki-validation.md) |
+| `/.well-known/tor-relay/ed25519-master-pubkey.txt` | Tor relay Ed25519 public master keys. | L2 | C0 | Static, Dynamic | Fields | [Guide](docs/standards/tor-relay.md) |
+| `/.well-known/tor-relay/rsa-fingerprint.txt` | Tor relay RSA fingerprints. | L2 | C0 | Static, Dynamic | Fields | [Guide](docs/standards/tor-relay.md) |
 
 ### Email and messaging
 

@@ -45,6 +45,8 @@ enum Route: string
     case DntPolicy = 'dnt-policy.txt';
     case Csvm = 'csvm';
     case IcDomains = 'ic-domains';
+    case TorRelayRsa = 'tor-relay/rsa-fingerprint.txt';
+    case TorRelayEd25519 = 'tor-relay/ed25519-master-pubkey.txt';
     case ReputeTemplate = 'repute-template';
     case Probing = 'probing.txt';
     case Trust = 'trust.txt';
