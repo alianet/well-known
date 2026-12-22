@@ -81,6 +81,7 @@ final class AuthoringSchemaTest extends TestCase
             $validation = $standard->validate($document, $now);
             self::assertTrue($validation->isValid(), $guide . ': ' . ($validation->issues[0]->message ?? ''));
             $origin = match ($standard) {
+                Standard::HttpOpportunistic => 'http://example.com',
                 Standard::MtaSts => 'https://mta-sts.example.com',
                 Standard::DidWeb => 'https://id.example.com',
                 Standard::OAuthServer, Standard::OpenId => 'https://auth.example.com',

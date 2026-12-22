@@ -30,7 +30,7 @@ final class PublicationPolicyTest extends TestCase
             Standard::MatrixClient, Standard::MatrixServer, Standard::Microsoft, Standard::Nostr, Standard::WebAuthn,
         ];
         $atCustomPort = [Standard::AssetLinks, Standard::DidWeb];
-        $special = [Standard::TdmRep, Standard::MtaSts, ...$atDefaultPort, ...$atCustomPort];
+        $special = [Standard::HttpOpportunistic, Standard::TdmRep, Standard::MtaSts, ...$atDefaultPort, ...$atCustomPort];
         $https = array_values(array_filter(
             [...Standard::cases(), Route::CalDav, Route::CardDav, Route::ChangePassword, Route::WebFinger],
             static fn(Standard|Route $endpoint): bool => !\in_array($endpoint, $special, true),
@@ -47,12 +47,12 @@ final class PublicationPolicyTest extends TestCase
             'https://127.0.0.1:8443' => $https,
             'https://[::1]' => [...$https, Standard::MatrixClient],
             'https://[::1]:8443' => $https,
-            'http://example.com' => [],
-            'http://example.com:80' => [],
-            'http://localhost:8080' => [],
-            'http://web:8080' => [],
-            'http://127.0.0.1:8080' => [],
-            'http://[::1]:8080' => [],
+            'http://example.com' => [Standard::HttpOpportunistic],
+            'http://example.com:80' => [Standard::HttpOpportunistic],
+            'http://localhost:8080' => [Standard::HttpOpportunistic],
+            'http://web:8080' => [Standard::HttpOpportunistic],
+            'http://127.0.0.1:8080' => [Standard::HttpOpportunistic],
+            'http://[::1]:8080' => [Standard::HttpOpportunistic],
         ];
         $endpoints = [...Standard::cases(), ...Route::cases()];
         foreach ($endpoints as $endpoint) {

@@ -19,6 +19,7 @@ $groups = [
         'est' => 'Certificate enrollment over secure transport with an application handler.',
         'security.txt' => 'Vulnerability disclosure contacts and policy.',
         'gpc.json' => 'Global Privacy Control declaration.',
+        'http-opportunistic' => 'HTTP origins for opportunistic encryption (Historic).',
         'tdmrep.json' => 'Text and data mining reservation rules.',
         'change-password' => 'Password change page discovery.',
     ],

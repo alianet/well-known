@@ -9,6 +9,8 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Publish the Historic HTTP opportunistic encryption origin list with a withdrawal warning.
+
 - Register Thread as an external service without a local route or document.
 
 - Describe external CoRE Resource Directory simple registration and reject HTTP providers under `rd`.

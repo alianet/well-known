@@ -68,6 +68,16 @@ final class Definitions
                 OriginRule::QualifiedDns,
                 'Android App Links requires publication over HTTPS on the app link domain.',
             ),
+            Standard::HttpOpportunistic->value => new StandardDefinition(
+                'https://www.rfc-editor.org/rfc/rfc8164.html#section-2.3',
+                new DocumentMetadata('RFC 8164 §2.3 (Historic)', 'complete-scoped'),
+                HttpOpportunistic::origins(...),
+                OriginRule::Http,
+                'RFC 8164 defines discovery only for HTTP origins.',
+                cacheControl: 'public, max-age=300',
+                limit: $discoveryLimit,
+                binding: HttpOpportunistic::bind(...),
+            ),
             Standard::Gpc->value => new StandardDefinition(
                 'https://www.w3.org/TR/2026/WD-gpc-20260924/#gpc-support-representation',
                 new DocumentMetadata(

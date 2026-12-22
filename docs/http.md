@@ -71,6 +71,7 @@ actually provide the corresponding services.
 | [security.txt](standards/security.txt.md) | Exact path. GET and HEAD return 200 with `text/plain; charset=utf-8` and `Cache-Control: no-store`. | L2 unsigned publication. Strict requires HTTPS. Canonical binds to the configured URI spelling. |
 | [MTA-STS](standards/mta-sts.txt.md) | Exact path on the policy origin. GET and HEAD return 200 with `text/plain; charset=us-ascii` and `Cache-Control: no-store`. | L2 policy publication. Strict requires HTTPS on effective port 443 at the policy host. DNS discovery and SMTP enforcement are external. |
 | [GPC support resource](standards/gpc.json.md) | Exact path. GET and HEAD return 200 with application/json and no-store. | L2 support declaration. Strict publication requires HTTPS. Signal handling and deployed client verification are outside the profile. |
+| [HTTP opportunistic encryption](standards/http-opportunistic.md) | Exact path. GET and HEAD return 200 with application/json and `public, max-age=300`. | Historic. Requires the logical HTTP origin in the list and an authenticated alternative service. |
 
 The redirect routes publish only HTTP responses. The Matrix documents are
 buffered at resolver configuration time and exposed through the HTTP API.

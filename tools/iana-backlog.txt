@@ -19,7 +19,6 @@ gs1resolver
 host-meta
 host-meta.json
 hosting-provider
-http-opportunistic
 ic-domains
 jmap
 jwt-vc-issuer

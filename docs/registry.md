@@ -56,7 +56,7 @@ The L0 column describes catalog metadata. Categories are assigned by this librar
 | <code>host-meta</code> | permanent | discovery | L0 | <code>[RFC 6415]</code> |
 | <code>host-meta.json</code> | permanent | discovery | L0 | <code>[RFC 6415]</code> |
 | <code>hosting-provider</code> | provisional | other | L0 | <code>[https://github.com/Automattic/hosting-provider]</code> |
-| <code>http-opportunistic</code> | obsoleted | other | L0 | <code>[RFC 8164, Section 2.3]; [Status change of HTTP experiments to Historic]</code> |
+| <code>http-opportunistic</code> | obsoleted | security | L0 | <code>[RFC 8164, Section 2.3]; [Status change of HTTP experiments to Historic]</code> |
 | <code>ic-domains</code> | provisional | other | L0 | <code>[https://docs.internetcomputer.org/building-apps/frontends/custom-domains/using-custom-domains#step-2-create-a-file-named-ic-domains-in-your-canister-under-the-well-known-directory-containing-the-custom-domain]</code> |
 | <code>idp-proxy</code> | permanent | identity | L0 | <code>[RFC 8827]</code> |
 | <code>jmap</code> | permanent | mail | L0 | <code>[RFC 8620, Section 2.2]</code> |

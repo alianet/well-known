@@ -10,6 +10,7 @@ use Alianet\WellKnown\Http\Origin;
 enum OriginRule
 {
     case Any;
+    case Http;
     case Https;
     case QualifiedDns;
     case DefaultPort;
@@ -27,6 +28,7 @@ enum OriginRule
 
         return match ($this) {
             self::Any => true,
+            self::Http => !$https,
             self::Https => $https,
             self::QualifiedDns => $https && $origin->isQualifiedDnsHost(),
             self::Atproto => Atproto::productionOrigin($origin),

@@ -334,6 +334,20 @@
     "required": ["gpc", "lastUpdate"],
     "examples": [{"gpc": true, "lastUpdate": "2026-01-01"}]
   },
+  "http-opportunistic": {
+    "type": "object",
+    "properties": {
+      "origins": {
+        "type": "array",
+        "items": {"type": "string", "minLength": 1},
+        "minItems": 1,
+        "uniqueItems": true
+      }
+    },
+    "additionalProperties": false,
+    "required": ["origins"],
+    "examples": [{"origins": ["http://example.com"]}]
+  },
   "jwks.json": {
     "type": "object",
     "properties": {

@@ -19,7 +19,8 @@ enum Category: string
             'assetlinks.json', 'did.json', 'did-configuration.json', 'hoba', 'idp-proxy', 'oauth-authorization-server',
             'oauth-protected-resource', 'openid-configuration', 'openid-federation', 'webauthn' => self::Identity,
             'jmap', 'mta-sts.txt' => self::Mail,
-            'acme-challenge', 'brski', 'cmp', 'coap-eap', 'csaf', 'csaf-aggregator', 'dots', 'edhoc', 'est', 'pki-validation', 'sbom', 'security.txt' => self::Security,
+            'acme-challenge', 'brski', 'cmp', 'coap-eap', 'csaf', 'csaf-aggregator', 'dots', 'edhoc', 'est', 'http-opportunistic',
+            'pki-validation', 'sbom', 'security.txt' => self::Security,
             default => self::Other,
         };
     }
