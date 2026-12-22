@@ -11,7 +11,8 @@ exclusions do not remove material from public Git history.
 | `src/Registry/{Registry,IanaCsv,Category,Entry,Status}.php` | Owner implementation; six vendor suffixes and source URLs manually curated in `Registry::vendorExtensions()`; categories separately maintained | MIT code; factual identifiers/URLs do not import the linked specifications' licenses |
 | Other `src/`, `resources/authoring-fields.json` | Owner implementation, validation rules and editorial authoring metadata | MIT; protocol names and field identifiers describe interoperability, not ownership of a protocol |
 | `docs/`, root Markdown, examples embedded in documentation | Owner explanations, requirement matrices and disabled synthetic configurations; primary specification links retained | MIT owner text; references remain upstream works, not bundled RFCs or vendor documentation |
-| `tests/`, including six `.expected` files | Synthetic identifiers, example domains, repeated fingerprints and test-generated proof strings; expected bytes correspond to local DTOs/renderers | MIT; no production certificate, vendor-issued signed proof or upstream test corpus identified |
+| `tests/Fixtures/dnt-policy-1.0.txt` | Electronic Frontier Foundation (EFF), [Do Not Track Compliance Policy 1.0](https://github.com/EFForg/dnt-policy/blob/master/dnt-policy-1.0.txt), copied unchanged for byte-level validation | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) under [EFF’s copyright policy](https://www.eff.org/copyright) |
+| Other `tests/` files, including six `.expected` files | Synthetic identifiers, example domains, repeated fingerprints and test-generated proof strings; expected bytes correspond to local DTOs/renderers | MIT for owner-authored tests and synthetic fixtures |
 | `tools/`, `docker/`, dotfiles and workflows | Owner development/configuration material; actions, images and tools referenced, not vendored | MIT owner content; external referenced artifacts retain their own terms |
 | `LICENSE`, `composer.json`, notices | Alianet attribution and standard MIT text; no runtime library dependencies | Preserve MIT copyright and permission notice in substantial copies; third-party terms remain separate |
 
@@ -49,8 +50,8 @@ Apple proof acceptance and production verification remain separate feature gates
 The official sources are the [IANA Well-Known URIs registry](https://www.iana.org/assignments/well-known-uris/),
 its [CSV export](https://www.iana.org/assignments/well-known-uris/well-known-uris-1.csv)
 and [XML export](https://www.iana.org/assignments/well-known-uris/well-known-uris.xml).
-The bundled snapshot was acquired on 2026-11-30; its recorded registry update
-date is 2026-10-26. Source URLs, dates and SHA-256 hashes of the original bytes
+The bundled snapshot was acquired on 2026-12-15. The registry was last updated
+on 2026-12-10. Source URLs, dates and SHA-256 hashes of the original bytes
 are retained in `resources/iana/provenance.json`.
 
 Registry refresh uses fixed HTTPS URLs without following redirects, with a
@@ -79,7 +80,7 @@ currently provided.
 
 ## Evidence and limits
 
-The licensing sources above were checked on 2026-12-03 without refreshing the
+The IANA licensing sources were checked on 2026-12-03 without refreshing the
 registry snapshot. Absence of a copyright marker alone is not evidence of
 ownership; the owner-selected MIT license and inspection of the actual material
 underpin the owner-content disposition.

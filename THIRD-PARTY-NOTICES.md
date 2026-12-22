@@ -22,16 +22,28 @@ graph and inspect the actual delivery archives for LICENSE, this notice,
 registry provenance and consistent Composer metadata. Closing the IANA finding
 does not replace those distribution checks.
 
+## EFF Do Not Track policy
+
+`tests/Fixtures/dnt-policy-1.0.txt` is an unmodified copy of the
+[Do Not Track Compliance Policy 1.0](https://github.com/EFForg/dnt-policy/blob/master/dnt-policy-1.0.txt)
+by the Electronic Frontier Foundation (EFF).
+[EFF’s copyright policy](https://www.eff.org/copyright) licenses this work under
+[Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
+The Git repository includes this file for validation tests. Composer and
+Git distribution archives exclude the tests directory.
+
 ## Material inventory
 
 [Material provenance](docs/provenance.md) distinguishes original IANA bytes,
 derived catalog facts, owner-controlled presentation, vendor reference metadata,
-synthetic examples and fixtures. References to RFCs, Apple, Microsoft, AT Protocol
+synthetic examples and the EFF test fixture.
+References to RFCs, Apple, Microsoft, AT Protocol
 and other specifications do not bundle or relicense those works. No vendor-issued
-signed proof, upstream SDK, image, formal grammar or third-party test corpus was
-identified in the tracked Core material. Vendor names retain their owners' rights;
-no endorsement is implied. Preserve this notice and the snapshot source records.
+signed proof, upstream SDK, image or formal grammar was identified in the tracked
+Core material. Vendor names retain their owners’ rights. No endorsement is implied.
+Preserve this notice and the snapshot source records.
 
-The material inventory was reviewed on 2026-12-03. Actual release archives and final dependency notices
+The EFF fixture was added to this inventory on 2026-12-22.
+Actual release archives and final dependency notices
 remain separate distribution checks; a new bundled upstream artifact requires
 its own rights review.
