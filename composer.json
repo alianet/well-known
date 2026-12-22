@@ -66,6 +66,7 @@
         "cs-fix": "php-cs-fixer fix",
         "qa": [
             "@composer validate --strict",
+            "@php tools/standard-catalog.php --check",
             "@test",
             "@phpstan",
             "@phpcs",

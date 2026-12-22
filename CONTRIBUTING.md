@@ -64,6 +64,10 @@ php tools/standard-catalog.php --check
 Update the tool's editorial group and description when adding a resource.
 The tool discovers publication modes from Core's document and route
 definitions and checks that Core has the corresponding guide.
+`composer qa` runs the read-only check. Keep the index, README and guides
+in the distribution. CLI and Bundle use these files from installed Core to
+check shared descriptions, levels, titles and introductory text. Each
+adapter maintains its own examples and publication modes.
 
 ## Contributions and compatibility
 
