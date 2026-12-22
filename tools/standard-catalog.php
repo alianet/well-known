@@ -81,6 +81,7 @@ $groups = [
         'masque' => 'External UDP and IP proxy over HTTP Datagrams.',
         'looking-glass' => 'Application-provided network diagnostics in JSend JSON.',
         'csvm' => 'Ordered URI templates for CSV metadata discovery.',
+        'ic-domains' => 'Custom domains for an Internet Computer canister.',
         'cyclic-trigger' => 'Parameterless activation of an application workload.',
         'api-catalog' => 'JSON Linkset with a catalog Link on GET and HEAD in dynamic'
             . ' and generated Apache/Nginx hosting.',

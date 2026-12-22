@@ -44,6 +44,7 @@ enum Route: string
     case Tpcd = 'tpcd/grace-period.json';
     case DntPolicy = 'dnt-policy.txt';
     case Csvm = 'csvm';
+    case IcDomains = 'ic-domains';
     case ReputeTemplate = 'repute-template';
     case Probing = 'probing.txt';
     case Trust = 'trust.txt';

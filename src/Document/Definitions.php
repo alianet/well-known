@@ -104,6 +104,15 @@ final class Definitions
                 mediaType: 'text/plain; charset=utf-8',
                 limit: $discoveryLimit,
             ),
+            Standard::IcDomains->value => new StandardDefinition(
+                'https://docs.internetcomputer.org/guides/frontends/custom-domains/',
+                new DocumentMetadata('ICP Custom domains, steps 2–3', 'extended'),
+                IcDomains::encode(...),
+                OriginRule::Any,
+                null,
+                mediaType: 'text/plain; charset=utf-8',
+                limit: $discoveryLimit,
+            ),
             Standard::ReputeTemplate->value => new StandardDefinition(
                 'https://www.rfc-editor.org/rfc/rfc7072.html#section-3.2',
                 new DocumentMetadata('RFC 7072 §§3.2–3.3', 'extended'),

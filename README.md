@@ -186,6 +186,7 @@ OAuth and OpenID Connect discovery support static publication for root identifie
 | `/.well-known/coap` | CoAP over WebSockets. | L0 | C0 | External | — | [Guide](docs/standards/coap.md) |
 | `/.well-known/csvm` | Ordered URI templates for CSV metadata discovery. | L2 | C0 | Static, Dynamic | Fields | [Guide](docs/standards/csvm.md) |
 | `/.well-known/cyclic-trigger/go` | Parameterless activation of an application workload. | L3 | C0 | Dynamic | Route options | [Guide](docs/standards/cyclic-trigger.md) |
+| `/.well-known/ic-domains` | Custom domains for an Internet Computer canister. | L2 | C0 | Static, Dynamic | Fields | [Guide](docs/standards/ic-domains.md) |
 | `/.well-known/looking-glass/v1/{command}` | Application-provided network diagnostics in JSend JSON. | L3 | C0 | Dynamic, Redirect | Route options | [Guide](docs/standards/looking-glass.md) |
 | `/.well-known/masque` | External UDP and IP proxy over HTTP Datagrams. | L0 | C0 | External | — | [Guide](docs/standards/masque.md) |
 | `/.well-known/mercure` | External hub for Server-Sent Events and publications. | L0 | C0 | External | — | [Guide](docs/standards/mercure.md) |
