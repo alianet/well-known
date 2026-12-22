@@ -20,6 +20,7 @@ use Alianet\WellKnown\Http\Dots;
 use Alianet\WellKnown\Http\Edhoc;
 use Alianet\WellKnown\Http\Est;
 use Alianet\WellKnown\Http\Genid;
+use Alianet\WellKnown\Http\Hoba;
 use Alianet\WellKnown\Http\Origin;
 use Alianet\WellKnown\Http\Route;
 use Alianet\WellKnown\Registry\Registry;
@@ -102,7 +103,7 @@ final readonly class ResourceCapability
     {
         return match ($this->id) {
             Brski::ID, Est::ID => ['POST', 'GET', 'HEAD'],
-            Cmp::ID, CyclicTrigger::ID => ['POST'],
+            Cmp::ID, CyclicTrigger::ID, Hoba::ID => ['POST'],
             default => self::LOOKUP_METHODS[$this->id] ?? $this->httpRoute?->methods() ?? [],
         };
     }
@@ -112,6 +113,9 @@ final readonly class ResourceCapability
         Origin $origin,
         ValidationProfile $profile = ValidationProfile::Strict,
     ): ?ValidationIssue {
+        if ($this->id === Hoba::ID) {
+            return Hoba::originIssue($origin, $profile);
+        }
         if ($this->id === Est::ID) {
             return Est::originIssue($origin, $profile);
         }
@@ -136,6 +140,7 @@ final readonly class ResourceCapability
             Brski::ID => [Brski::TEMPLATE, null, PathStrategy::Template],
             Cmp::ID => [Cmp::BASE, Cmp::MEDIA_TYPE, PathStrategy::Template],
             Est::ID => [Est::TEMPLATE, null, PathStrategy::Template],
+            Hoba::ID => [Hoba::TEMPLATE, null, PathStrategy::Template],
             CyclicTrigger::ID => [CyclicTrigger::path()->template, CyclicTrigger::MEDIA_TYPE, PathStrategy::Fixed],
             default => self::lookupMetadata($id),
         };

@@ -24,6 +24,7 @@ $groups = [
     ],
     'Authentication and identity' => [
         'genid' => 'RDF Skolem IRI lookup for replaced blank nodes.',
+        'hoba' => 'Origin-bound authentication with application-managed keys and challenges.',
         'oauth-authorization-server' => 'OAuth authorization server metadata.',
         'oauth-protected-resource' => 'OAuth protected resource metadata.',
         'openid-configuration' => 'OpenID Connect provider discovery.',

@@ -9,6 +9,8 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Add HOBA POST services with registration checks, logout, uncached challenges and local redirects.
+
 - Resolve RDF Skolem IRIs through a genid handler or a checked redirect.
 
 - Add EST enrollment handlers, CA labels and HTTPS redirects.

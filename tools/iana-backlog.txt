@@ -16,7 +16,6 @@ enterprise-network-security
 enterprise-transport-security
 gnap-as-rs
 gs1resolver
-hoba
 host-meta
 host-meta.json
 hosting-provider

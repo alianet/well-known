@@ -52,7 +52,7 @@ The L0 column describes catalog metadata. Categories are assigned by this librar
 | <code>gnap-as-rs</code> | permanent | other | L0 | <code>[RFC 9767, Section 3.1]</code> |
 | <code>gpc.json</code> | provisional | other | L0 | <code>[Global Privacy Control (GPC)]</code> |
 | <code>gs1resolver</code> | permanent | other | L0 | <code>[GS1 Digital Link, Section 7.11]</code> |
-| <code>hoba</code> | permanent | other | L0 | <code>[RFC 7486, Section 6]</code> |
+| <code>hoba</code> | permanent | identity | L0 | <code>[RFC 7486, Section 6]</code> |
 | <code>host-meta</code> | permanent | discovery | L0 | <code>[RFC 6415]</code> |
 | <code>host-meta.json</code> | permanent | discovery | L0 | <code>[RFC 6415]</code> |
 | <code>hosting-provider</code> | provisional | other | L0 | <code>[https://github.com/Automattic/hosting-provider]</code> |
