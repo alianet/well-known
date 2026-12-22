@@ -32,6 +32,7 @@ $groups = [
     ],
     'Domain verification' => [
         'acme-challenge' => 'ACME HTTP-01 key authorization lookup.',
+        'appspecific' => 'Application files named by reverse DNS.',
         'apple-developer-merchantid-domain-association' => 'Apple Pay Web Merchant Registration API proof.',
         'apple-developer-merchantid-domain-association.txt' => 'Apple Pay merchant portal proof.',
         'microsoft-identity-association.json' => 'Microsoft Entra publisher domain association.',

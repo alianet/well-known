@@ -9,10 +9,12 @@ use Alianet\WellKnown\Document\Standard;
 use Alianet\WellKnown\Document\ValidationIssue;
 use Alianet\WellKnown\Document\ValidationProfile;
 use Alianet\WellKnown\Http\AcmeChallenge;
+use Alianet\WellKnown\Http\AppSpecific;
 use Alianet\WellKnown\Http\Origin;
 use Alianet\WellKnown\Http\Route;
 use Alianet\WellKnown\Registry\Registry;
 use Alianet\WellKnown\Registry\Status;
+use LogicException;
 
 final readonly class ResourceCapability
 {
@@ -41,10 +43,9 @@ final readonly class ResourceCapability
         public ?HandlingKind $handlingKind = null,
     ) {
         $this->consumerLevel = ConsumerLevel::Catalog;
-        if ($id === AcmeChallenge::ID) {
-            $this->basePath = AcmeChallenge::path()->template;
+        if ($handlingKind === HandlingKind::Service) {
+            [$this->basePath, $this->mediaType] = self::serviceMetadata($id);
             $this->pathStrategy = PathStrategy::Template;
-            $this->mediaType = AcmeChallenge::MEDIA_TYPE;
 
             return;
         }
@@ -67,7 +68,7 @@ final readonly class ResourceCapability
      */
     public function publicationModes(): array
     {
-        if ($this->id === AcmeChallenge::ID) {
+        if ($this->handlingKind === HandlingKind::Service) {
             return [PublicationMode::Dynamic, PublicationMode::Redirect];
         }
         $modes = $this->standard === null ? [] : [PublicationMode::Static];
@@ -81,7 +82,11 @@ final readonly class ResourceCapability
     /** @return list<string> Methods for the Core HTTP route. Static snippets implement the supported response policies. */
     public function httpMethods(): array
     {
-        return $this->id === AcmeChallenge::ID ? AcmeChallenge::METHODS : ($this->httpRoute?->methods() ?? []);
+        return match ($this->id) {
+            AppSpecific::ID => AppSpecific::METHODS,
+            AcmeChallenge::ID => AcmeChallenge::METHODS,
+            default => $this->httpRoute?->methods() ?? [],
+        };
     }
 
     /** Evaluate the origin policy for a managed resource after parsing the origin. */
@@ -89,8 +94,21 @@ final readonly class ResourceCapability
         Origin $origin,
         ValidationProfile $profile = ValidationProfile::Strict,
     ): ?ValidationIssue {
+        if ($this->id === AppSpecific::ID) {
+            return AppSpecific::originIssue($origin, $profile);
+        }
         $endpoint = $this->standard ?? $this->httpRoute;
 
         return $endpoint === null ? null : PublicationPolicy::issue($endpoint, $origin, $profile);
+    }
+
+    /** @return array{string, ?string} */
+    private static function serviceMetadata(string $id): array
+    {
+        return match ($id) {
+            AppSpecific::ID => [AppSpecific::TEMPLATE, null],
+            AcmeChallenge::ID => [AcmeChallenge::path()->template, AcmeChallenge::MEDIA_TYPE],
+            default => throw new LogicException('Missing service metadata.'),
+        };
     }
 }

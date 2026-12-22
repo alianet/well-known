@@ -29,10 +29,11 @@ final class ResourceCatalogTest extends TestCase
             ...array_column(Standard::cases(), 'value'),
             ...array_column(Route::cases(), 'value'),
             'acme-challenge',
+            'appspecific',
             self::HISTORICAL,
         ]);
         sort($expected, \SORT_STRING);
-        self::assertCount(29, $all);
+        self::assertCount(30, $all);
         self::assertSame($expected, array_column($all, 'id'));
         self::assertSame(Standard::cases(), ResourceCatalog::staticDocuments());
 
@@ -43,6 +44,13 @@ final class ResourceCatalogTest extends TestCase
             $route = Route::tryFrom($id);
             self::assertSame($standard, $capability->standard);
             self::assertSame($route, $capability->httpRoute);
+            if ($id === 'appspecific') {
+                self::assertSame(['GET', 'HEAD'], $capability->httpMethods());
+                self::assertSame('/.well-known/appspecific/{name}', $capability->basePath);
+                self::assertNull($capability->mediaType);
+                self::assertSame([PublicationMode::Dynamic, PublicationMode::Redirect], $capability->publicationModes());
+                continue;
+            }
             if ($id === 'acme-challenge') {
                 self::assertSame(['GET', 'HEAD'], $capability->httpMethods());
                 self::assertSame('/.well-known/acme-challenge/{token}', $capability->basePath);

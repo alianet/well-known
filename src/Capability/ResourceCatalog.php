@@ -7,6 +7,7 @@ namespace Alianet\WellKnown\Capability;
 use Alianet\WellKnown\Document\Definitions;
 use Alianet\WellKnown\Document\Standard;
 use Alianet\WellKnown\Http\AcmeChallenge;
+use Alianet\WellKnown\Http\AppSpecific;
 use Alianet\WellKnown\Http\Route;
 
 final class ResourceCatalog
@@ -17,6 +18,12 @@ final class ResourceCatalog
             'registered', AcmeChallenge::ID,
             'RFC 8555 §§8.1, 8.3',
             'https://www.rfc-editor.org/rfc/rfc8555.html#section-8.3',
+            'basic',
+        ],
+        AppSpecific::ID => [
+            'registered', AppSpecific::ID,
+            'Application-specific purposes, 2021-05-25, Usage 1–5',
+            AppSpecific::REFERENCE,
             'basic',
         ],
         'apple-developer-domain-association.txt' => [
@@ -65,6 +72,7 @@ final class ResourceCatalog
 
         [$classification, $registration, $version, $reference, $authoring] = $metadata;
         $route = Route::tryFrom($id);
+        $service = \in_array($id, [AcmeChallenge::ID, AppSpecific::ID], true);
 
         return new ResourceCapability(
             $id,
@@ -72,11 +80,11 @@ final class ResourceCatalog
             $registration,
             $version,
             $reference,
-            $route === null && $id !== AcmeChallenge::ID ? 'L0' : 'L3',
+            $route === null && !$service ? 'L0' : 'L3',
             $authoring,
             null,
             $route,
-            $id === AcmeChallenge::ID ? HandlingKind::Service : ($route === null ? null : HandlingKind::Route),
+            $service ? HandlingKind::Service : ($route === null ? null : HandlingKind::Route),
         );
     }
 

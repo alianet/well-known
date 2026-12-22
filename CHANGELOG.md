@@ -9,6 +9,8 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Serve exact appspecific names from supplied files, application stores or HTTPS redirects.
+
 - Serve ACME HTTP-01 from an origin-scoped store or delegate to a fixed origin.
 
 ### Fixed
