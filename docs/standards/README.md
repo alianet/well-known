@@ -16,6 +16,7 @@ See the [supported URI catalog](../../README.md#supported-well-known-uris) for m
 - [`gpc.json`](gpc.json.md)
 - [`http-opportunistic`](http-opportunistic.md)
 - [`mud`](mud.md)
+- [`privacy-sandbox-attestations.json`](privacy-sandbox-attestations.json.md)
 - [`security.txt`](security.txt.md)
 - [`tdmrep.json`](tdmrep.json.md)
 

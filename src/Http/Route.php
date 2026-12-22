@@ -39,6 +39,7 @@ enum Route: string
     case Microsoft = 'microsoft-identity-association.json';
     case HttpOpportunistic = 'http-opportunistic';
     case Mud = 'mud';
+    case PrivacySandboxAttestations = 'privacy-sandbox-attestations.json';
 
     public const string WEBFINGER_MEDIA_TYPE = 'application/jrd+json';
 

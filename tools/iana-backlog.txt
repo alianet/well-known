@@ -33,7 +33,6 @@ openid-federation
 openorg
 oslc
 posh
-privacy-sandbox-attestations.json
 private-token-issuer-directory
 probing.txt
 pvd

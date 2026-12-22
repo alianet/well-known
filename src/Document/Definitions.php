@@ -87,6 +87,14 @@ final class Definitions
                 mediaType: Mud::TYPES[0],
                 fileTypes: Mud::TYPES,
             ),
+            Standard::PrivacySandboxAttestations->value => new StandardDefinition(
+                'https://github.com/privacysandbox/attestation#validation-and-transparency-framework',
+                new DocumentMetadata('Privacy Sandbox attestation (archived 2026-04-04)', 'raw'),
+                static fn(Fields $fields): RenderedDocument => PrivacySandboxAttestations::file($fields, $discoveryLimit),
+                OriginRule::Https,
+                'Strict Privacy Sandbox attestation publication requires HTTPS.',
+                fileTypes: PrivacySandboxAttestations::TYPES,
+            ),
             Standard::Gpc->value => new StandardDefinition(
                 'https://www.w3.org/TR/2026/WD-gpc-20260924/#gpc-support-representation',
                 new DocumentMetadata(

@@ -86,7 +86,7 @@ The L0 column describes catalog metadata. Categories are assigned by this librar
 | <code>oslc</code> | permanent | other | L0 | <code>[https://docs.oasis-open-projects.org/oslc-op/core/v3.0/ps01/oslc-core.html]</code> |
 | <code>pki-validation</code> | permanent | security | L0 | <code>[Section 3.2.2.4.6 of version 1.3.8 of the CA/Browser Forum’s Baseline Requirements Certificate Policy for the Issuance and Management of Publicly-Trusted Certificates (“Baseline Requirements”)]</code> |
 | <code>posh</code> | permanent | other | L0 | <code>[RFC 7711]</code> |
-| <code>privacy-sandbox-attestations.json</code> | deprecated | other | L0 | <code>[https://github.com/privacysandbox/attestation]</code> |
+| <code>privacy-sandbox-attestations.json</code> | deprecated | security | L0 | <code>[https://github.com/privacysandbox/attestation]</code> |
 | <code>private-token-issuer-directory</code> | permanent | other | L0 | <code>[RFC 9578]</code> |
 | <code>probing.txt</code> | permanent | other | L0 | <code>[RFC 9511]</code> |
 | <code>pvd</code> | permanent | other | L0 | <code>[RFC 8801]</code> |
