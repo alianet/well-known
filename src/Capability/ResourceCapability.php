@@ -30,6 +30,7 @@ use Alianet\WellKnown\Http\Origin;
 use Alianet\WellKnown\Http\PkiValidation;
 use Alianet\WellKnown\Http\Rd;
 use Alianet\WellKnown\Http\Route;
+use Alianet\WellKnown\Http\StunKey;
 use Alianet\WellKnown\Http\Thread;
 use Alianet\WellKnown\Registry\Registry;
 use Alianet\WellKnown\Registry\Status;
@@ -48,6 +49,7 @@ final readonly class ResourceCapability
         Hoba::ID => Hoba::class,
         IdpProxy::ID => IdpProxy::class,
         LookingGlass::ID => LookingGlass::class,
+        StunKey::ID => StunKey::class,
     ];
 
     private const array LOOKUP_METHODS = [
@@ -56,6 +58,7 @@ final readonly class ResourceCapability
         PkiValidation::ID => PkiValidation::METHODS,
         Genid::ID => Genid::METHODS,
         Ni::ID => Ni::METHODS,
+        StunKey::ID => StunKey::METHODS,
         IdpProxy::ID => IdpProxy::METHODS,
         LookingGlass::ID => LookingGlass::METHODS,
     ];
@@ -109,7 +112,7 @@ final readonly class ResourceCapability
      */
     public function publicationModes(): array
     {
-        if ($this->id === CyclicTrigger::ID) {
+        if ($this->id === CyclicTrigger::ID || $this->id === StunKey::ID) {
             return [PublicationMode::Dynamic];
         }
         if ($this->handlingKind === HandlingKind::Service) {
@@ -183,6 +186,7 @@ final readonly class ResourceCapability
             Mercure::ID => [Mercure::paths()[0]->template, Mercure::MEDIA_TYPE, PathStrategy::Fixed],
             Dots::ID => [Dots::path()->template, Dots::MEDIA_TYPE, PathStrategy::Template],
             Thread::ID => [Thread::path()->template, null, PathStrategy::Fixed],
+            Rd::ID => [Rd::path()->template, null, PathStrategy::Fixed],
             default => self::fixedMetadata($id),
         };
     }
@@ -195,7 +199,7 @@ final readonly class ResourceCapability
             Coap::ID => [Coap::path()->template, null, PathStrategy::Fixed],
             CoapEap::ID => [CoapEap::path()->template, CoapEap::MEDIA_TYPE, PathStrategy::Fixed],
             Edhoc::ID => [Edhoc::path()->template, Edhoc::MEDIA_TYPE, PathStrategy::Fixed],
-            Rd::ID => [Rd::path()->template, null, PathStrategy::Fixed],
+            StunKey::ID => [StunKey::paths()[0]->template, StunKey::MEDIA_TYPE, PathStrategy::Fixed],
             default => throw new LogicException('Missing service metadata.'),
         };
     }

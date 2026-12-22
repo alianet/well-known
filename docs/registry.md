@@ -101,7 +101,7 @@ The L0 column describes catalog metadata. Categories are assigned by this librar
 | <code>ssf-configuration</code> | provisional | other | L0 | <code>[https://openid.net/specs/openid-sharedsignals-framework-1_0-ID2.html]</code> |
 | <code>ssh-known-hosts</code> | provisional | other | L0 | <code>[https://c2sp.org/well-known-ssh-hosts]</code> |
 | <code>sshfp</code> | provisional | other | L0 | <code>[https://sshfp.github.io/sshfp.html]</code> |
-| <code>stun-key</code> | permanent | other | L0 | <code>[RFC 7635]</code> |
+| <code>stun-key</code> | permanent | security | L0 | <code>[RFC 7635]</code> |
 | <code>tdmrep.json</code> | provisional | other | L0 | <code>[https://www.w3.org/2022/tdmrep/]</code> |
 | <code>tea</code> | provisional | other | L0 | <code>[Transparency Exchange API (coming)]</code> |
 | <code>terraform.json</code> | provisional | other | L0 | <code>[https://developer.hashicorp.com/terraform/internals/remote-service-discovery]</code> |

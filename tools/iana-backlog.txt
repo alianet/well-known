@@ -44,7 +44,6 @@ scitt-keys
 ssf-configuration
 ssh-known-hosts
 sshfp
-stun-key
 tea
 terraform.json
 time

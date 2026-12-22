@@ -27,6 +27,7 @@ use Alianet\WellKnown\Http\Ni;
 use Alianet\WellKnown\Http\PkiValidation;
 use Alianet\WellKnown\Http\Rd;
 use Alianet\WellKnown\Http\Route;
+use Alianet\WellKnown\Http\StunKey;
 use Alianet\WellKnown\Http\Thread;
 
 final class ResourceCatalog
@@ -51,6 +52,7 @@ final class ResourceCatalog
         PkiValidation::ID => ['registered', PkiValidation::ID, 'CA/B Forum TLS BR 2.3.2 §3.2.2.4.18', PkiValidation::REFERENCE, 'basic'],
         Genid::ID => ['registered', Genid::ID, 'RDF 1.1 Concepts §3.5', Genid::REFERENCE, 'basic'],
         Ni::ID => ['registered', Ni::ID, 'RFC 6920 §§3–4', Ni::REFERENCE, 'basic'],
+        StunKey::ID => ['registered', StunKey::ID, 'RFC 7635 §4.1.1', StunKey::REFERENCE, 'basic'],
         IdpProxy::ID => ['registered', IdpProxy::ID, 'RFC 8827 §7.5', IdpProxy::REFERENCE, 'basic'],
         LookingGlass::ID => ['registered', LookingGlass::ID, 'RFC 8522 §2', LookingGlass::REFERENCE, 'basic'],
         Hoba::ID => ['registered', Hoba::ID, 'RFC 7486 §6', Hoba::REFERENCE, 'basic'],
@@ -159,7 +161,7 @@ final class ResourceCatalog
     {
         return match ($id) {
             Ashrae::ID, Coap::ID, CoapEap::ID, Dots::ID, Edhoc::ID, Masque::ID, Mercure::ID, Rd::ID, Thread::ID => HandlingKind::ExternalService,
-            AcmeChallenge::ID, AppSpecific::ID, Brski::ID, Cmp::ID, CyclicTrigger::ID, Est::ID, Genid::ID, Hoba::ID, IdpProxy::ID, LookingGlass::ID, Ni::ID, PkiValidation::ID => HandlingKind::Service,
+            AcmeChallenge::ID, AppSpecific::ID, Brski::ID, Cmp::ID, CyclicTrigger::ID, Est::ID, Genid::ID, Hoba::ID, IdpProxy::ID, LookingGlass::ID, Ni::ID, PkiValidation::ID, StunKey::ID => HandlingKind::Service,
             default => $route === null ? null : HandlingKind::Route,
         };
     }

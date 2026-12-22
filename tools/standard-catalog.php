@@ -17,6 +17,7 @@ $groups = [
         'dots' => 'DDoS mitigation signaling over CoAP.',
         'edhoc' => 'EDHOC key exchange over CoAP.',
         'est' => 'Certificate enrollment over secure transport with an application handler.',
+        'stun-key' => 'STUN key delivery over mutually authenticated HTTPS.',
         'security.txt' => 'Vulnerability disclosure contacts and policy.',
         'gpc.json' => 'Global Privacy Control declaration.',
         'http-opportunistic' => 'HTTP origins for opportunistic encryption (Historic).',

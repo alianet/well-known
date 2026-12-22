@@ -19,6 +19,7 @@ See the [supported URI catalog](../../README.md#supported-well-known-uris) for m
 - [`privacy-sandbox-attestations.json`](privacy-sandbox-attestations.json.md)
 - [`related-website-set.json`](related-website-set.json.md)
 - [`security.txt`](security.txt.md)
+- [`stun-key`](stun-key.md)
 - [`tdmrep.json`](tdmrep.json.md)
 - [`tpcd/grace-period.json`](tpcd.md)
 

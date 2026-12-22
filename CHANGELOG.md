@@ -9,6 +9,8 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Add application-authorized STUN key delivery over mutual TLS.
+
 - Validate and publish deprecated TPCD grace period JSON files.
 
 - Validate and publish deprecated Related Website Set files for primary and member sites.

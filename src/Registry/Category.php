@@ -21,7 +21,7 @@ enum Category: string
             'jmap', 'mta-sts.txt' => self::Mail,
             'acme-challenge', 'brski', 'cmp', 'coap-eap', 'csaf', 'csaf-aggregator', 'dots', 'edhoc', 'est', 'http-opportunistic',
             'mud', 'pki-validation', 'privacy-sandbox-attestations.json', 'related-website-set.json',
-            'sbom', 'security.txt', 'tpcd' => self::Security,
+            'sbom', 'security.txt', 'stun-key', 'tpcd' => self::Security,
             default => self::Other,
         };
     }
