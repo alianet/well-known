@@ -38,6 +38,7 @@ final class ResourceCatalogTest extends TestCase
             'cyclic-trigger',
             'dots',
             'edhoc',
+            'rd',
             'est',
             'genid',
             'pki-validation',
@@ -50,7 +51,7 @@ final class ResourceCatalogTest extends TestCase
             self::HISTORICAL,
         ]);
         sort($expected, \SORT_STRING);
-        self::assertCount(47, $all);
+        self::assertCount(48, $all);
         self::assertSame($expected, array_column($all, 'id'));
         self::assertSame(Standard::cases(), ResourceCatalog::staticDocuments());
 
@@ -61,7 +62,7 @@ final class ResourceCatalogTest extends TestCase
             $route = Route::tryFrom($id);
             self::assertSame($standard, $capability->standard);
             self::assertSame($route, $capability->httpRoute);
-            if (\in_array($id, ['ashrae', 'coap', 'coap-eap', 'edhoc', 'mercure'], true)) {
+            if (\in_array($id, ['ashrae', 'coap', 'coap-eap', 'edhoc', 'mercure', 'rd'], true)) {
                 self::assertSame([], $capability->httpMethods());
                 self::assertSame([], $capability->publicationModes());
                 self::assertSame(PathStrategy::Fixed, $capability->pathStrategy);

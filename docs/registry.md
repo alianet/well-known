@@ -90,7 +90,7 @@ The L0 column describes catalog metadata. Categories are assigned by this librar
 | <code>private-token-issuer-directory</code> | permanent | other | L0 | <code>[RFC 9578]</code> |
 | <code>probing.txt</code> | permanent | other | L0 | <code>[RFC 9511]</code> |
 | <code>pvd</code> | permanent | other | L0 | <code>[RFC 8801]</code> |
-| <code>rd</code> | permanent | other | L0 | <code>[RFC 9176]</code> |
+| <code>rd</code> | permanent | discovery | L0 | <code>[RFC 9176]</code> |
 | <code>related-website-set.json</code> | deprecated | other | L0 | <code>[https://github.com/GoogleChrome/related-website-sets/blob/main/Well-Known-Specification.md]</code> |
 | <code>reload-config</code> | permanent | other | L0 | <code>[RFC 6940]</code> |
 | <code>repute-template</code> | permanent | other | L0 | <code>[RFC 7072]</code> |

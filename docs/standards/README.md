@@ -72,6 +72,7 @@ See the [supported URI catalog](../../README.md#supported-well-known-uris) for m
 - [`looking-glass`](looking-glass.md)
 - [`masque`](masque.md)
 - [`mercure`](mercure.md)
+- [`rd`](rd.md)
 
 ## Open source and funding
 

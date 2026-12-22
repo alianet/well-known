@@ -9,6 +9,8 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Describe external CoRE Resource Directory simple registration and reject HTTP providers under `rd`.
+
 - Serve origin-bound pki-validation proofs and checked 307 redirects.
 
 - Resolve RFC 6920 names with digest verification and safe redirects.

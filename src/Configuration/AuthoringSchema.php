@@ -17,6 +17,7 @@ use Alianet\WellKnown\Http\Edhoc;
 use Alianet\WellKnown\Http\EndpointUri;
 use Alianet\WellKnown\Http\Masque;
 use Alianet\WellKnown\Http\Mercure;
+use Alianet\WellKnown\Http\Rd;
 use Alianet\WellKnown\Http\Route;
 use JsonException;
 use LogicException;
@@ -200,6 +201,7 @@ final class AuthoringSchema
             Masque::ID => Masque::NOTICE,
             Mercure::ID => Mercure::NOTICE,
             Edhoc::ID => Edhoc::NOTICE,
+            Rd::ID => Rd::NOTICE,
             Coap::ID => Coap::NOTICE,
             Ashrae::ID => Ashrae::NOTICE,
         ][$resource->id] ?? 'No authoring or publication capability.';

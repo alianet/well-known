@@ -39,7 +39,6 @@ privacy-sandbox-attestations.json
 private-token-issuer-directory
 probing.txt
 pvd
-rd
 related-website-set.json
 reload-config
 repute-template

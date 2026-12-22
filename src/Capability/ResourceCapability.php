@@ -28,6 +28,7 @@ use Alianet\WellKnown\Http\Mercure;
 use Alianet\WellKnown\Http\Ni;
 use Alianet\WellKnown\Http\Origin;
 use Alianet\WellKnown\Http\PkiValidation;
+use Alianet\WellKnown\Http\Rd;
 use Alianet\WellKnown\Http\Route;
 use Alianet\WellKnown\Registry\Registry;
 use Alianet\WellKnown\Registry\Status;
@@ -192,6 +193,7 @@ final readonly class ResourceCapability
             Coap::ID => [Coap::path()->template, null, PathStrategy::Fixed],
             CoapEap::ID => [CoapEap::path()->template, CoapEap::MEDIA_TYPE, PathStrategy::Fixed],
             Edhoc::ID => [Edhoc::path()->template, Edhoc::MEDIA_TYPE, PathStrategy::Fixed],
+            Rd::ID => [Rd::path()->template, null, PathStrategy::Fixed],
             default => throw new LogicException('Missing service metadata.'),
         };
     }
