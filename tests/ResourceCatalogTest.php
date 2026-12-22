@@ -35,11 +35,12 @@ final class ResourceCatalogTest extends TestCase
             'cmp',
             'coap',
             'coap-eap',
+            'cyclic-trigger',
             'dots',
             self::HISTORICAL,
         ]);
         sort($expected, \SORT_STRING);
-        self::assertCount(36, $all);
+        self::assertCount(37, $all);
         self::assertSame($expected, array_column($all, 'id'));
         self::assertSame(Standard::cases(), ResourceCatalog::staticDocuments());
 
@@ -64,6 +65,13 @@ final class ResourceCatalogTest extends TestCase
                 self::assertSame(PathStrategy::Template, $capability->pathStrategy);
                 self::assertSame('/.well-known/dots/{operation}', $capability->basePath);
                 self::assertSame('application/dots+cbor', $capability->mediaType);
+                continue;
+            }
+            if ($id === 'cyclic-trigger') {
+                self::assertSame(['POST'], $capability->httpMethods());
+                self::assertSame('/.well-known/cyclic-trigger/go', $capability->basePath);
+                self::assertSame('application/json', $capability->mediaType);
+                self::assertSame([PublicationMode::Dynamic], $capability->publicationModes());
                 continue;
             }
             if ($id === 'cmp') {

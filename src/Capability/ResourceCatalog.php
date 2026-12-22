@@ -13,6 +13,7 @@ use Alianet\WellKnown\Http\Brski;
 use Alianet\WellKnown\Http\Cmp;
 use Alianet\WellKnown\Http\Coap;
 use Alianet\WellKnown\Http\CoapEap;
+use Alianet\WellKnown\Http\CyclicTrigger;
 use Alianet\WellKnown\Http\Dots;
 use Alianet\WellKnown\Http\Route;
 
@@ -34,6 +35,7 @@ final class ResourceCatalog
         ],
         Brski::ID => ['registered', Brski::ID, 'RFC 8995 §5 and BRSKI-PRM draft 23 §7', Brski::REFERENCE, 'basic'],
         Cmp::ID => ['registered', Cmp::ID, 'RFC 9811 §3', Cmp::REFERENCE, 'basic'],
+        CyclicTrigger::ID => ['registered-subpath', CyclicTrigger::ID, 'SmartStandards 2026-06-23', CyclicTrigger::REFERENCE, 'basic'],
         Coap::ID => ['registered', Coap::ID, 'RFC 8323 §§4, 8.3–8.4', Coap::REFERENCE, 'none'],
         CoapEap::ID => ['registered', CoapEap::ID, 'RFC 9820 §§3.2, 4, 9.3–9.6', CoapEap::REFERENCE, 'none'],
         Dots::ID => ['registered', Dots::ID, 'RFC 9132 §§4.2, 4.4–4.7, 10.2–10.4', Dots::REFERENCE, 'none'],
@@ -133,7 +135,7 @@ final class ResourceCatalog
     {
         return match ($id) {
             Ashrae::ID, Coap::ID, CoapEap::ID, Dots::ID => HandlingKind::ExternalService,
-            AcmeChallenge::ID, AppSpecific::ID, Brski::ID, Cmp::ID => HandlingKind::Service,
+            AcmeChallenge::ID, AppSpecific::ID, Brski::ID, Cmp::ID, CyclicTrigger::ID => HandlingKind::Service,
             default => $route === null ? null : HandlingKind::Route,
         };
     }

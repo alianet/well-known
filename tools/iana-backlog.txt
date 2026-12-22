@@ -7,7 +7,6 @@ csaf
 csaf-aggregator
 csipaus
 csvm
-cyclic-trigger
 did-configuration.json
 dnt
 dnt-policy.txt

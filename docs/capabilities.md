@@ -64,6 +64,8 @@ Every archive row must include an eighth column, `Removed On`, with a valid
 `YYYY-MM-DD` date. Invalid dates and incorrect row widths raise
 `UnexpectedValueException`.
 
+[Cyclic trigger](standards/cyclic-trigger.md) is a dynamic POST service with a fixed path and application handler.
+
 [CMP](standards/cmp.md) is an L3 POST service. The base path expands to exact paths for HTTP operations and configured profiles.
 
 [BRSKI](standards/brski.md) is an L3 service. Its catalog methods are the

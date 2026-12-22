@@ -11,6 +11,8 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 - Describe external DOTS signaling and reject HTTP routes under its prefix.
 
+- Add an opt-in cyclic trigger POST service with redacted JSON faults.
+
 - Catalog the external CoAP-EAP trigger and reject HTTP and file publication.
 
 - Describe external CoAP over WebSockets and validate handshake upstreams.
