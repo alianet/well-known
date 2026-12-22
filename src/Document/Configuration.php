@@ -4,12 +4,17 @@ declare(strict_types=1);
 
 namespace Alianet\WellKnown\Document;
 
+use Alianet\WellKnown\Configuration\RedirectRoute;
+use Alianet\WellKnown\Http\Route;
 use InvalidArgumentException;
 
 final readonly class Configuration
 {
-    /** @param array<string, Document> $documents */
-    private function __construct(public array $documents) {}
+    /**
+     * @param array<string, Document> $documents
+     * @param array<string, RedirectRoute> $routes
+     */
+    private function __construct(public array $documents, public array $routes) {}
 
     /** @param array<array-key, mixed> $config */
     public static function fromArray(array $config): self
@@ -24,7 +29,18 @@ final readonly class Configuration
         }
 
         $documents = [];
+        $routes = [];
         foreach ($endpoints as $id => $settings) {
+            $route = self::standaloneRoute($id);
+            if ($route !== null) {
+                $redirect = RedirectRoute::fromSettings($route, $settings);
+                if ($redirect !== null) {
+                    $routes[$route->value] = $redirect;
+                }
+
+                continue;
+            }
+
             $document = self::enabledDocument($id, $settings);
             if ($document === null) {
                 continue;
@@ -34,7 +50,15 @@ final readonly class Configuration
         }
 
         ksort($documents);
-        return new self($documents);
+        ksort($routes);
+        return new self($documents, $routes);
+    }
+
+    private static function standaloneRoute(int|string $id): ?Route
+    {
+        $route = \is_string($id) ? Route::tryFrom($id) : null;
+
+        return $route === Route::WebFinger || $route?->isRedirect() === true ? $route : null;
     }
 
     private static function enabledDocument(int|string $id, mixed $settings): ?Document

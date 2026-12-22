@@ -79,6 +79,8 @@ targets under `/.well-known`. It never contacts the target.
 
 ## Configuration
 
+See [redirect configuration](../authoring-schema.md#redirects) for array input and publication assessment.
+
 Core opt-in example.
 
 ```php

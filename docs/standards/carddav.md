@@ -82,6 +82,8 @@ targets under `/.well-known`. It never contacts the target.
 
 ## Configuration
 
+See [redirect configuration](../authoring-schema.md#redirects) for array input and publication assessment.
+
 CardDAV is disabled by default. Register the endpoint explicitly to enable
 the Core redirect.
 

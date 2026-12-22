@@ -84,6 +84,8 @@ destination.
 
 ## Configuration
 
+See [redirect configuration](../authoring-schema.md#redirects) for array input and publication assessment.
+
 Core opt-in example.
 
 ```php

@@ -4,10 +4,13 @@ declare(strict_types=1);
 
 namespace Alianet\WellKnown\Configuration;
 
+use Alianet\WellKnown\Capability\PublicationMode;
 use Alianet\WellKnown\Capability\ResourceCapability;
 use Alianet\WellKnown\Capability\ResourceCatalog;
 use Alianet\WellKnown\Document\Standard;
 use Alianet\WellKnown\Document\ValidationProfile;
+use Alianet\WellKnown\Http\EndpointUri;
+use Alianet\WellKnown\Http\Route;
 use JsonException;
 use LogicException;
 
@@ -78,6 +81,24 @@ final class AuthoringSchema
      */
     public function staticConfiguration(array $standards): array
     {
+        return $this->buildConfiguration($standards, false);
+    }
+
+    /**
+     * @param list<Standard> $standards
+     * @return array<string, mixed>
+     */
+    public function configuration(array $standards): array
+    {
+        return $this->buildConfiguration($standards, true);
+    }
+
+    /**
+     * @param list<Standard> $standards
+     * @return array<string, mixed>
+     */
+    private function buildConfiguration(array $standards, bool $includeRoutes): array
+    {
         $endpoints = [];
         $settings = [
             'enabled' => ['type' => 'boolean', 'default' => self::disabledEndpoint()['enabled']],
@@ -99,6 +120,16 @@ final class AuthoringSchema
             ];
         }
 
+        if ($includeRoutes) {
+            foreach (Route::cases() as $route) {
+                if (!$route->isRedirect()) {
+                    continue;
+                }
+
+                $endpoints[$route->value] = self::redirectSettings();
+            }
+        }
+
         return [
             '$schema' => self::DIALECT,
             'x-authoring-version' => self::VERSION,
@@ -111,6 +142,22 @@ final class AuthoringSchema
                     'additionalProperties' => false,
                 ],
             ],
+        ];
+    }
+
+    /** @return array<string, mixed> */
+    private static function redirectSettings(): array
+    {
+        return [
+            'type' => 'object',
+            'additionalProperties' => false,
+            'properties' => [
+                'enabled' => ['type' => 'boolean', 'default' => self::disabledEndpoint()['enabled']],
+                'mode' => ['const' => PublicationMode::Redirect->value],
+                'location' => ['type' => 'string', 'minLength' => 1, 'maxLength' => EndpointUri::MAX_REDIRECT_LENGTH],
+            ],
+            'if' => ['required' => ['enabled'], 'properties' => ['enabled' => ['const' => true]]],
+            'then' => ['required' => ['mode', 'location']],
         ];
     }
 
@@ -135,6 +182,16 @@ final class AuthoringSchema
                 'adapter-options' => 'Route inputs depend on the HTTP adapter.',
                 'catalog-only' => 'No authoring or publication capability.',
             },
-        ];
+        ] + self::routeMetadata($resource->httpRoute);
+    }
+
+    /** @return array<string, mixed> */
+    private static function routeMetadata(?Route $route): array
+    {
+        return match (true) {
+            $route === Route::WebFinger => ['requiresApplicationService' => true],
+            $route?->isRedirect() === true => ['routeSettings' => self::redirectSettings()],
+            default => [],
+        };
     }
 }

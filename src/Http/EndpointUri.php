@@ -7,6 +7,8 @@ namespace Alianet\WellKnown\Http;
 /** @internal */
 final class EndpointUri
 {
+    public const int MAX_REDIRECT_LENGTH = 2048;
+
     public static function dnsHost(string $host): bool
     {
         return filter_var($host, \FILTER_VALIDATE_DOMAIN, \FILTER_FLAG_HOSTNAME) !== false
@@ -52,7 +54,7 @@ final class EndpointUri
     /** Local absolute path or HTTPS DNS URL suitable for a Location header. */
     public static function isSafeRedirectTarget(string $uri): bool
     {
-        if (\strlen($uri) > 2048) {
+        if (\strlen($uri) > self::MAX_REDIRECT_LENGTH) {
             return false;
         }
 

@@ -31,3 +31,43 @@ Apple merchant proofs use the original issued text in `content`. The `writeOnly`
 The envelope's `version` and the static schema's `x-authoring-version` identify the schema contract. Version 1 consumers should tolerate additive metadata keys and newly supported resource IDs. Property ordering is deterministic for the same package build and selected standard order. Consumers should compare resources by exact ID and avoid relying on field order.
 
 A change to the meaning or structure of the envelope requires a new major schema version. Field corrections and new supported fields can change an individual schema within that version as the underlying package evolves. Pin the Core package version when reproducible IDE validation is needed, regenerate exports on upgrade and reassess existing configurations. Older editors can continue using their pinned export. Treat exported data as metadata and never execute input based on a schema annotation.
+
+## Redirects
+
+Use `AuthoringSchema::load()->configuration(Standard::cases())` for documents
+and redirects together, or pass `[]` for redirects alone. The static export
+still covers only the selected documents. In the catalog, `routeSettings`
+describes the entire redirect entry. WebFinger has
+`requiresApplicationService: true` and requires an application provider.
+
+```php
+use Alianet\WellKnown\Document\Configuration;
+use Alianet\WellKnown\Publication\AssessmentStatus;
+
+$config = Configuration::fromArray(['endpoints' => [
+    'caldav' => ['enabled' => true, 'mode' => 'redirect', 'location' => '/dav'],
+    'carddav' => ['enabled' => false],
+    'change-password' => ['enabled' => false, 'mode' => 'redirect', 'location' => '/account/password'],
+]]);
+
+foreach ($config->routes as $id => $entry) {
+    $assessment = $entry->assess('https://calendar.example');
+    if ($assessment->publication === AssessmentStatus::Accepted) {
+        $methods = $entry->policy->methods;
+        $status = $entry->policy->successStatus;
+        $destination = $entry->location;
+    }
+}
+```
+
+Omitting `enabled` disables the route. An active redirect requires both
+`mode: redirect` and `location`. Core checks supplied targets even when
+disabled. Use a safe root-relative path or an HTTPS DNS URL up to 2048 bytes.
+Core rejects credentials, control characters, discovery loops and unknown
+settings. Pass the selected validation profile as the second argument to
+`assess()`. The default is strict. Static generation ignores redirects.
+
+Catch `Alianet\WellKnown\Configuration\InvalidRouteConfiguration` and read
+`$error->issue->code` and `$error->issue->path`. A `webfinger` entry always
+raises `application_service_required`. See [WebFinger](standards/webfinger.md)
+for provider registration.

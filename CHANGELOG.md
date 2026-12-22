@@ -7,6 +7,10 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- Configure and assess CalDAV, CardDAV and change-password redirects alongside documents. The mixed authoring schema describes redirect settings. WebFinger configuration reports `application_service_required`.
+
 ## [0.1.0] - 2026-12-04
 
 First public release of Alianet Well-Known.
