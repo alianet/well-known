@@ -13,6 +13,7 @@ use Alianet\WellKnown\Http\AppSpecific;
 use Alianet\WellKnown\Http\Ashrae;
 use Alianet\WellKnown\Http\Brski;
 use Alianet\WellKnown\Http\Cmp;
+use Alianet\WellKnown\Http\Coap;
 use Alianet\WellKnown\Http\Origin;
 use Alianet\WellKnown\Http\Route;
 use Alianet\WellKnown\Registry\Registry;
@@ -120,6 +121,7 @@ final readonly class ResourceCapability
             Cmp::ID => [Cmp::BASE, Cmp::MEDIA_TYPE, PathStrategy::Template],
             AppSpecific::ID => [AppSpecific::TEMPLATE, null, PathStrategy::Template],
             Ashrae::ID => [Ashrae::path()->template, 'text/plain', PathStrategy::Fixed],
+            Coap::ID => [Coap::path()->template, null, PathStrategy::Fixed],
             AcmeChallenge::ID => [AcmeChallenge::path()->template, AcmeChallenge::MEDIA_TYPE, PathStrategy::Template],
             default => throw new LogicException('Missing service metadata.'),
         };

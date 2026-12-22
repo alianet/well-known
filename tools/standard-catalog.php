@@ -54,6 +54,7 @@ $groups = [
     ],
     'APIs and artificial intelligence' => [
         'ashrae' => 'BACnet/WS server discovery.',
+        'coap' => 'CoAP over WebSockets.',
         'api-catalog' => 'JSON Linkset with a catalog Link on GET and HEAD in dynamic'
             . ' and generated Apache/Nginx hosting.',
         'agent-card.json' => 'Agent-to-Agent discovery metadata.',

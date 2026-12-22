@@ -58,6 +58,7 @@ See the [supported URI catalog](../../README.md#supported-well-known-uris) for m
 - [`agent-card.json`](agent-card.json.md)
 - [`api-catalog`](api-catalog.md)
 - [`ashrae`](ashrae.md)
+- [`coap`](coap.md)
 
 ## Open source and funding
 

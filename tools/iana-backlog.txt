@@ -2,7 +2,6 @@ amphtml
 bluejetty
 broadband-labels
 cdmi
-coap
 coap-eap
 core
 csaf

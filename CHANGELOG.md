@@ -9,6 +9,8 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Describe external CoAP over WebSockets and validate handshake upstreams.
+
 - Add CMP HTTP dispatch, profile routes and temporary redirects.
 
 - Dispatch BRSKI operations to application handlers and support voucher request delegation.
