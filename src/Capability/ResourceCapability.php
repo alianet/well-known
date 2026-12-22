@@ -25,6 +25,7 @@ use Alianet\WellKnown\Http\IdpProxy;
 use Alianet\WellKnown\Http\LookingGlass;
 use Alianet\WellKnown\Http\Masque;
 use Alianet\WellKnown\Http\Mercure;
+use Alianet\WellKnown\Http\Ni;
 use Alianet\WellKnown\Http\Origin;
 use Alianet\WellKnown\Http\Route;
 use Alianet\WellKnown\Registry\Registry;
@@ -49,6 +50,7 @@ final readonly class ResourceCapability
         AcmeChallenge::ID => AcmeChallenge::METHODS,
         AppSpecific::ID => AppSpecific::METHODS,
         Genid::ID => Genid::METHODS,
+        Ni::ID => Ni::METHODS,
         IdpProxy::ID => IdpProxy::METHODS,
         LookingGlass::ID => LookingGlass::METHODS,
     ];
@@ -144,6 +146,7 @@ final readonly class ResourceCapability
     private static function serviceMetadata(string $id): array
     {
         return match ($id) {
+            Ni::ID => [Ni::path()->template, null, PathStrategy::Template],
             Brski::ID => [Brski::TEMPLATE, null, PathStrategy::Template],
             Cmp::ID => [Cmp::BASE, Cmp::MEDIA_TYPE, PathStrategy::Template],
             Est::ID => [Est::TEMPLATE, null, PathStrategy::Template],

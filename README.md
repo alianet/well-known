@@ -118,6 +118,7 @@ OAuth and OpenID Connect discovery support static publication for root identifie
 | `/.well-known/hoba/{operation}` | Origin-bound authentication with application-managed keys and challenges. | L3 | C0 | Dynamic, Redirect | Route options | [Guide](docs/standards/hoba.md) |
 | `/.well-known/idp-proxy/{protocol}` | Application JavaScript for WebRTC identity providers. | L3 | C0 | Dynamic, Redirect | Route options | [Guide](docs/standards/idp-proxy.md) |
 | `/.well-known/jwks.json` | Public JSON Web Key Set at a conventional path. | L2 | C0 | Static, Dynamic | Fields | [Guide](docs/standards/jwks.json.md) |
+| `/.well-known/ni/{algorithm}/{digest}` | Retrieval of public objects by digest. | L3 | C0 | Dynamic, Redirect | Route options | [Guide](docs/standards/ni.md) |
 | `/.well-known/nostr.json` | Nostr names, public keys and relay hints with browser CORS. | L2 | C0 | Static, Dynamic | Fields | [Guide](docs/standards/nostr.json.md) |
 | `/.well-known/oauth-authorization-server` | OAuth authorization server metadata. | L2 | C0 | Static, Dynamic | Fields | [Guide](docs/standards/oauth-authorization-server.md) |
 | `/.well-known/oauth-protected-resource` | OAuth protected resource metadata. | L2 | C0 | Static, Dynamic | Fields | [Guide](docs/standards/oauth-protected-resource.md) |

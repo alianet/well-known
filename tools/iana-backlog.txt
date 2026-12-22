@@ -27,7 +27,6 @@ keybase.txt
 knx
 mud
 nfv-oauth-server-configuration
-ni
 ohttp-gateway
 ojobpub.json
 open-resource-discovery

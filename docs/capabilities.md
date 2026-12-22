@@ -90,3 +90,5 @@ union across operations. Redirect mode covers requestvoucher only.
 [Looking Glass](standards/looking-glass.md) validates v1 requests and application JSend responses.
 
 [HOBA](standards/hoba.md) handles registration, logout and challenge POSTs with a trusted application handler or a same-origin redirect.
+
+[Named information](standards/ni.md) verifies public object bytes against their name or redirects GET and HEAD.
