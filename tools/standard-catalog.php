@@ -21,6 +21,7 @@ $groups = [
         'gpc.json' => 'Global Privacy Control declaration.',
         'http-opportunistic' => 'HTTP origins for opportunistic encryption (Historic).',
         'privacy-sandbox-attestations.json' => 'Google Privacy Sandbox attestation file (deprecated).',
+        'related-website-set.json' => 'Related Website Set primary or member file (deprecated).',
         'mud' => 'Manufacturer Usage Description file at the withdrawn registration.',
         'tdmrep.json' => 'Text and data mining reservation rules.',
         'change-password' => 'Password change page discovery.',

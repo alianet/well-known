@@ -20,7 +20,8 @@ enum Category: string
             'oauth-protected-resource', 'openid-configuration', 'openid-federation', 'webauthn' => self::Identity,
             'jmap', 'mta-sts.txt' => self::Mail,
             'acme-challenge', 'brski', 'cmp', 'coap-eap', 'csaf', 'csaf-aggregator', 'dots', 'edhoc', 'est', 'http-opportunistic',
-            'mud', 'pki-validation', 'privacy-sandbox-attestations.json', 'sbom', 'security.txt' => self::Security,
+            'mud', 'pki-validation', 'privacy-sandbox-attestations.json', 'related-website-set.json',
+            'sbom', 'security.txt' => self::Security,
             default => self::Other,
         };
     }

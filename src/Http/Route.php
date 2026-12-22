@@ -40,6 +40,7 @@ enum Route: string
     case HttpOpportunistic = 'http-opportunistic';
     case Mud = 'mud';
     case PrivacySandboxAttestations = 'privacy-sandbox-attestations.json';
+    case RelatedWebsiteSet = 'related-website-set.json';
 
     public const string WEBFINGER_MEDIA_TYPE = 'application/jrd+json';
 

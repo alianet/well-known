@@ -95,6 +95,17 @@ final class Definitions
                 'Strict Privacy Sandbox attestation publication requires HTTPS.',
                 fileTypes: PrivacySandboxAttestations::TYPES,
             ),
+            Standard::RelatedWebsiteSet->value => new StandardDefinition(
+                'https://github.com/GoogleChrome/related-website-sets/blob/main/Well-Known-Specification.md',
+                new DocumentMetadata('Related Website Sets (archived 2025-11-24)', 'raw'),
+                static fn(Fields $fields, ValidationProfile $profile): RenderedDocument
+                    => RelatedWebsiteSet::file($fields, $profile, $discoveryLimit),
+                OriginRule::Https,
+                'Related Website Sets require HTTPS.',
+                binding: static function (Fields $fields, PublicationContext $context) use ($discoveryLimit): void {
+                    RelatedWebsiteSet::bind($fields, $context, $discoveryLimit);
+                },
+            ),
             Standard::Gpc->value => new StandardDefinition(
                 'https://www.w3.org/TR/2026/WD-gpc-20260924/#gpc-support-representation',
                 new DocumentMetadata(

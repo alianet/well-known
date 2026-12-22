@@ -27,6 +27,13 @@ final class DocumentEncoder
     public static function file(Fields $fields, array $allowedTypes, SizeLimit $limit): RenderedDocument
     {
         $fields->only('content', 'mediaType');
+
+        return self::fileContent($fields, $allowedTypes, $limit);
+    }
+
+    /** @param non-empty-list<string> $allowedTypes */
+    public static function fileContent(Fields $fields, array $allowedTypes, SizeLimit $limit): RenderedDocument
+    {
         $type = $fields->string('mediaType');
         $name = '[A-Za-z0-9][A-Za-z0-9!#$&^_.+-]{0,126}';
         if (!\in_array($type, $allowedTypes, true) || preg_match("~\\A$name/$name\\z~", $type) !== 1) {

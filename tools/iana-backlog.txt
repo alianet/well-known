@@ -36,7 +36,6 @@ posh
 private-token-issuer-directory
 probing.txt
 pvd
-related-website-set.json
 reload-config
 repute-template
 resourcesync

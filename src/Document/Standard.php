@@ -37,6 +37,7 @@ enum Standard: string implements EndpointDefinition, DocumentProvider, Validator
     case HttpOpportunistic = 'http-opportunistic';
     case Mud = 'mud';
     case PrivacySandboxAttestations = 'privacy-sandbox-attestations.json';
+    case RelatedWebsiteSet = 'related-website-set.json';
 
     public function id(): string
     {
