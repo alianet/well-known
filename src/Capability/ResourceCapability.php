@@ -19,6 +19,7 @@ use Alianet\WellKnown\Http\CyclicTrigger;
 use Alianet\WellKnown\Http\Dots;
 use Alianet\WellKnown\Http\Edhoc;
 use Alianet\WellKnown\Http\Est;
+use Alianet\WellKnown\Http\Genid;
 use Alianet\WellKnown\Http\Origin;
 use Alianet\WellKnown\Http\Route;
 use Alianet\WellKnown\Registry\Registry;
@@ -27,6 +28,12 @@ use LogicException;
 
 final readonly class ResourceCapability
 {
+    private const array LOOKUP_METHODS = [
+        AcmeChallenge::ID => AcmeChallenge::METHODS,
+        AppSpecific::ID => AppSpecific::METHODS,
+        Genid::ID => Genid::METHODS,
+    ];
+
     public string $basePath;
     public PathStrategy $pathStrategy;
     public ?string $mediaType;
@@ -96,9 +103,7 @@ final readonly class ResourceCapability
         return match ($this->id) {
             Brski::ID, Est::ID => ['POST', 'GET', 'HEAD'],
             Cmp::ID, CyclicTrigger::ID => ['POST'],
-            AppSpecific::ID => AppSpecific::METHODS,
-            AcmeChallenge::ID => AcmeChallenge::METHODS,
-            default => $this->httpRoute?->methods() ?? [],
+            default => self::LOOKUP_METHODS[$this->id] ?? $this->httpRoute?->methods() ?? [],
         };
     }
 
@@ -132,7 +137,16 @@ final readonly class ResourceCapability
             Cmp::ID => [Cmp::BASE, Cmp::MEDIA_TYPE, PathStrategy::Template],
             Est::ID => [Est::TEMPLATE, null, PathStrategy::Template],
             CyclicTrigger::ID => [CyclicTrigger::path()->template, CyclicTrigger::MEDIA_TYPE, PathStrategy::Fixed],
+            default => self::lookupMetadata($id),
+        };
+    }
+
+    /** @return array{string, ?string, PathStrategy} */
+    private static function lookupMetadata(string $id): array
+    {
+        return match ($id) {
             AppSpecific::ID => [AppSpecific::TEMPLATE, null, PathStrategy::Template],
+            Genid::ID => [Genid::path()->template, null, PathStrategy::Template],
             AcmeChallenge::ID => [AcmeChallenge::path()->template, AcmeChallenge::MEDIA_TYPE, PathStrategy::Template],
             default => self::externalMetadata($id),
         };

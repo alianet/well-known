@@ -9,6 +9,8 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Resolve RDF Skolem IRIs through a genid handler or a checked redirect.
+
 - Add EST enrollment handlers, CA labels and HTTPS redirects.
 
 - Catalog external EDHOC key exchange and reject HTTP routes.

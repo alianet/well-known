@@ -39,10 +39,11 @@ final class ResourceCatalogTest extends TestCase
             'dots',
             'edhoc',
             'est',
+            'genid',
             self::HISTORICAL,
         ]);
         sort($expected, \SORT_STRING);
-        self::assertCount(39, $all);
+        self::assertCount(40, $all);
         self::assertSame($expected, array_column($all, 'id'));
         self::assertSame(Standard::cases(), ResourceCatalog::staticDocuments());
 
@@ -90,9 +91,9 @@ final class ResourceCatalogTest extends TestCase
                 self::assertSame([PublicationMode::Dynamic, PublicationMode::Redirect], $capability->publicationModes());
                 continue;
             }
-            if ($id === 'appspecific') {
+            if ($id === 'appspecific' || $id === 'genid') {
                 self::assertSame(['GET', 'HEAD'], $capability->httpMethods());
-                self::assertSame('/.well-known/appspecific/{name}', $capability->basePath);
+                self::assertSame($id === 'genid' ? '/.well-known/genid/{id}' : '/.well-known/appspecific/{name}', $capability->basePath);
                 self::assertNull($capability->mediaType);
                 self::assertSame([PublicationMode::Dynamic, PublicationMode::Redirect], $capability->publicationModes());
                 continue;

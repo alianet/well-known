@@ -21,6 +21,7 @@ See the [supported URI catalog](../../README.md#supported-well-known-uris) for m
 
 - [`atproto-did`](atproto-did.md)
 - [`did.json`](did.json.md)
+- [`genid`](genid.md)
 - [`jwks.json`](jwks.json.md)
 - [`nostr.json`](nostr.json.md)
 - [`oauth-authorization-server`](oauth-authorization-server.md)

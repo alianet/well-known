@@ -23,6 +23,7 @@ $groups = [
         'change-password' => 'Password change page discovery.',
     ],
     'Authentication and identity' => [
+        'genid' => 'RDF Skolem IRI lookup for replaced blank nodes.',
         'oauth-authorization-server' => 'OAuth authorization server metadata.',
         'oauth-protected-resource' => 'OAuth protected resource metadata.',
         'openid-configuration' => 'OpenID Connect provider discovery.',
