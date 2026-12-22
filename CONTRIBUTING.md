@@ -61,6 +61,29 @@ backlog in `tools/iana-backlog.txt`. Remove resolved or retired items from
 that file as coverage advances. Never append new gaps. The synchronization
 workflow and ordinary QA must be able to propose newly registered suffixes.
 
+## Adding a document
+
+1. Append the public cases to `Document/Standard` and `Http/Route` under
+   `src/`. Keep existing values and order. The configuration template follows
+   Standard case order. The resource catalog sorts by concrete ID.
+2. Add one entry in `src/Document/Definitions.php`. Provide the validation
+   reference, catalog metadata, validator, origin rule and diagnostic.
+   Set the MIME type, path and identifier field, publication binding, response
+   options and byte limit as required. Use the registration's parent suffix
+   for a registered subpath. Vendor resources have no IANA suffix.
+3. Validate fields in a protocol-specific callable. Return an array for the
+   shared JSON encoder, a string for already encoded bytes, or a
+   `RenderedDocument` for a supplied file. Validation and rendering run the
+   same encoder. `DocumentEncoder::lines` terminates each line with LF or
+   CRLF. `DocumentEncoder::file` accepts inline content and an explicitly
+   allowed bare media type matching the definition. It reads no paths and
+   rejects forbidden control bytes and PEM private key markers. Apply any
+   additional format and key checks required by the protocol.
+4. Update `resources/authoring-fields.json`, the catalog count, tests,
+   guide and changelog. Check registry categorization and remove newly
+   covered suffixes from the release backlog. Verify disabled defaults,
+   profile diagnostics, origin isolation and static/HTTP parity.
+
 ## Standard documentation catalog
 
 From the Core repository, with Composer dependencies installed, regenerate

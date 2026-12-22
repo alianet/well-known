@@ -10,8 +10,12 @@ use Alianet\WellKnown\Configuration\AuthoringSchema;
 use Alianet\WellKnown\Document\Configuration;
 use Alianet\WellKnown\Document\Standard;
 use Alianet\WellKnown\Document\ValidationProfile;
+use Alianet\WellKnown\Http\Endpoint;
+use Alianet\WellKnown\Http\EndpointContext;
+use Alianet\WellKnown\Http\EndpointResolver;
 use Alianet\WellKnown\Publication\AssessmentStatus;
 use Alianet\WellKnown\Publication\PublicationAssessor;
+use Alianet\WellKnown\StaticPublishing\PublicationPlan;
 use DateTimeImmutable;
 use PHPUnit\Framework\TestCase;
 
@@ -55,7 +59,7 @@ final class AuthoringSchemaTest extends TestCase
         self::assertGreaterThan(0, $count);
     }
 
-    public function testDisabledGuideExamplesPassFieldValidation(): void
+    public function testDisabledGuideExamplesPassFieldValidationAndPublishIdenticalBytes(): void
     {
         $now = new DateTimeImmutable('2026-12-02T00:00:00Z');
         foreach (Standard::cases() as $standard) {
@@ -72,9 +76,34 @@ final class AuthoringSchemaTest extends TestCase
             self::assertFalse($config['endpoints'][$standard->value]['enabled'], $guide);
             self::assertSame([], Configuration::fromArray($config)->documents, $guide);
             $config['endpoints'][$standard->value]['enabled'] = true;
-            $document = Configuration::fromArray($config)->documents[$standard->value];
+            $configuration = Configuration::fromArray($config);
+            $document = $configuration->documents[$standard->value];
             $validation = $standard->validate($document, $now);
             self::assertTrue($validation->isValid(), $guide . ': ' . ($validation->issues[0]->message ?? ''));
+            $origin = match ($standard) {
+                Standard::MtaSts => 'https://mta-sts.example.com',
+                Standard::DidWeb => 'https://id.example.com',
+                Standard::OAuthServer, Standard::OpenId => 'https://auth.example.com',
+                Standard::OAuthResource => 'https://api.example.com',
+                default => 'https://example.com',
+            };
+            foreach (ValidationProfile::cases() as $profile) {
+                $plan = PublicationPlan::fromConfiguration($configuration, $origin, $now, $profile);
+                $file = $plan->files[substr($standard->path(), 1)];
+                $endpoint = Endpoint::discovery($document, $origin, $profile, $now);
+                $resolver = new EndpointResolver([$origin => [$endpoint]]);
+                $get = $resolver->resolve(new EndpointContext($origin, 'GET', $standard->path()), $now);
+                self::assertNotNull($get, $guide);
+                self::assertSame(200, $get->statusCode, $guide);
+                self::assertSame($file->body, $get->body, $guide);
+                self::assertSame([$file->mediaType], $get->headers['Content-Type'], $guide);
+                $head = $resolver->resolve(new EndpointContext($origin, 'HEAD', $standard->path()), $now);
+                self::assertNotNull($head, $guide);
+                self::assertSame(200, $head->statusCode, $guide);
+                self::assertSame('', $head->body, $guide);
+                self::assertSame(405, $resolver->resolve(new EndpointContext($origin, 'POST', $standard->path()))?->statusCode);
+                self::assertNull($resolver->resolve(new EndpointContext('https://other.example.net', 'GET', $standard->path())));
+            }
         }
     }
 

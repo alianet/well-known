@@ -7,6 +7,12 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- Centralize document definitions while preserving the Standard and Route APIs
+  and configuration order. Validation warns when a document's IANA registration
+  is deprecated, obsoleted or removed from the bundled snapshot.
+
 ### Added
 
 - Add origin-bound service providers, validated path templates, bounded request bodies and binary response policies.

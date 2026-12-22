@@ -34,6 +34,6 @@ final class MtaSts
         }
 
         $lines[] = "max_age: $age";
-        return implode("\r\n", $lines) . "\r\n";
+        return DocumentEncoder::lines($fields, $lines, crlf: true);
     }
 }

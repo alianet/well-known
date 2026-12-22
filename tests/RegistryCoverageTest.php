@@ -8,7 +8,11 @@ use Alianet\WellKnown\Capability\HandlingKind;
 use Alianet\WellKnown\Capability\RegistryCoverage;
 use Alianet\WellKnown\Capability\ResourceCatalog;
 use Alianet\WellKnown\Document\Configuration;
+use Alianet\WellKnown\Document\Definitions;
+use Alianet\WellKnown\Document\Fields;
+use Alianet\WellKnown\Document\Standard;
 use Alianet\WellKnown\Document\ValidationProfile;
+use Alianet\WellKnown\Document\ValidationResult;
 use Alianet\WellKnown\Registry\Registry;
 use Alianet\WellKnown\Registry\Status;
 use Alianet\WellKnown\StaticPublishing\PublicationPlan;
@@ -60,6 +64,28 @@ final class RegistryCoverageTest extends TestCase
         foreach (ValidationProfile::cases() as $profile) {
             $plan = PublicationPlan::fromConfiguration($config, 'https://example.test', profile: $profile);
             self::assertArrayHasKey('.well-known/gpc.json', $plan->files);
+        }
+    }
+
+    public function testWithdrawalWarningsUseTheRegistrationAndNeverBlockValidation(): void
+    {
+        $registry = self::snapshot(
+            "matrix,,deprecated,,,,\ngpc.json,,obsoleted,,,,\nsecurity.txt,,permanent,,,,\n",
+            "nodeinfo,,permanent,,,,,2026-12-21\n",
+        );
+        foreach ([Standard::MatrixClient, Standard::MatrixServer, Standard::Gpc, Standard::NodeInfo] as $standard) {
+            $fields = new Fields([], $standard->reference());
+            Definitions::warnIfWithdrawn($standard, $fields, $registry);
+            $result = new ValidationResult(...$fields->warnings);
+            self::assertTrue($result->isValid());
+            self::assertSame(['deprecated_registration'], array_column($result->issues, 'code'));
+            self::assertSame($standard->reference(), $result->issues[0]->reference);
+        }
+
+        foreach ([Standard::Security, Standard::Jwks] as $standard) {
+            $fields = new Fields([], $standard->reference());
+            Definitions::warnIfWithdrawn($standard, $fields, $registry);
+            self::assertSame([], $fields->warnings);
         }
     }
 

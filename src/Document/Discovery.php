@@ -6,24 +6,10 @@ namespace Alianet\WellKnown\Document;
 
 use Alianet\WellKnown\Http\EndpointUri;
 use Alianet\WellKnown\Http\Origin;
-use LogicException;
 
 /** @internal */
 final class Discovery
 {
-    public static function encode(Standard $standard, Fields $fields, ValidationProfile $profile): string
-    {
-        $encoded = match ($standard) {
-            Standard::Funding => self::funding($fields),
-            Standard::Atproto => Atproto::encode($fields),
-            Standard::AppleMerchant, Standard::AppleMerchantTxt => self::appleProof($fields),
-            Standard::MatrixClient => MatrixClient::encode($fields, $profile),
-            Standard::MatrixServer => MatrixServer::encode($fields),
-            default => null,
-        };
-        return $encoded ?? self::encodeJson($standard, $fields, $profile);
-    }
-
     public static function url(Fields $fields, string $key): string
     {
         return self::checkedUrl($fields, $key, $fields->string($key));
@@ -77,49 +63,11 @@ final class Discovery
         return $anchor;
     }
 
-    private static function encodeJson(Standard $standard, Fields $fields, ValidationProfile $profile): string
-    {
-        $data = $standard === Standard::TdmRep ? TdmRep::data($fields) : self::jsonData($standard, $fields, $profile);
-        $body = json_encode($data, \JSON_THROW_ON_ERROR | \JSON_UNESCAPED_SLASHES | \JSON_UNESCAPED_UNICODE) . "\n";
-        if ($standard === Standard::AgentCard && stripos($body, 'PRIVATE KEY-----') !== false) {
-            $fields->fail('', 'private_key', 'Agent Cards must exclude private key material.');
-        }
-        if (\strlen($body) > 262144) {
-            $fields->fail('', 'document_too_large', 'The discovery document exceeds 256 KiB.');
-        }
-
-        return $body;
-    }
-
-    /** @return array<string, mixed> */
-    private static function jsonData(Standard $standard, Fields $fields, ValidationProfile $profile): array
-    {
-        return match ($standard) {
-            Standard::OAuthServer, Standard::OAuthResource, Standard::OpenId
-                => OAuthMetadata::data($standard, $fields, $profile),
-            Standard::Jwks => PublicKeys::data($fields),
-            Standard::WebAuthn => self::webAuthn($fields),
-            Standard::Microsoft => self::microsoft($fields),
-            Standard::ApiCatalog, Standard::NodeInfo => self::links($standard, $fields, $profile),
-            Standard::AgentCard => AgentCard::data($fields),
-            default => throw new LogicException('Expected a discovery standard.'),
-        };
-    }
-
-    private static function checkedUrl(Fields $fields, string $key, string $url): string
-    {
-        if (!EndpointUri::isHttpsDnsDocumentUrl($url)) {
-            $fields->fail($key, 'invalid_https_url', 'Expected an HTTPS URL without user information or a fragment.');
-        }
-
-        return $url;
-    }
-
-    private static function funding(Fields $fields): string
+    public static function funding(Fields $fields): string
     {
         $fields->only('url', 'urls');
         if (!$fields->has('urls')) {
-            return self::url($fields, 'url') . "\n";
+            return DocumentEncoder::lines($fields, [self::url($fields, 'url')]);
         }
         if ($fields->has('url')) {
             $fields->fail('urls', 'conflicting_fields', 'Provide either url or urls.');
@@ -130,10 +78,10 @@ final class Discovery
             self::checkedUrl($fields, "urls.$index", $url);
         }
 
-        return implode("\n", $urls) . "\n";
+        return DocumentEncoder::lines($fields, $urls);
     }
 
-    private static function appleProof(Fields $fields): string
+    public static function appleProof(Fields $fields): string
     {
         $fields->only('content');
         $body = $fields->rawString('content');
@@ -155,7 +103,7 @@ final class Discovery
     }
 
     /** @return array{origins: non-empty-list<string>} */
-    private static function webAuthn(Fields $fields): array
+    public static function webAuthn(Fields $fields): array
     {
         $fields->only('origins');
         $origins = $fields->strings('origins');
@@ -177,7 +125,7 @@ final class Discovery
     }
 
     /** @return array{associatedApplications: list<array{applicationId: string}>} */
-    private static function microsoft(Fields $fields): array
+    public static function microsoft(Fields $fields): array
     {
         $fields->only('associatedApplications');
         $applications = [];
@@ -195,12 +143,8 @@ final class Discovery
     }
 
     /** @return array<string, mixed> */
-    private static function links(Standard $standard, Fields $fields, ValidationProfile $profile): array
+    public static function links(Fields $fields, ValidationProfile $profile): array
     {
-        if ($standard === Standard::NodeInfo) {
-            return self::nodeInfo($fields, $profile);
-        }
-
         $fields->only('anchor', 'urls');
         $urls = [];
         foreach ($fields->list('urls') as $index => $value) {
@@ -212,7 +156,7 @@ final class Discovery
     }
 
     /** @return array{links: list<array{rel: string, href: string}>} */
-    private static function nodeInfo(Fields $fields, ValidationProfile $profile): array
+    public static function nodeInfo(Fields $fields, ValidationProfile $profile): array
     {
         $fields->only('urls');
         $links = [];
@@ -237,5 +181,14 @@ final class Discovery
         }
 
         return ['links' => $links];
+    }
+
+    private static function checkedUrl(Fields $fields, string $key, string $url): string
+    {
+        if (!EndpointUri::isHttpsDnsDocumentUrl($url)) {
+            $fields->fail($key, 'invalid_https_url', 'Expected an HTTPS URL without user information or a fragment.');
+        }
+
+        return $url;
     }
 }

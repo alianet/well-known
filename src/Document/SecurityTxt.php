@@ -59,7 +59,7 @@ final class SecurityTxt
             $fields->warn('expires', 'expiry_too_far', 'The recommended expiration is less than one year away.');
         }
 
-        return implode("\n", $lines) . "\n";
+        return DocumentEncoder::lines($fields, $lines);
     }
 
     /** @return non-empty-list<string> */

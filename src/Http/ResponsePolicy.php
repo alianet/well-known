@@ -6,6 +6,7 @@ namespace Alianet\WellKnown\Http;
 
 use Alianet\WellKnown\Capability\ResourceCapability;
 use Alianet\WellKnown\Capability\ResourceCatalog;
+use Alianet\WellKnown\Document\Definitions;
 use Alianet\WellKnown\Document\Document;
 use Alianet\WellKnown\Document\Standard;
 use InvalidArgumentException;
@@ -28,18 +29,30 @@ final readonly class ResponsePolicy
     public static function forResource(ResourceCapability $resource, ?Document $document = null): self
     {
         $route = $resource->httpRoute;
+        $methods = $route?->methods() ?? ['GET', 'HEAD'];
+        if ($resource->standard !== null) {
+            $definition = Definitions::get($resource->standard);
+
+            return new self(
+                $methods,
+                $resource->mediaType,
+                $definition->cacheControl,
+                $definition->cors,
+                $definition->preflightStatus,
+                false,
+                $definition->catalogLink ? self::catalogAnchor($document) : null,
+                200,
+            );
+        }
 
         return new self(
-            $route?->methods() ?? ['GET', 'HEAD'],
+            $methods,
             $resource->mediaType,
             self::cacheControl($route),
-            \in_array($route, [
-                Route::MatrixClient, Route::WebFinger, Route::OAuthServer, Route::OAuthResource,
-                Route::OpenId, Route::Jwks, Route::DidWeb, Route::Nostr,
-            ], true),
-            $route === Route::MatrixClient ? 204 : null,
-            $route === Route::WebFinger || $route?->isRedirect() === true,
-            $route === Route::ApiCatalog ? self::catalogAnchor($document) : null,
+            $route === Route::WebFinger,
+            null,
+            $route !== null,
+            null,
             self::successStatus($route),
         );
     }
@@ -82,8 +95,6 @@ final readonly class ResponsePolicy
     private static function cacheControl(?Route $route): string
     {
         return match ($route) {
-            Route::MatrixServer => 'public, max-age=86400',
-            Route::MatrixClient => 'public, max-age=300',
             Route::CalDav, Route::CardDav => 'no-cache',
             default => 'no-store',
         };

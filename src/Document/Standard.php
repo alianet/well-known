@@ -7,7 +7,6 @@ namespace Alianet\WellKnown\Document;
 use Alianet\WellKnown\Capability\PathStrategy;
 use Alianet\WellKnown\Http\Origin;
 use DateTimeImmutable;
-use LogicException;
 
 enum Standard: string implements EndpointDefinition, DocumentProvider, Validator, Renderer
 {
@@ -36,35 +35,6 @@ enum Standard: string implements EndpointDefinition, DocumentProvider, Validator
     case TdmRep = 'tdmrep.json';
     case Microsoft = 'microsoft-identity-association.json';
 
-    private const array REFERENCES = [
-        self::Security->value => 'https://www.rfc-editor.org/rfc/rfc9116.html#section-2',
-        self::MtaSts->value => 'https://www.rfc-editor.org/rfc/rfc8461.html#section-3.2',
-        self::Gpc->value => 'https://www.w3.org/TR/2026/WD-gpc-20260924/#gpc-support-representation',
-        self::AssetLinks->value => 'https://developers.google.com/digital-asset-links/v1/statements',
-        self::AppleAssociation->value => 'https://developer.apple.com/documentation/xcode/supporting-associated-domains',
-        self::OAuthServer->value => 'https://www.rfc-editor.org/rfc/rfc8414.html',
-        self::OAuthResource->value => 'https://www.rfc-editor.org/rfc/rfc9728.html',
-        self::OpenId->value => 'https://openid.net/specs/openid-connect-discovery-1_0.html',
-        self::Jwks->value => 'https://www.rfc-editor.org/rfc/rfc7517.html',
-        self::WebAuthn->value => 'https://www.w3.org/TR/webauthn-3/#sctn-validating-related-origins',
-        self::AgentCard->value => 'https://a2a-protocol.org/latest/specification/',
-        self::ApiCatalog->value => 'https://www.rfc-editor.org/rfc/rfc9727.html',
-        self::Funding->value => 'https://fundingjson.org/',
-        self::NodeInfo->value => 'https://nodeinfo.diaspora.software/protocol.html',
-        self::Nostr->value => 'https://github.com/nostr-protocol/nips/blob/master/05.md',
-        self::DidWeb->value => 'https://w3c-ccg.github.io/did-method-web/',
-        self::Atproto->value => 'https://atproto.com/specs/handle#https-well-known-method',
-        self::AppleMerchant->value => 'https://developer.apple.com/documentation/applepaywebmerchantregistrationapi/'
-                . 'preparing-merchant-domains-for-verification',
-        self::AppleMerchantTxt->value => 'https://developer.apple.com/documentation/technotes/'
-                . 'tn3103-apple-pay-on-the-web-troubleshooting-guide',
-        self::MatrixClient->value => 'https://spec.matrix.org/v1.19/client-server-api/#getwell-knownmatrixclient',
-        self::MatrixServer->value => 'https://spec.matrix.org/v1.19/server-server-api/#resolving-server-names',
-        self::TdmRep->value => 'https://www.w3.org/community/reports/tdmrep/CG-FINAL-tdmrep-20240510/#sec-tdm-file',
-        self::Microsoft->value => 'https://learn.microsoft.com/en-us/entra/identity-platform/'
-                . 'howto-configure-publisher-domain',
-    ];
-
     public function id(): string
     {
         return $this->value;
@@ -77,11 +47,7 @@ enum Standard: string implements EndpointDefinition, DocumentProvider, Validator
 
     public function pathStrategy(): PathStrategy
     {
-        return match ($this) {
-            self::OAuthServer, self::OAuthResource => PathStrategy::WellKnownBeforeIdentifierPath,
-            self::OpenId => PathStrategy::WellKnownAfterIdentifierPath,
-            default => PathStrategy::Fixed,
-        };
+        return Definitions::get($this)->pathStrategy;
     }
 
     public function publicationPath(
@@ -113,19 +79,12 @@ enum Standard: string implements EndpointDefinition, DocumentProvider, Validator
 
     public function mediaType(): string
     {
-        return match ($this) {
-            self::Security => 'text/plain; charset=utf-8',
-            self::MtaSts => 'text/plain; charset=us-ascii',
-            self::Funding, self::Atproto, self::AppleMerchant, self::AppleMerchantTxt => 'text/plain',
-            self::ApiCatalog => 'application/linkset+json; profile="https://www.rfc-editor.org/info/rfc9727"',
-            self::Jwks => 'application/jwk-set+json',
-            default => 'application/json',
-        };
+        return Definitions::get($this)->mediaType;
     }
 
     public function reference(): string
     {
-        return self::REFERENCES[$this->value];
+        return Definitions::get($this)->reference;
     }
 
     /** @param array<array-key, mixed> $fields */
@@ -141,7 +100,8 @@ enum Standard: string implements EndpointDefinition, DocumentProvider, Validator
     ): ValidationResult {
         try {
             $fields = $this->fields($document);
-            $this->encode($fields, $now, $profile);
+            Definitions::get($this)->encode($fields, $now, $profile);
+            Definitions::warnIfWithdrawn($this, $fields);
 
             return new ValidationResult(...$fields->warnings);
         } catch (InvalidDocument $error) {
@@ -154,21 +114,22 @@ enum Standard: string implements EndpointDefinition, DocumentProvider, Validator
         ?DateTimeImmutable $now = null,
         ValidationProfile $profile = ValidationProfile::Strict,
     ): RenderedDocument {
-        return new RenderedDocument($this->mediaType(), $this->encode($this->fields($document), $now, $profile));
+        return Definitions::get($this)->encode($this->fields($document), $now, $profile);
     }
 
     private function boundPath(Fields $fields, Document $document, string $origin, ValidationProfile $profile): string
     {
-        $this->validatePublication($fields, $document, $origin, $profile);
+        $definition = Definitions::get($this);
+        if ($definition->binding !== null) {
+            ($definition->binding)($fields, new PublicationContext($document, $origin, $profile));
+        }
 
-        $strategy = $this->pathStrategy();
+        $strategy = $definition->pathStrategy;
         if ($strategy === PathStrategy::Fixed) {
             return $this->path();
         }
 
-        $identifier = $this === self::OAuthResource ? 'resource' : 'issuer';
-
-        return $this->identifierPath($fields, $identifier, $origin, $profile, $strategy);
+        return $this->identifierPath($fields, $definition->identifier, $origin, $profile, $strategy);
     }
 
     private function identifierPath(
@@ -190,45 +151,6 @@ enum Standard: string implements EndpointDefinition, DocumentProvider, Validator
             ? $path . $this->path() : $this->path() . $path;
     }
 
-    private function validatePublication(
-        Fields $fields,
-        Document $document,
-        string $origin,
-        ValidationProfile $profile,
-    ): void {
-        if ($this === self::Atproto) {
-            Atproto::validatePublication($fields, $profile);
-        }
-
-        if ($this === self::DidWeb) {
-            DidWeb::validatePublication($fields, Origin::fromString($origin));
-        }
-
-        $canonical = $document->fields['canonical'] ?? null;
-        if (
-            $this === self::Security && $canonical !== null
-            && (!\is_array($canonical) || !\in_array($origin . $this->path(), $canonical, true))
-        ) {
-            $fields->fail(
-                'canonical',
-                'origin_mismatch',
-                'The security.txt Canonical field must include its public URI.',
-            );
-        }
-
-        if ($this !== self::ApiCatalog) {
-            return;
-        }
-
-        $anchor = Discovery::catalogAnchor($fields, $profile);
-        $anchorOrigin = Origin::fromString(substr($anchor, 0, -\strlen($this->path())));
-        if ($anchorOrigin->key() === Origin::fromString($origin)->key()) {
-            return;
-        }
-
-        $fields->fail('anchor', 'origin_mismatch', 'The catalog anchor must match its publication URL.');
-    }
-
     private function fields(Document $document): Fields
     {
         $fields = new Fields($document->fields, $this->reference());
@@ -237,53 +159,5 @@ enum Standard: string implements EndpointDefinition, DocumentProvider, Validator
         }
 
         return $fields;
-    }
-
-    private function encode(Fields $fields, ?DateTimeImmutable $now, ValidationProfile $profile): string
-    {
-        return match ($this) {
-            self::Security => SecurityTxt::encode($fields, $now ?? new DateTimeImmutable(), $profile),
-            self::MtaSts => MtaSts::encode($fields),
-            self::Gpc, self::AssetLinks, self::DidWeb, self::Nostr => $this->encodeJson($fields),
-            self::AppleAssociation => $this->appleAssociation($fields),
-            default => Discovery::encode($this, $fields, $profile),
-        };
-    }
-
-    private function encodeJson(Fields $fields): string
-    {
-        return self::json(match ($this) {
-            self::Gpc => $this->gpc($fields),
-            self::AssetLinks => AssetLinks::data($fields),
-            self::DidWeb => DidWeb::data($fields),
-            self::Nostr => Nostr::data($fields),
-            default => throw new LogicException('Unexpected document type.'),
-        });
-    }
-
-    /** @return array{gpc: bool, lastUpdate: string} */
-    private function gpc(Fields $fields): array
-    {
-        $fields->only('gpc', 'lastUpdate');
-        $gpc = $fields->bool('gpc');
-        $fields->date('lastUpdate', allowDateOnly: true);
-
-        return ['gpc' => $gpc, 'lastUpdate' => $fields->string('lastUpdate')];
-    }
-
-    private function appleAssociation(Fields $fields): string
-    {
-        $body = self::json(AppleAssociation::data($fields));
-        if (\strlen($body) > 131072) {
-            $fields->fail('', 'document_too_large', 'The association file exceeds 128 KiB.');
-        }
-
-        return $body;
-    }
-
-    /** @param array<array-key, mixed> $data */
-    private static function json(array $data): string
-    {
-        return json_encode($data, \JSON_THROW_ON_ERROR | \JSON_UNESCAPED_SLASHES | \JSON_UNESCAPED_UNICODE) . "\n";
     }
 }

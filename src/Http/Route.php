@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Alianet\WellKnown\Http;
 
+use Alianet\WellKnown\Document\Definitions;
+use Alianet\WellKnown\Document\Standard;
+
 enum Route: string
 {
     case ChangePassword = 'change-password';
@@ -47,9 +50,13 @@ enum Route: string
     /** @return non-empty-list<string> */
     public function methods(): array
     {
+        $standard = Standard::tryFrom($this->value);
+        if ($standard !== null && Definitions::get($standard)->preflightStatus !== null) {
+            return ['GET', 'HEAD', 'OPTIONS'];
+        }
+
         return match ($this) {
             self::CalDav, self::CardDav => ['GET', 'HEAD', 'OPTIONS', 'PROPFIND'],
-            self::MatrixClient => ['GET', 'HEAD', 'OPTIONS'],
             default => ['GET', 'HEAD'],
         };
     }

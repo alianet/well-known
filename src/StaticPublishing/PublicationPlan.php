@@ -6,6 +6,7 @@ namespace Alianet\WellKnown\StaticPublishing;
 
 use Alianet\WellKnown\Capability\ResourceCatalog;
 use Alianet\WellKnown\Document\Configuration;
+use Alianet\WellKnown\Document\Definitions;
 use Alianet\WellKnown\Document\Document;
 use Alianet\WellKnown\Document\RenderedDocument;
 use Alianet\WellKnown\Document\Severity;
@@ -64,7 +65,7 @@ final readonly class PublicationPlan
             throw new UnsupportedPublication($standard->id(), new ValidationIssue(
                 'unsupported_static_path',
                 Severity::Error,
-                $standard === Standard::OAuthResource ? 'resource' : 'issuer',
+                Definitions::get($standard)->identifier,
                 'Use HTTP publishing for discovery identifiers with a path.',
                 $standard->reference(),
             ));
