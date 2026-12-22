@@ -21,6 +21,9 @@ final readonly class ServiceDefinition
         public int $maxBodyBytes = 0,
         public bool $requiresHttps = true,
     ) {
+        if ($path->suffix === CoapEap::ID) {
+            throw new InvalidArgumentException(CoapEap::NOTICE);
+        }
         if ($maxBodyBytes < 0 || $maxBodyBytes === \PHP_INT_MAX || $methods === [] || $statuses === []) {
             throw new InvalidArgumentException('Invalid service limits or empty policy.');
         }
@@ -34,14 +37,7 @@ final readonly class ServiceDefinition
                 throw new InvalidArgumentException('Invalid service response status.');
             }
         }
-        foreach ($responseHeaders as $name) {
-            if (
-                preg_match('/\A[A-Za-z][A-Za-z0-9-]*\z/', $name) !== 1
-                || \in_array(strtolower($name), ['connection', 'content-length', 'transfer-encoding', 'upgrade', 'trailer', 'te'], true)
-            ) {
-                throw new InvalidArgumentException('Invalid service response header.');
-            }
-        }
+        self::validateHeaders($responseHeaders);
     }
 
     public function accepts(EndpointResult $result): bool
@@ -59,6 +55,19 @@ final readonly class ServiceDefinition
         }
 
         return true;
+    }
+
+    /** @param list<string> $responseHeaders */
+    private static function validateHeaders(array $responseHeaders): void
+    {
+        foreach ($responseHeaders as $name) {
+            if (
+                preg_match('/\A[A-Za-z][A-Za-z0-9-]*\z/', $name) !== 1
+                || \in_array(strtolower($name), ['connection', 'content-length', 'transfer-encoding', 'upgrade', 'trailer', 'te'], true)
+            ) {
+                throw new InvalidArgumentException('Invalid service response header.');
+            }
+        }
     }
 
     private static function validValues(mixed $values): bool

@@ -69,4 +69,6 @@ Every archive row must include an eighth column, `Removed On`, with a valid
 [BRSKI](standards/brski.md) is an L3 service. Its catalog methods are the
 union across operations. Redirect mode covers requestvoucher only.
 
+[CoAP-EAP](standards/coap-eap.md) identifies an external CoAP authenticator. Its media type describes the CoAP payload.
+
 [CoAP over WebSockets](standards/coap.md) is external-only. Core validates the handshake upstream and owns no HTTP methods.

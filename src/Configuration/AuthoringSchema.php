@@ -11,6 +11,7 @@ use Alianet\WellKnown\Document\Standard;
 use Alianet\WellKnown\Document\ValidationProfile;
 use Alianet\WellKnown\Http\Ashrae;
 use Alianet\WellKnown\Http\Coap;
+use Alianet\WellKnown\Http\CoapEap;
 use Alianet\WellKnown\Http\EndpointUri;
 use Alianet\WellKnown\Http\Route;
 use JsonException;
@@ -189,11 +190,12 @@ final class AuthoringSchema
 
     private static function catalogReason(ResourceCapability $resource): string
     {
-        if ($resource->id === Coap::ID) {
-            return Coap::NOTICE;
-        }
-
-        return $resource->id === Ashrae::ID ? Ashrae::NOTICE : 'No authoring or publication capability.';
+        return match ($resource->id) {
+            CoapEap::ID => CoapEap::NOTICE,
+            Coap::ID => Coap::NOTICE,
+            Ashrae::ID => Ashrae::NOTICE,
+            default => 'No authoring or publication capability.',
+        };
     }
 
     /** @return array<string, mixed> */

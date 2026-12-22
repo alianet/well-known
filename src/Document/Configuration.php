@@ -6,6 +6,7 @@ namespace Alianet\WellKnown\Document;
 
 use Alianet\WellKnown\Configuration\RedirectRoute;
 use Alianet\WellKnown\Http\Coap;
+use Alianet\WellKnown\Http\CoapEap;
 use Alianet\WellKnown\Http\Route;
 use InvalidArgumentException;
 
@@ -57,6 +58,9 @@ final readonly class Configuration
 
     private static function standaloneRoute(int|string $id): ?Route
     {
+        if ($id === CoapEap::ID) {
+            throw new InvalidArgumentException(CoapEap::NOTICE);
+        }
         if ($id === Coap::ID) {
             throw new InvalidArgumentException(Coap::NOTICE . ' Omit coap from document and redirect configuration.');
         }
