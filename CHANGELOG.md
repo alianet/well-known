@@ -9,6 +9,8 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Validate and publish deprecated TPCD grace period JSON files.
+
 - Validate and publish deprecated Related Website Set files for primary and member sites.
 
 - Publish supplied Privacy Sandbox attestation JSON unchanged with a deprecation warning.

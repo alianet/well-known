@@ -95,6 +95,19 @@ final class Definitions
                 'Strict Privacy Sandbox attestation publication requires HTTPS.',
                 fileTypes: PrivacySandboxAttestations::TYPES,
             ),
+            Standard::Tpcd->value => new StandardDefinition(
+                'https://github.com/explainers-by-googlers/3pcd-grace-period-opt-out/blob/main/well-known-specification.md',
+                new DocumentMetadata(
+                    'TPCD grace period (2026-01-22)',
+                    'raw',
+                    classification: 'registered-subpath',
+                    parentSuffix: 'tpcd',
+                ),
+                static fn(Fields $fields): RenderedDocument => Tpcd::file($fields, $discoveryLimit),
+                OriginRule::Https,
+                'Strict TPCD publication requires HTTPS.',
+                fileTypes: Tpcd::TYPES,
+            ),
             Standard::RelatedWebsiteSet->value => new StandardDefinition(
                 'https://github.com/GoogleChrome/related-website-sets/blob/main/Well-Known-Specification.md',
                 new DocumentMetadata('Related Website Sets (archived 2025-11-24)', 'raw'),

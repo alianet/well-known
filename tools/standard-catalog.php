@@ -22,6 +22,7 @@ $groups = [
         'http-opportunistic' => 'HTTP origins for opportunistic encryption (Historic).',
         'privacy-sandbox-attestations.json' => 'Google Privacy Sandbox attestation file (deprecated).',
         'related-website-set.json' => 'Related Website Set primary or member file (deprecated).',
+        'tpcd/grace-period.json' => 'Cookie grace period opt-out file (deprecated).',
         'mud' => 'Manufacturer Usage Description file at the withdrawn registration.',
         'tdmrep.json' => 'Text and data mining reservation rules.',
         'change-password' => 'Password change page discovery.',
@@ -134,7 +135,7 @@ foreach ($groups as $group => $entries) {
         if ($capability->handlingKind === Alianet\WellKnown\Capability\HandlingKind::ExternalService) {
             $publication = 'External';
         }
-        $file = str_replace('/', '-', $id) . '.md';
+        $file = $id === 'tpcd/grace-period.json' ? 'tpcd.md' : str_replace('/', '-', $id) . '.md';
         if (!is_file("$packageRoot/docs/standards/$file")) {
             fwrite(STDERR, "Core is missing docs/standards/$file\n");
             $failed = true;

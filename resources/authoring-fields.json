@@ -368,6 +368,16 @@
     "required": ["mediaType", "content"],
     "examples": [{"mediaType": "application/json", "content": "{\"attestation_parser_version\":1,\"attestation_version\":1,\"privacy_policy\":\"https://example.com/privacy\",\"ownership_token\":\"sample\",\"issued_seconds_since_epoch\":1700000000,\"expiry_seconds_since_epoch\":1800000000,\"enrollment_id\":\"demo\",\"platform_attestations\":{\"web\":{\"topics_api\":[{\"ServiceNotUsedForIdentifyingUserAcrossSites\":true}]}}}"}]
   },
+  "tpcd/grace-period.json": {
+    "type": "object",
+    "properties": {
+      "mediaType": {"type": "string", "enum": ["application/json"]},
+      "content": {"type": "string", "minLength": 1, "maxLength": 262144}
+    },
+    "additionalProperties": false,
+    "required": ["mediaType", "content"],
+    "examples": [{"mediaType": "application/json", "content": "{\"FirstPartyOptOutPercentage\":25}"}]
+  },
   "related-website-set.json": {
     "type": "object",
     "properties": {

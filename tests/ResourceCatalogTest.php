@@ -52,7 +52,7 @@ final class ResourceCatalogTest extends TestCase
             self::HISTORICAL,
         ]);
         sort($expected, \SORT_STRING);
-        self::assertCount(53, $all);
+        self::assertCount(54, $all);
         self::assertSame($expected, array_column($all, 'id'));
         self::assertSame(Standard::cases(), ResourceCatalog::staticDocuments());
 
@@ -179,6 +179,8 @@ final class ResourceCatalogTest extends TestCase
         $registry = Registry::default();
         self::assertNotNull($registry->get('matrix')?->status);
         self::assertNull(ResourceCatalog::get('matrix'));
+        self::assertNull(ResourceCatalog::get('tpcd'));
+        self::assertSame(['tpcd/grace-period.json'], array_column(ResourceCatalog::forRegistration('tpcd'), 'id'));
         foreach (['matrix/client', 'matrix/server'] as $id) {
             self::assertNull($registry->get($id));
             self::assertSame('matrix', ResourceCatalog::get($id)?->registrationSuffix);

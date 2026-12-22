@@ -50,7 +50,6 @@ terraform.json
 time
 timezone
 tor-relay
-tpcd
 traffic-advice
 trust.txt
 ucp
