@@ -25,7 +25,6 @@ jwt-vc-issuer
 keybase.txt
 knx
 nfv-oauth-server-configuration
-ohttp-gateway
 ojobpub.json
 open-resource-discovery
 openbindings

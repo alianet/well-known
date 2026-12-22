@@ -26,6 +26,7 @@ use Alianet\WellKnown\Http\LookingGlass;
 use Alianet\WellKnown\Http\Masque;
 use Alianet\WellKnown\Http\Mercure;
 use Alianet\WellKnown\Http\Ni;
+use Alianet\WellKnown\Http\OhttpGateway;
 use Alianet\WellKnown\Http\Origin;
 use Alianet\WellKnown\Http\PkiValidation;
 use Alianet\WellKnown\Http\Rd;
@@ -49,6 +50,7 @@ final readonly class ResourceCapability
         Hoba::ID => Hoba::class,
         IdpProxy::ID => IdpProxy::class,
         LookingGlass::ID => LookingGlass::class,
+        OhttpGateway::ID => OhttpGateway::class,
         StunKey::ID => StunKey::class,
     ];
 
@@ -58,6 +60,7 @@ final readonly class ResourceCapability
         PkiValidation::ID => PkiValidation::METHODS,
         Genid::ID => Genid::METHODS,
         Ni::ID => Ni::METHODS,
+        OhttpGateway::ID => OhttpGateway::METHODS,
         StunKey::ID => StunKey::METHODS,
         IdpProxy::ID => IdpProxy::METHODS,
         LookingGlass::ID => LookingGlass::METHODS,
@@ -199,6 +202,7 @@ final readonly class ResourceCapability
             Coap::ID => [Coap::path()->template, null, PathStrategy::Fixed],
             CoapEap::ID => [CoapEap::path()->template, CoapEap::MEDIA_TYPE, PathStrategy::Fixed],
             Edhoc::ID => [Edhoc::path()->template, Edhoc::MEDIA_TYPE, PathStrategy::Fixed],
+            OhttpGateway::ID => [OhttpGateway::paths()[0]->template, null, PathStrategy::Fixed],
             StunKey::ID => [StunKey::paths()[0]->template, StunKey::MEDIA_TYPE, PathStrategy::Fixed],
             default => throw new LogicException('Missing service metadata.'),
         };

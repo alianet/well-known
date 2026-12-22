@@ -94,6 +94,7 @@ union across operations. Redirect mode covers requestvoucher only.
 [HOBA](standards/hoba.md) handles registration, logout and challenge POSTs with a trusted application handler or a same-origin redirect.
 
 [Named information](standards/ni.md) verifies public object bytes against their name or redirects GET and HEAD.
+[Oblivious HTTP](standards/ohttp-gateway.md) delegates public key discovery and encapsulated messages to a gateway handler.
 [STUN key delivery](standards/stun-key.md) requires an application handler and mutual TLS.
 
 [PKI validation](standards/pki-validation.md) serves origin-bound CA proofs or redirects a single filename.

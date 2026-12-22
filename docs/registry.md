@@ -76,7 +76,7 @@ The L0 column describes catalog metadata. Categories are assigned by this librar
 | <code>nostr.json</code> | provisional | other | L0 | <code>[https://github.com/nostr-protocol/nips/blob/master/05.md]</code> |
 | <code>oauth-authorization-server</code> | permanent | identity | L0 | <code>[RFC 8414, Section 3]</code> |
 | <code>oauth-protected-resource</code> | permanent | identity | L0 | <code>[RFC 9728, Section 3]</code> |
-| <code>ohttp-gateway</code> | permanent | other | L0 | <code>[RFC 9540]</code> |
+| <code>ohttp-gateway</code> | permanent | security | L0 | <code>[RFC 9540]</code> |
 | <code>ojobpub.json</code> | provisional | other | L0 | <code>[https://docs.letsemploy.org]</code> |
 | <code>open-resource-discovery</code> | provisional | other | L0 | <code>[https://sap.github.io/open-resource-discovery/]</code> |
 | <code>openbindings</code> | provisional | other | L0 | <code>[https://openbindings.com/spec]</code> |

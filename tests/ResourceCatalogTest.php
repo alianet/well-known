@@ -49,11 +49,12 @@ final class ResourceCatalogTest extends TestCase
             'masque',
             'mercure',
             'ni',
+            'ohttp-gateway',
             'stun-key',
             self::HISTORICAL,
         ]);
         sort($expected, \SORT_STRING);
-        self::assertCount(55, $all);
+        self::assertCount(56, $all);
         self::assertSame($expected, array_column($all, 'id'));
         self::assertSame(Standard::cases(), ResourceCatalog::staticDocuments());
 
@@ -134,6 +135,13 @@ final class ResourceCatalogTest extends TestCase
                 self::assertSame('/.well-known/stun-key', $capability->basePath);
                 self::assertSame('application/json', $capability->mediaType);
                 self::assertSame([PublicationMode::Dynamic], $capability->publicationModes());
+                continue;
+            }
+            if ($id === 'ohttp-gateway') {
+                self::assertSame(['GET', 'HEAD', 'POST'], $capability->httpMethods());
+                self::assertSame('/.well-known/ohttp-gateway', $capability->basePath);
+                self::assertNull($capability->mediaType);
+                self::assertSame([PublicationMode::Dynamic, PublicationMode::Redirect], $capability->publicationModes());
                 continue;
             }
             if ($id === 'ni') {
