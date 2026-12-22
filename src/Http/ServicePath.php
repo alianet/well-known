@@ -57,8 +57,11 @@ final readonly class ServicePath
         $parameters = [];
         foreach ($this->segments as $index => $segment) {
             $raw = $parts[$index + 3];
+            if ($this->suffix === LookingGlass::ID) {
+                $raw = strtolower($raw);
+            }
             if ($segment instanceof PathParameter) {
-                $value = $segment->decode($raw);
+                $value = $this->suffix === LookingGlass::ID ? $segment->decodeNetworkValue($raw) : $segment->decode($raw);
                 if ($value === null) {
                     return null;
                 }

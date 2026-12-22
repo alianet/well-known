@@ -9,6 +9,8 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Add opt-in Looking Glass v1 routing and JSend validation for application handlers.
+
 - Serve application-owned WebRTC IdP proxy scripts or fixed HTTPS redirects.
 
 - Add HOBA POST services with registration checks, logout, uncached challenges and local redirects.

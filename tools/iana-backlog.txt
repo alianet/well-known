@@ -25,7 +25,6 @@ jmap
 jwt-vc-issuer
 keybase.txt
 knx
-looking-glass
 masque
 mercure
 mud

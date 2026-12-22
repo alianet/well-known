@@ -32,6 +32,19 @@ final readonly class PathParameter
         return preg_match($this->expression(), $value) === 1 ? $value : null;
     }
 
+    /** @internal Looking Glass permits literal IPv6 addresses in individual path segments. */
+    public function decodeNetworkValue(string $raw): ?string
+    {
+        if (str_contains($raw, '%')) {
+            return null;
+        }
+        if (filter_var($raw, \FILTER_VALIDATE_IP, \FILTER_FLAG_IPV6) !== false) {
+            return preg_match($this->expression(), $raw) === 1 ? $raw : null;
+        }
+
+        return $this->decode($raw);
+    }
+
     private function expression(): string
     {
         return '~\A(?:' . $this->pattern . ')\z~D';

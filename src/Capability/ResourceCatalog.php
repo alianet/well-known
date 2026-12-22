@@ -20,6 +20,7 @@ use Alianet\WellKnown\Http\Est;
 use Alianet\WellKnown\Http\Genid;
 use Alianet\WellKnown\Http\Hoba;
 use Alianet\WellKnown\Http\IdpProxy;
+use Alianet\WellKnown\Http\LookingGlass;
 use Alianet\WellKnown\Http\Route;
 
 final class ResourceCatalog
@@ -43,6 +44,7 @@ final class ResourceCatalog
         Est::ID => ['registered', Est::ID, 'RFC 7030 §§3–4, RFC 8951 and RFC 9908', Est::REFERENCE, 'basic'],
         Genid::ID => ['registered', Genid::ID, 'RDF 1.1 Concepts §3.5', Genid::REFERENCE, 'basic'],
         IdpProxy::ID => ['registered', IdpProxy::ID, 'RFC 8827 §7.5', IdpProxy::REFERENCE, 'basic'],
+        LookingGlass::ID => ['registered', LookingGlass::ID, 'RFC 8522 §2', LookingGlass::REFERENCE, 'basic'],
         Hoba::ID => ['registered', Hoba::ID, 'RFC 7486 §6', Hoba::REFERENCE, 'basic'],
         CyclicTrigger::ID => ['registered-subpath', CyclicTrigger::ID, 'SmartStandards 2026-06-23', CyclicTrigger::REFERENCE, 'basic'],
         Coap::ID => ['registered', Coap::ID, 'RFC 8323 §§4, 8.3–8.4', Coap::REFERENCE, 'none'],
@@ -145,7 +147,7 @@ final class ResourceCatalog
     {
         return match ($id) {
             Ashrae::ID, Coap::ID, CoapEap::ID, Dots::ID, Edhoc::ID => HandlingKind::ExternalService,
-            AcmeChallenge::ID, AppSpecific::ID, Brski::ID, Cmp::ID, CyclicTrigger::ID, Est::ID, Genid::ID, Hoba::ID, IdpProxy::ID => HandlingKind::Service,
+            AcmeChallenge::ID, AppSpecific::ID, Brski::ID, Cmp::ID, CyclicTrigger::ID, Est::ID, Genid::ID, Hoba::ID, IdpProxy::ID, LookingGlass::ID => HandlingKind::Service,
             default => $route === null ? null : HandlingKind::Route,
         };
     }

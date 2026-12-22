@@ -83,5 +83,6 @@ union across operations. Redirect mode covers requestvoucher only.
 
 [Genid](standards/genid.md) resolves RDF Skolem IRIs via GET and HEAD. The application selects the RDF media type or a redirect target.
 [IdP proxy](standards/idp-proxy.md) serves application JavaScript on configured protocol paths or redirects to HTTPS.
+[Looking Glass](standards/looking-glass.md) validates v1 requests and application JSend responses.
 
 [HOBA](standards/hoba.md) handles registration, logout and challenge POSTs with a trusted application handler or a same-origin redirect.

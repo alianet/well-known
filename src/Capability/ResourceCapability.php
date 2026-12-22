@@ -22,6 +22,7 @@ use Alianet\WellKnown\Http\Est;
 use Alianet\WellKnown\Http\Genid;
 use Alianet\WellKnown\Http\Hoba;
 use Alianet\WellKnown\Http\IdpProxy;
+use Alianet\WellKnown\Http\LookingGlass;
 use Alianet\WellKnown\Http\Origin;
 use Alianet\WellKnown\Http\Route;
 use Alianet\WellKnown\Registry\Registry;
@@ -37,6 +38,7 @@ final readonly class ResourceCapability
         Est::ID => Est::class,
         Hoba::ID => Hoba::class,
         IdpProxy::ID => IdpProxy::class,
+        LookingGlass::ID => LookingGlass::class,
     ];
 
     private const array LOOKUP_METHODS = [
@@ -44,6 +46,7 @@ final readonly class ResourceCapability
         AppSpecific::ID => AppSpecific::METHODS,
         Genid::ID => Genid::METHODS,
         IdpProxy::ID => IdpProxy::METHODS,
+        LookingGlass::ID => LookingGlass::METHODS,
     ];
 
     public string $basePath;
@@ -152,6 +155,7 @@ final readonly class ResourceCapability
         return match ($id) {
             AppSpecific::ID => [AppSpecific::TEMPLATE, null, PathStrategy::Template],
             IdpProxy::ID => [IdpProxy::TEMPLATE, IdpProxy::MEDIA_TYPE, PathStrategy::Template],
+            LookingGlass::ID => [LookingGlass::TEMPLATE, LookingGlass::MEDIA_TYPE, PathStrategy::Template],
             Genid::ID => [Genid::path()->template, null, PathStrategy::Template],
             AcmeChallenge::ID => [AcmeChallenge::path()->template, AcmeChallenge::MEDIA_TYPE, PathStrategy::Template],
             default => self::externalMetadata($id),
