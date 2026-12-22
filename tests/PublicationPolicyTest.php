@@ -50,10 +50,10 @@ final class PublicationPolicyTest extends TestCase
             'https://[::1]:8443' => $https,
             'http://example.com' => [Standard::HttpOpportunistic],
             'http://example.com:80' => [Standard::HttpOpportunistic],
-            'http://localhost:8080' => [Standard::HttpOpportunistic],
+            'http://localhost:8080' => [Standard::HttpOpportunistic, Standard::TrafficAdvice],
             'http://web:8080' => [Standard::HttpOpportunistic],
-            'http://127.0.0.1:8080' => [Standard::HttpOpportunistic],
-            'http://[::1]:8080' => [Standard::HttpOpportunistic],
+            'http://127.0.0.1:8080' => [Standard::HttpOpportunistic, Standard::TrafficAdvice],
+            'http://[::1]:8080' => [Standard::HttpOpportunistic, Standard::TrafficAdvice],
         ];
         $endpoints = [...Standard::cases(), ...Route::cases()];
         foreach ($endpoints as $endpoint) {

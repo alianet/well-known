@@ -195,6 +195,7 @@ OAuth and OpenID Connect discovery support static publication for root identifie
 | `/.well-known/rd` | CoRE Resource Directory simple registration over CoAP. | L0 | C0 | External | — | [Guide](docs/standards/rd.md) |
 | `/.well-known/terraform.json` | Terraform remote service discovery and login metadata. | L2 | C0 | Static, Dynamic | Fields | [Guide](docs/standards/terraform.json.md) |
 | `/.well-known/thread` | External Thread service. The format is not validated. | L0 | C0 | External | — | [Guide](docs/standards/thread.md) |
+| `/.well-known/traffic-advice` | Traffic advice for prefetch proxies and other agents. | L2 | C0 | Static, Dynamic | Fields | [Guide](docs/standards/traffic-advice.md) |
 
 ### Open source and funding
 

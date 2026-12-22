@@ -132,6 +132,17 @@ final class Definitions
                 mediaType: 'text/plain; charset=utf-8',
                 limit: new SizeLimit(1_000_000),
             ),
+            Standard::TrafficAdvice->value => new StandardDefinition(
+                'https://buettner.github.io/private-prefetch-proxy/traffic-advice.html',
+                new DocumentMetadata('Traffic Advice draft, 12 May 2022', 'extended'),
+                TrafficAdvice::encode(...),
+                OriginRule::Trustworthy,
+                'Traffic advice requires a potentially trustworthy origin.',
+                'application/trafficadvice+json',
+                cacheControl: 'public, max-age=1800',
+                limit: $discoveryLimit,
+                privateKeyMessage: 'Traffic advice must exclude private keys.',
+            ),
             Standard::Terraform->value => new StandardDefinition(
                 'https://developer.hashicorp.com/terraform/internals/remote-service-discovery',
                 new DocumentMetadata('Terraform v1.17.x Remote Service Discovery and Login', 'extended'),

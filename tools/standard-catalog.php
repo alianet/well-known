@@ -84,6 +84,7 @@ $groups = [
         'looking-glass' => 'Application-provided network diagnostics in JSend JSON.',
         'csvm' => 'Ordered URI templates for CSV metadata discovery.',
         'ic-domains' => 'Custom domains for an Internet Computer canister.',
+        'traffic-advice' => 'Traffic advice for prefetch proxies and other agents.',
         'terraform.json' => 'Terraform remote service discovery and login metadata.',
         'cyclic-trigger' => 'Parameterless activation of an application workload.',
         'api-catalog' => 'JSON Linkset with a catalog Link on GET and HEAD in dynamic'

@@ -72,6 +72,16 @@ final class Fields
         return $value;
     }
 
+    public function number(string $key): float|int
+    {
+        $value = $this->values[$key] ?? null;
+        if ((!\is_int($value) && !\is_float($value)) || !is_finite($value)) {
+            $this->fail($key, 'number_required', 'Expected a finite number.');
+        }
+
+        return $value;
+    }
+
     public function int(string $key): int
     {
         $value = $this->values[$key] ?? null;

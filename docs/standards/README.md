@@ -90,6 +90,7 @@ See the [supported URI catalog](../../README.md#supported-well-known-uris) for m
 - [`rd`](rd.md)
 - [`terraform.json`](terraform.json.md)
 - [`thread`](thread.md)
+- [`traffic-advice`](traffic-advice.md)
 
 ## Open source and funding
 

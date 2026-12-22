@@ -42,6 +42,7 @@ enum Standard: string implements EndpointDefinition, DocumentProvider, Validator
     case DntPolicy = 'dnt-policy.txt';
     case Csvm = 'csvm';
     case IcDomains = 'ic-domains';
+    case TrafficAdvice = 'traffic-advice';
     case Terraform = 'terraform.json';
     case TorRelayRsa = 'tor-relay/rsa-fingerprint.txt';
     case TorRelayEd25519 = 'tor-relay/ed25519-master-pubkey.txt';
