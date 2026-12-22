@@ -110,6 +110,7 @@ OAuth and OpenID Connect discovery support static publication for root identifie
 | `/.well-known/mud` | Manufacturer Usage Description file at the withdrawn registration. | L2 | C0 | Static, Dynamic | Fields | [Guide](docs/standards/mud.md) |
 | `/.well-known/ohttp-gateway` | Oblivious HTTP key discovery and encapsulated requests. | L3 | C0 | Dynamic, Redirect | Route options | [Guide](docs/standards/ohttp-gateway.md) |
 | `/.well-known/privacy-sandbox-attestations.json` | Google Privacy Sandbox attestation file (deprecated). | L2 | C0 | Static, Dynamic | Fields | [Guide](docs/standards/privacy-sandbox-attestations.json.md) |
+| `/.well-known/probing.txt` | Network measurement description and contacts. | L2 | C0 | Static, Dynamic | Fields | [Guide](docs/standards/probing.txt.md) |
 | `/.well-known/related-website-set.json` | Related Website Set primary or member file (deprecated). | L2 | C0 | Static, Dynamic | Fields | [Guide](docs/standards/related-website-set.json.md) |
 | `/.well-known/security.txt` | Vulnerability disclosure contacts and policy. | L2 | C0 | Static, Dynamic | Fields | [Guide](docs/standards/security.txt.md) |
 | `/.well-known/stun-key` | STUN key delivery over mutually authenticated HTTPS. | L3 | C0 | Dynamic | Route options | [Guide](docs/standards/stun-key.md) |

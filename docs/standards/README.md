@@ -19,6 +19,7 @@ See the [supported URI catalog](../../README.md#supported-well-known-uris) for m
 - [`mud`](mud.md)
 - [`ohttp-gateway`](ohttp-gateway.md)
 - [`privacy-sandbox-attestations.json`](privacy-sandbox-attestations.json.md)
+- [`probing.txt`](probing.txt.md)
 - [`related-website-set.json`](related-website-set.json.md)
 - [`security.txt`](security.txt.md)
 - [`stun-key`](stun-key.md)

@@ -32,7 +32,6 @@ openorg
 oslc
 posh
 private-token-issuer-directory
-probing.txt
 pvd
 reload-config
 repute-template

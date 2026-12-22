@@ -28,6 +28,7 @@ $groups = [
         'tpcd/grace-period.json' => 'Cookie grace period opt-out file (deprecated).',
         'mud' => 'Manufacturer Usage Description file at the withdrawn registration.',
         'tdmrep.json' => 'Text and data mining reservation rules.',
+        'probing.txt' => 'Network measurement description and contacts.',
         'trust.txt' => 'JournalList publisher affiliations and disclosures.',
         'change-password' => 'Password change page discovery.',
     ],

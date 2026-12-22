@@ -9,6 +9,8 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Support RFC 9511 probe descriptions at `/.well-known/probing.txt` (L2).
+
 - Publish ordered JournalList trust.txt declarations (L2).
 
 - Validate and publish operator-supplied EFF DNT policy files at dnt-policy.txt (L1).

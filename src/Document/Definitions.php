@@ -95,6 +95,17 @@ final class Definitions
                 'Strict Privacy Sandbox attestation publication requires HTTPS.',
                 fileTypes: PrivacySandboxAttestations::TYPES,
             ),
+            Standard::Probing->value => new StandardDefinition(
+                'https://www.rfc-editor.org/rfc/rfc9511.html#section-2.2',
+                new DocumentMetadata('RFC 9511 §2.2', 'extended'),
+                ProbingTxt::encode(...),
+                OriginRule::Https,
+                'Strict probe description publication requires HTTPS.',
+                mediaType: 'text/plain; charset=utf-8',
+                limit: $discoveryLimit,
+                privateKeyMessage: 'Private keys are forbidden in probe descriptions.',
+                binding: self::canonical(...),
+            ),
             Standard::Trust->value => new StandardDefinition(
                 'https://journallist.net/reference-document-for-trust-txt-specifications',
                 new DocumentMetadata('JournalList trust.txt 1.5', 'extended'),
@@ -395,10 +406,11 @@ final class Definitions
 
     private static function canonical(Fields $fields, PublicationContext $context): void
     {
+        $standard = Standard::from($context->document->endpoint);
         $canonical = $context->document->fields['canonical'] ?? null;
         if (
             $canonical === null
-            || (\is_array($canonical) && \in_array($context->origin . Standard::Security->path(), $canonical, true))
+            || (\is_array($canonical) && \in_array($context->origin . $standard->path(), $canonical, true))
         ) {
             return;
         }
@@ -406,7 +418,7 @@ final class Definitions
         $fields->fail(
             'canonical',
             'origin_mismatch',
-            'The security.txt Canonical field must include its public URI.',
+            "The {$standard->value} Canonical field must include its public URI.",
         );
     }
 

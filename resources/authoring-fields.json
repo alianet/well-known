@@ -635,6 +635,22 @@
     ],
     "description": "Core requires a token endpoint except for supported implicit-only metadata and requires RS256 support."
   },
+  "probing.txt": {
+    "type": "object",
+    "properties": {
+      "contact": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1},
+      "expires": {
+        "type": "string",
+        "minLength": 1,
+        "description": "RFC 3339 expiration evaluated against the current time by Core."
+      },
+      "description": {"type": "string", "minLength": 1},
+      "canonical": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1},
+      "preferred_languages": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1}
+    },
+    "additionalProperties": false,
+    "required": ["contact", "expires"]
+  },
   "security.txt": {
     "type": "object",
     "properties": {

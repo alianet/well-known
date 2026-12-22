@@ -48,7 +48,7 @@ final readonly class Endpoint
             ResponsePolicy::forRoute($route, $document),
             $path,
             $origin,
-            expiresAt: $standard === Standard::Security && $rendered !== null
+            expiresAt: self::hasExpiry($standard) && $rendered !== null
                 ? (new Fields($document->fields, $standard->reference()))->date('expires')
                 : null,
         );
@@ -146,6 +146,11 @@ final readonly class Endpoint
         return $this->webFingerResponse($this->data, $context);
     }
 
+    private static function hasExpiry(Standard $standard): bool
+    {
+        return $standard === Standard::Security || $standard === Standard::Probing;
+    }
+
     private static function renderDiscovery(
         Standard $standard,
         Document $document,
@@ -155,7 +160,7 @@ final readonly class Endpoint
         try {
             return $standard->render($document, $now, $profile);
         } catch (InvalidDocument $error) {
-            if ($standard !== Standard::Security || $error->issue->code !== 'expired') {
+            if (!self::hasExpiry($standard) || $error->issue->code !== 'expired') {
                 throw $error;
             }
 
