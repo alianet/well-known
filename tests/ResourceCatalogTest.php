@@ -40,6 +40,7 @@ final class ResourceCatalogTest extends TestCase
             'edhoc',
             'est',
             'genid',
+            'pki-validation',
             'hoba',
             'idp-proxy',
             'looking-glass',
@@ -49,7 +50,7 @@ final class ResourceCatalogTest extends TestCase
             self::HISTORICAL,
         ]);
         sort($expected, \SORT_STRING);
-        self::assertCount(46, $all);
+        self::assertCount(47, $all);
         self::assertSame($expected, array_column($all, 'id'));
         self::assertSame(Standard::cases(), ResourceCatalog::staticDocuments());
 
@@ -136,6 +137,13 @@ final class ResourceCatalogTest extends TestCase
                 self::assertSame(['GET', 'HEAD'], $capability->httpMethods());
                 self::assertSame($id === 'genid' ? '/.well-known/genid/{id}' : '/.well-known/appspecific/{name}', $capability->basePath);
                 self::assertNull($capability->mediaType);
+                self::assertSame([PublicationMode::Dynamic, PublicationMode::Redirect], $capability->publicationModes());
+                continue;
+            }
+            if ($id === 'pki-validation') {
+                self::assertSame(['GET', 'HEAD'], $capability->httpMethods());
+                self::assertSame('/.well-known/pki-validation/{filename}', $capability->basePath);
+                self::assertSame('text/plain', $capability->mediaType);
                 self::assertSame([PublicationMode::Dynamic, PublicationMode::Redirect], $capability->publicationModes());
                 continue;
             }

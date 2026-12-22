@@ -29,6 +29,10 @@ final readonly class ServiceResolver
             $indexed[$key] = [];
             foreach ($providers as $provider) {
                 $definition = $provider->definition();
+                $issue = $provider instanceof PkiValidation ? PkiValidation::originIssue($parsed, $profile) : null;
+                if ($profile === ValidationProfile::Strict && $issue !== null) {
+                    throw new InvalidArgumentException($issue->message);
+                }
                 if ($definition->requiresHttps && $parsed->scheme !== 'https' && $profile === ValidationProfile::Strict) {
                     throw new InvalidArgumentException('This service requires HTTPS.');
                 }

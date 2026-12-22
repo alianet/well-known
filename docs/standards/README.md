@@ -44,6 +44,7 @@ See the [supported URI catalog](../../README.md#supported-well-known-uris) for m
 - [`apple-developer-merchantid-domain-association.txt`](apple-developer-merchantid-domain-association.txt.md)
 - [`appspecific`](appspecific.md)
 - [`microsoft-identity-association.json`](microsoft-identity-association.json.md)
+- [`pki-validation`](pki-validation.md)
 
 ## Email and messaging
 

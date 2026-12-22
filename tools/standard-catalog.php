@@ -41,6 +41,7 @@ $groups = [
         'assetlinks.json' => 'Digital Asset Links for Android apps and websites.',
     ],
     'Domain verification' => [
+        'pki-validation' => 'Domain control proofs for certificate authorities.',
         'acme-challenge' => 'ACME HTTP-01 key authorization lookup.',
         'appspecific' => 'Application files named by reverse DNS.',
         'apple-developer-merchantid-domain-association' => 'Apple Pay Web Merchant Registration API proof.',

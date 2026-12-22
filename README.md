@@ -141,6 +141,7 @@ OAuth and OpenID Connect discovery support static publication for root identifie
 | `/.well-known/apple-developer-merchantid-domain-association.txt` | Apple Pay merchant portal proof. | L1 | C0 | Static, Dynamic | Fields | [Guide](docs/standards/apple-developer-merchantid-domain-association.txt.md) |
 | `/.well-known/appspecific/{name}` | Application files named by reverse DNS. | L3 | C0 | Dynamic, Redirect | Route options | [Guide](docs/standards/appspecific.md) |
 | `/.well-known/microsoft-identity-association.json` | Microsoft Entra publisher domain association. | L2 | C0 | Static, Dynamic | Fields | [Guide](docs/standards/microsoft-identity-association.json.md) |
+| `/.well-known/pki-validation/{filename}` | Domain control proofs for certificate authorities. | L3 | C0 | Dynamic, Redirect | Route options | [Guide](docs/standards/pki-validation.md) |
 
 ### Email and messaging
 

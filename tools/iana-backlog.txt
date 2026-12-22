@@ -34,7 +34,6 @@ openbindings
 openid-federation
 openorg
 oslc
-pki-validation
 posh
 privacy-sandbox-attestations.json
 private-token-issuer-directory

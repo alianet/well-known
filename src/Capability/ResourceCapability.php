@@ -27,6 +27,7 @@ use Alianet\WellKnown\Http\Masque;
 use Alianet\WellKnown\Http\Mercure;
 use Alianet\WellKnown\Http\Ni;
 use Alianet\WellKnown\Http\Origin;
+use Alianet\WellKnown\Http\PkiValidation;
 use Alianet\WellKnown\Http\Route;
 use Alianet\WellKnown\Registry\Registry;
 use Alianet\WellKnown\Registry\Status;
@@ -40,6 +41,7 @@ final readonly class ResourceCapability
         Masque::ID => Masque::class,
         Mercure::ID => Mercure::class,
         Brski::ID => Brski::class,
+        PkiValidation::ID => PkiValidation::class,
         Est::ID => Est::class,
         Hoba::ID => Hoba::class,
         IdpProxy::ID => IdpProxy::class,
@@ -49,6 +51,7 @@ final readonly class ResourceCapability
     private const array LOOKUP_METHODS = [
         AcmeChallenge::ID => AcmeChallenge::METHODS,
         AppSpecific::ID => AppSpecific::METHODS,
+        PkiValidation::ID => PkiValidation::METHODS,
         Genid::ID => Genid::METHODS,
         Ni::ID => Ni::METHODS,
         IdpProxy::ID => IdpProxy::METHODS,
@@ -160,10 +163,10 @@ final readonly class ResourceCapability
     private static function lookupMetadata(string $id): array
     {
         return match ($id) {
-            Mercure::ID => [Mercure::paths()[0]->template, Mercure::MEDIA_TYPE, PathStrategy::Fixed],
             AppSpecific::ID => [AppSpecific::TEMPLATE, null, PathStrategy::Template],
             IdpProxy::ID => [IdpProxy::TEMPLATE, IdpProxy::MEDIA_TYPE, PathStrategy::Template],
             LookingGlass::ID => [LookingGlass::TEMPLATE, LookingGlass::MEDIA_TYPE, PathStrategy::Template],
+            PkiValidation::ID => [PkiValidation::path()->template, PkiValidation::MEDIA_TYPE, PathStrategy::Template],
             Genid::ID => [Genid::path()->template, null, PathStrategy::Template],
             AcmeChallenge::ID => [AcmeChallenge::path()->template, AcmeChallenge::MEDIA_TYPE, PathStrategy::Template],
             default => self::externalMetadata($id),
@@ -174,12 +177,21 @@ final readonly class ResourceCapability
     private static function externalMetadata(string $id): array
     {
         return match ($id) {
-            Ashrae::ID => [Ashrae::path()->template, 'text/plain', PathStrategy::Fixed],
-            CoapEap::ID => [CoapEap::path()->template, CoapEap::MEDIA_TYPE, PathStrategy::Fixed],
             Masque::ID => [Masque::BASE, null, PathStrategy::Template],
+            Mercure::ID => [Mercure::paths()[0]->template, Mercure::MEDIA_TYPE, PathStrategy::Fixed],
             Dots::ID => [Dots::path()->template, Dots::MEDIA_TYPE, PathStrategy::Template],
-            Edhoc::ID => [Edhoc::path()->template, Edhoc::MEDIA_TYPE, PathStrategy::Fixed],
+            default => self::fixedMetadata($id),
+        };
+    }
+
+    /** @return array{string, ?string, PathStrategy} */
+    private static function fixedMetadata(string $id): array
+    {
+        return match ($id) {
+            Ashrae::ID => [Ashrae::path()->template, 'text/plain', PathStrategy::Fixed],
             Coap::ID => [Coap::path()->template, null, PathStrategy::Fixed],
+            CoapEap::ID => [CoapEap::path()->template, CoapEap::MEDIA_TYPE, PathStrategy::Fixed],
+            Edhoc::ID => [Edhoc::path()->template, Edhoc::MEDIA_TYPE, PathStrategy::Fixed],
             default => throw new LogicException('Missing service metadata.'),
         };
     }
