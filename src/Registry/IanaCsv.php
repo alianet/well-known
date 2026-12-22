@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Alianet\WellKnown\Registry;
 
+use DateTimeImmutable;
 use UnexpectedValueException;
 
 /** @internal */
@@ -21,43 +22,65 @@ final class IanaCsv
 
     /**
      * @param resource $stream
-     * @return list<Entry>
+     * @return array{list<Entry>, array<string, string>}
      */
-    public static function read($stream): array
+    public static function read($stream, bool $archive = false): array
     {
-        if (fgetcsv($stream, escape: '') !== self::HEADER) {
+        $removals = [];
+        $header = $archive ? [...self::HEADER, 'Removed On'] : self::HEADER;
+        if (fgetcsv($stream, escape: '') !== $header) {
             throw new UnexpectedValueException('Unexpected IANA CSV header.');
         }
 
         $entries = [];
         while (($row = fgetcsv($stream, escape: '')) !== false) {
-            if (\count($row) !== \count(self::HEADER)) {
+            if (\count($row) !== \count($header)) {
                 throw new UnexpectedValueException('Unexpected IANA CSV row.');
             }
 
-            [$suffix, $reference, $status, $controller, $related, $registered, $modified] = array_map(
-                static fn(?string $value): string => $value ?? '',
-                $row,
-            );
-            $registration = Status::tryFrom($status)
-                ?? throw new UnexpectedValueException('Unknown IANA status for ' . $suffix . '.');
+            if ($archive) {
+                $removals['/' . $row[0]] = self::removalDate((string) array_pop($row));
+            }
 
-            $entries[] = new Entry(
-                $suffix,
-                Category::forSuffix($suffix),
-                $reference,
-                $registration,
-                $controller,
-                $related,
-                $registered,
-                $modified,
-            );
+            $entries[] = self::entry($row);
         }
 
-        if ($entries === [] || !feof($stream)) {
+        if (($entries === [] && !$archive) || !feof($stream)) {
             throw new UnexpectedValueException('Empty or unreadable IANA CSV.');
         }
 
-        return $entries;
+        return [$entries, $removals];
+    }
+
+    /** @param array<int, string|null> $row */
+    private static function entry(array $row): Entry
+    {
+        [$suffix, $reference, $status, $controller, $related, $registered, $modified] = array_map(
+            static fn(?string $value): string => $value ?? '',
+            $row,
+        );
+        $registration = Status::tryFrom($status)
+            ?? throw new UnexpectedValueException('Unknown IANA status for ' . $suffix . '.');
+
+        return new Entry(
+            $suffix,
+            Category::forSuffix($suffix),
+            $reference,
+            $registration,
+            $controller,
+            $related,
+            $registered,
+            $modified,
+        );
+    }
+
+    private static function removalDate(string $removed): string
+    {
+        $date = DateTimeImmutable::createFromFormat('!Y-m-d', $removed);
+        if ($date === false || $date->format('Y-m-d') !== $removed) {
+            throw new UnexpectedValueException('Invalid removal date.');
+        }
+
+        return $removed;
     }
 }

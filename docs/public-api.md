@@ -10,8 +10,8 @@ specifies collection shapes; native `array` alone is not the whole input contrac
 
 | Namespace | Supported role |
 | --- | --- |
-| `Registry` | `Registry::default`, `fromIanaCsv`, `get`, `all`, `byCategory`, `search`; immutable `Entry`, `Category`, `Status`. Lookups use exact registry suffixes, not concrete resource IDs. Caller owns supplied CSV streams; the bundled snapshot is offline. |
-| `Capability` | `ResourceCatalog::get/all` and its descriptor/enums describe concrete publication resources, modes, paths and C0 consumer scope. Registry presence does not imply implementation. |
+| `Registry` | `Registry::default`, `fromIanaCsv`, `fromSnapshots`, `removedOn`, `get`, `all`, `byCategory`, `search`; immutable `Entry`, `Category`, `Status`. Lookups use exact registry suffixes, not concrete resource IDs. Caller owns supplied CSV streams; the bundled snapshot is offline. |
+| `Capability` | `RegistryCoverage::forRegistry` reports current suffix coverage. `ResourceCatalog::get/all/forRegistration` and its descriptor/enums describe concrete publication resources, modes, paths and C0 consumer scope. Registry presence does not imply implementation. |
 | `Configuration` | `AuthoringSchema::load`, field/catalog inspection, static and mixed schema export, `RedirectRoute::assess`, `InvalidRouteConfiguration`. Metadata does not replace contextual validation. |
 | `Document` | `Configuration::fromArray` with separate `documents` and `routes` maps, `Document`, `Standard`, `EndpointDefinition`, `DocumentProvider`, `Validator`, `Renderer`, `RenderedDocument`, `ValidationIssue`, `ValidationResult`, `Severity`, `ValidationProfile`, `InvalidDocument`. Authoring, validation and rendering are offline. |
 | `Publication` | `PublicationAssessor::document/route`, `PublicationAssessment`, `AssessmentStatus`, `UnsupportedPublication`. Separate document validity, origin policy, mode eligibility and strict local checks; deployment readiness remains not evaluated. |
@@ -27,6 +27,11 @@ and `Standard::contextualPath`. `Endpoint::pathFor/respond` and
 extension points. Consult source annotations for the exact method set.
 Private constructors require factories; public DTO constructors remain
 available but do not imply that arbitrary values satisfy publication invariants.
+
+The unreleased coverage API adds `ResourceCapability::$handlingKind` and
+`isWithdrawn(Registry)`. Existing descriptor properties and enum values remain
+available. Code serializing all public properties will see an extra nullable
+backed enum. See [coverage and retained registrations](capabilities.md#iana-coverage).
 
 ## Extension and ownership contracts
 

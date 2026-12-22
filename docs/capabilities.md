@@ -25,3 +25,38 @@ The standalone CLI offers both namespaces.
 well-known describe matrix --format=json
 well-known describe matrix/client --capability --format=json
 ```
+
+## IANA coverage
+
+```php
+use Alianet\WellKnown\Capability\RegistryCoverage;
+use Alianet\WellKnown\Capability\ResourceCatalog;
+use Alianet\WellKnown\Registry\Registry;
+
+$registry = Registry::default();
+$report = RegistryCoverage::forRegistry($registry);
+printf("%d of %d\n", $report->handled, $report->total);
+foreach ($report->missing as $suffix) {
+    echo $suffix, "\n";
+}
+foreach (ResourceCatalog::forRegistration('matrix') as $resource) {
+    echo $resource->basePath, ' ', $resource->handlingKind?->value, "\n";
+}
+```
+
+A current IANA suffix counts once if at least one concrete resource declares
+a handling kind. The two Matrix paths share one registration. Vendor entries,
+local conventions and archived removals stay outside the total. The report
+measures library support independently of site configuration or compliance.
+
+`HandlingKind` distinguishes a generated document, supplied proof, route,
+application service and external service. The latter two kinds are reserved
+for future descriptors. The historical Apple L0 descriptor has a null kind.
+`isWithdrawn($registry)` checks deprecated and obsoleted registrations and
+retained removals without changing the kind or publication modes.
+
+`Registry::default()` includes the local archive. `removedOn($suffix)` returns
+the UTC date when removal was first observed, or null. Archived entries keep
+their last known IANA fields. For custom streams use `fromSnapshots($csv, $archive)`
+with the same headers as the bundled files. `fromIanaCsv($csv)` only imports
+the supplied snapshot and extensions. Callers own both streams.

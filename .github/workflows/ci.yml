@@ -25,6 +25,9 @@ jobs:
       - run: composer install --no-interaction --prefer-dist
       - run: composer qa
       - run: php tools/registry-snapshot.php --check
+      - name: Check release registration coverage
+        if: startsWith(github.ref, 'refs/tags/')
+        run: composer registry-release
       - run: composer audit --locked --no-interaction
       - name: Generate coverage report
         if: ${{ matrix.php == '8.3' }}

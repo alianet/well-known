@@ -61,6 +61,8 @@ jobs:
           COMPOSER_HOME: ${{ runner.temp }}/composer-home
           COMPOSER_CACHE_DIR: ${{ runner.temp }}/composer-cache
         run: python tools/platform/qualify.py
+      - name: Check release registration coverage
+        run: composer registry-release
       - name: Retain evidence even on failure
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

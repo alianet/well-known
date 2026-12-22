@@ -43,12 +43,23 @@ workflow token. The workflow never merges the pull request.
 
 To verify the checked-in snapshot offline, install development dependencies
 and run `php tools/registry-snapshot.php --check`. The tool uses the DOM
-extension for XML comparison. To regenerate after replacing both raw files
-in `resources/iana/` with the official downloads, run
-`php tools/registry-snapshot.php YYYY-MM-DD` using the UTC retrieval date.
+extension for XML comparison. Save the original CSV outside the repository
+before replacing both official downloads in `resources/iana/`. Run
+`php tools/registry-snapshot.php YYYY-MM-DD /path/to/previous.csv` using the UTC
+retrieval date. A changed CSV requires a previous file matching provenance.
+Review the proposed last known rows and first observed removal dates in
+`resources/iana/removed.csv`. A returning registration leaves the archive.
 Review provenance, added and removed suffixes, and changes to statuses and
 references in the diff. If IANA registers a bundled vendor extension, update
 the vendor catalog as part of the reviewed change to resolve the collision.
+
+## Release coverage
+
+Run `composer registry-release` before tagging. Native qualification and tag CI
+also run this check. It compares exact missing suffixes with the existing
+backlog in `tools/iana-backlog.txt`. Remove resolved or retired items from
+that file as coverage advances. Never append new gaps. The synchronization
+workflow and ordinary QA must be able to propose newly registered suffixes.
 
 ## Standard documentation catalog
 

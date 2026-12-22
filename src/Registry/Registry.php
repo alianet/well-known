@@ -14,8 +14,11 @@ final readonly class Registry
      */
     private array $entries;
 
-    /** @param iterable<Entry> $entries */
-    private function __construct(iterable $entries)
+    /**
+     * @param iterable<Entry> $entries
+     * @param array<string, string> $removals
+     */
+    private function __construct(iterable $entries, private array $removals = [])
     {
         $index = [];
         foreach ($entries as $entry) {
@@ -40,7 +43,16 @@ final readonly class Registry
         }
 
         try {
-            return self::fromIanaCsv($stream, $extensions);
+            $archive = fopen(__DIR__ . '/../../resources/iana/removed.csv', 'rb');
+            if ($archive === false) {
+                throw new RuntimeException('Cannot open the local removal archive.');
+            }
+
+            try {
+                return self::fromSnapshots($stream, $archive, $extensions);
+            } finally {
+                fclose($archive);
+            }
         } finally {
             fclose($stream);
         }
@@ -52,7 +64,7 @@ final readonly class Registry
      */
     public static function fromIanaCsv($stream, iterable $extensions = []): self
     {
-        $entries = IanaCsv::read($stream);
+        [$entries] = IanaCsv::read($stream);
         foreach (self::vendorExtensions() as $extension) {
             $entries[] = $extension;
         }
@@ -66,6 +78,24 @@ final readonly class Registry
         }
 
         return new self($entries);
+    }
+
+    /**
+     * @param resource $stream Current IANA CSV.
+     * @param resource $archive Last known IANA rows with an additional removal date.
+     * @param iterable<Entry> $extensions
+     */
+    public static function fromSnapshots($stream, $archive, iterable $extensions = []): self
+    {
+        $registry = self::fromIanaCsv($stream, $extensions);
+        [$removed, $removals] = IanaCsv::read($archive, true);
+
+        return new self([...$registry->all(), ...$removed], $removals);
+    }
+
+    public function removedOn(string $suffix): ?string
+    {
+        return $this->removals['/' . $suffix] ?? null;
     }
 
     public function get(string $suffix): ?Entry

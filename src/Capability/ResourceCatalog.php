@@ -191,10 +191,10 @@ final class ResourceCatalog
         [$classification, $registration, $version, $reference, $authoring] = $metadata;
         $standard = Standard::tryFrom($id);
         $route = Route::tryFrom($id);
-        $level = match ($standard) {
-            Standard::AppleMerchant, Standard::AppleMerchantTxt => 'L1',
-            null => $route === null ? 'L0' : 'L3',
-            default => 'L2',
+        [$level, $kind] = match ($standard) {
+            Standard::AppleMerchant, Standard::AppleMerchantTxt => ['L1', HandlingKind::Proof],
+            null => $route === null ? ['L0', null] : ['L3', HandlingKind::Route],
+            default => ['L2', HandlingKind::Document],
         };
 
         return new ResourceCapability(
@@ -207,6 +207,7 @@ final class ResourceCatalog
             $authoring,
             $standard,
             $route,
+            $kind,
         );
     }
 
@@ -214,6 +215,15 @@ final class ResourceCatalog
     public static function all(): array
     {
         return array_values(array_filter(array_map(self::get(...), array_keys(self::METADATA))));
+    }
+
+    /** @return list<ResourceCapability> Concrete paths for an exact IANA suffix. */
+    public static function forRegistration(string $suffix): array
+    {
+        return array_values(array_filter(
+            self::all(),
+            static fn(ResourceCapability $resource): bool => $resource->registrationSuffix === $suffix,
+        ));
     }
 
     /** @return list<Standard> In legacy configuration template order. */

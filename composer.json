@@ -59,6 +59,7 @@
         }
     },
     "scripts": {
+        "registry-release": "@php tools/registry-release.php",
         "test": "phpunit",
         "phpstan": "phpstan analyse --no-progress",
         "phpcs": "phpcs",

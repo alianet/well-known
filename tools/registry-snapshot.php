@@ -13,11 +13,11 @@ $provenancePath = $directory . 'provenance.json';
 $docsPath = dirname(__DIR__) . '/docs/registry.md';
 
 try {
-    if ($argc !== 2) {
-        throw new RuntimeException('Usage: php tools/registry-snapshot.php --check|YYYY-MM-DD');
+    if ($argc !== 2 && ($check || $argc !== 3)) {
+        throw new RuntimeException('Usage: php tools/registry-snapshot.php --check|YYYY-MM-DD [previous.csv]');
     }
 
-    $existing = $check ? json_decode((string) file_get_contents($provenancePath), true, flags: JSON_THROW_ON_ERROR) : [];
+    $existing = json_decode((string) file_get_contents($provenancePath), true, flags: JSON_THROW_ON_ERROR);
     $retrieved = $check ? ($existing['retrievedOn'] ?? '') : $argv[1];
     if (!is_string($retrieved) || !isDate($retrieved)) {
         throw new RuntimeException('Invalid snapshot retrieval date.');
@@ -61,7 +61,12 @@ try {
         $statuses[$suffix] = $status;
     }
 
-    $entries = Registry::default()->all();
+    $archivePath = $directory . 'removed.csv';
+    $current = fopen($csvPath, 'rb');
+    $registry = Registry::fromIanaCsv($current);
+    rewind($current);
+    $archive = fopen($archivePath, 'rb');
+    $entries = $registry->all();
     $csvStatuses = [];
     foreach ($entries as $entry) {
         if ($entry->status !== null) {
@@ -74,6 +79,37 @@ try {
         throw new RuntimeException('IANA CSV and XML suffixes or statuses differ.');
     }
 
+    $archiveContents = file_get_contents($archivePath);
+    if (!$check && hash_file('sha256', $csvPath) !== $existing['sources']['well-known-uris.csv']['sha256']) {
+        $previous = $argv[2] ?? '';
+        if (!is_file($previous) || hash_file('sha256', $previous) !== $existing['sources']['well-known-uris.csv']['sha256']) {
+            throw new RuntimeException('Supply the previous CSV matching the checked-in provenance.');
+        }
+
+        $old = Registry::fromSnapshots(fopen($previous, 'rb'), $archive);
+        $archive = fopen('php://temp', 'w+b');
+        fputcsv($archive, fgetcsv(fopen($archivePath, 'rb'), escape: ''), escape: '');
+        foreach ($old->all() as $entry) {
+            if ($entry->status === null || $registry->get($entry->suffix) !== null) {
+                continue;
+            }
+
+            fputcsv($archive, [
+                $entry->suffix, $entry->reference, $entry->status->value, $entry->controller,
+                $entry->relatedInformation, $entry->dateRegistered, $entry->dateModified,
+                $old->removedOn($entry->suffix) ?? $retrieved,
+            ], escape: '');
+            printf("Review retained registration %s.\n", $entry->suffix);
+        }
+
+        rewind($archive);
+        $archiveContents = stream_get_contents($archive);
+        rewind($archive);
+    }
+
+    $combined = Registry::fromSnapshots($current, $archive);
+    fclose($current);
+    fclose($archive);
     $source = 'https://www.iana.org/assignments/well-known-uris/';
     $provenance = [
         'registry' => $source,
@@ -102,7 +138,15 @@ try {
             . ' | ' . $entry->category->value . ' | ' . Entry::SUPPORT_LEVEL . ' | ' . cell($entry->reference) . " |\n";
     }
 
+    foreach ($combined->all() as $entry) {
+        $removed = $combined->removedOn($entry->suffix);
+        if ($removed !== null) {
+            $docs .= "\nRetained " . cell($entry->suffix) . " (removal observed $removed).\n";
+        }
+    }
+
     $outputs = [
+        $archivePath => $archiveContents,
         $provenancePath => json_encode(
             $provenance,
             JSON_THROW_ON_ERROR | JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES,

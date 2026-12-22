@@ -10,6 +10,8 @@ use Alianet\WellKnown\Document\ValidationIssue;
 use Alianet\WellKnown\Document\ValidationProfile;
 use Alianet\WellKnown\Http\Origin;
 use Alianet\WellKnown\Http\Route;
+use Alianet\WellKnown\Registry\Registry;
+use Alianet\WellKnown\Registry\Status;
 
 final readonly class ResourceCapability
 {
@@ -35,11 +37,20 @@ final readonly class ResourceCapability
         public string $authoringCoverage,
         public ?Standard $standard,
         public ?Route $httpRoute,
+        public ?HandlingKind $handlingKind = null,
     ) {
         $this->basePath = $standard?->path() ?? '/.well-known/' . $id;
         $this->pathStrategy = $standard?->pathStrategy() ?? PathStrategy::Fixed;
         $this->mediaType = $standard?->mediaType() ?? ($httpRoute === Route::WebFinger ? Route::WEBFINGER_MEDIA_TYPE : null);
         $this->consumerLevel = ConsumerLevel::Catalog;
+    }
+
+    public function isWithdrawn(Registry $registry): bool
+    {
+        $suffix = $this->registrationSuffix;
+
+        return $suffix !== null && ($registry->removedOn($suffix) !== null
+            || \in_array($registry->get($suffix)?->status, [Status::Deprecated, Status::Obsoleted], true));
     }
 
     /**

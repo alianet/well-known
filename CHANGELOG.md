@@ -9,6 +9,9 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Report IANA coverage by suffix, expose handling kinds and withdrawal status,
+  and retain removed registrations for existing configurations. Check new
+  coverage gaps separately during release qualification.
 - Check the generated README catalog, index and guide files during `composer qa`.
 - Configure and assess CalDAV, CardDAV and change-password redirects alongside documents. The mixed authoring schema describes redirect settings. WebFinger configuration reports `application_service_required`.
 

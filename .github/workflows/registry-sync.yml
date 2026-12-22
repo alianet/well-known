@@ -35,6 +35,7 @@ jobs:
              cmp -s "$snapshots/well-known-uris.xml" resources/iana/well-known-uris.xml; then
             exit 0
           fi
+          cp resources/iana/well-known-uris.csv "$RUNNER_TEMP/previous.csv"
           cp "$snapshots"/well-known-uris.* resources/iana/
           echo 'changed=true' >> "$GITHUB_OUTPUT"
       - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0 (v2)
@@ -48,7 +49,7 @@ jobs:
         if: steps.fetch.outputs.changed == 'true'
         run: |
           composer install --no-interaction --prefer-dist
-          php tools/registry-snapshot.php "$(date -u +%F)"
+          php tools/registry-snapshot.php "$(date -u +%F)" "$RUNNER_TEMP/previous.csv"
           php tools/registry-snapshot.php --check
           composer qa
       - name: Export allowlisted candidate patch
@@ -81,8 +82,8 @@ jobs:
           set -euo pipefail
           printf '%s' "$CANDIDATE_PATCH" | base64 --decode > /tmp/candidate.patch
           test "$(wc -c < /tmp/candidate.patch)" -le 200000
-          git apply --check --include=resources/iana/well-known-uris.csv --include=resources/iana/well-known-uris.xml --include=resources/iana/provenance.json --include=docs/registry.md /tmp/candidate.patch
-          git apply --include=resources/iana/well-known-uris.csv --include=resources/iana/well-known-uris.xml --include=resources/iana/provenance.json --include=docs/registry.md /tmp/candidate.patch
+          git apply --check --include=resources/iana/well-known-uris.csv --include=resources/iana/well-known-uris.xml --include=resources/iana/removed.csv --include=resources/iana/provenance.json --include=docs/registry.md /tmp/candidate.patch
+          git apply --include=resources/iana/well-known-uris.csv --include=resources/iana/well-known-uris.xml --include=resources/iana/removed.csv --include=resources/iana/provenance.json --include=docs/registry.md /tmp/candidate.patch
           digest=$(sha256sum /tmp/candidate.patch | cut -c1-16)
           branch="iana-sync/$digest"
           open_prs=$(gh pr list --state open --head "$branch" --json number --jq length)
@@ -92,7 +93,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git switch -c "$branch"
-          git add -- resources/iana/well-known-uris.csv resources/iana/well-known-uris.xml resources/iana/provenance.json docs/registry.md
+          git add -- resources/iana/well-known-uris.csv resources/iana/well-known-uris.xml resources/iana/removed.csv resources/iana/provenance.json docs/registry.md
           git -c core.hooksPath=/dev/null commit -m 'Update IANA Well-Known URI snapshot'
           gh auth setup-git
           remote_branch=$(git ls-remote --heads origin "refs/heads/$branch")
@@ -101,4 +102,4 @@ jobs:
           fi
           gh pr create --base "$BASE_BRANCH" --head "$branch" \
             --title 'Update IANA Well-Known URI snapshot' \
-            --body 'CSV/XML consistency is not independent source authentication. Human review of source, catalog and provenance diffs is required before merging.'
+            --body 'CSV/XML consistency is not independent source authentication. Human review of source, catalog, removal archive and provenance diffs is required before merging.'
