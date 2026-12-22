@@ -78,6 +78,15 @@ final class Definitions
                 limit: $discoveryLimit,
                 binding: HttpOpportunistic::bind(...),
             ),
+            Standard::Mud->value => new StandardDefinition(
+                'https://www.iana.org/assignments/well-known-uris/',
+                new DocumentMetadata('IANA mud (obsoleted 2021-12-28)', 'raw'),
+                static fn(Fields $fields): RenderedDocument => Mud::file($fields, $discoveryLimit),
+                OriginRule::Https,
+                'Strict MUD file publication requires HTTPS.',
+                mediaType: Mud::TYPES[0],
+                fileTypes: Mud::TYPES,
+            ),
             Standard::Gpc->value => new StandardDefinition(
                 'https://www.w3.org/TR/2026/WD-gpc-20260924/#gpc-support-representation',
                 new DocumentMetadata(

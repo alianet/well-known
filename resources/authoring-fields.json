@@ -348,6 +348,16 @@
     "required": ["origins"],
     "examples": [{"origins": ["http://example.com"]}]
   },
+  "mud": {
+    "type": "object",
+    "properties": {
+      "mediaType": {"type": "string", "enum": ["application/mud+json", "application/json"]},
+      "content": {"type": "string", "minLength": 1, "maxLength": 262144}
+    },
+    "additionalProperties": false,
+    "required": ["mediaType", "content"],
+    "examples": [{"mediaType": "application/mud+json", "content": "{}"}]
+  },
   "jwks.json": {
     "type": "object",
     "properties": {

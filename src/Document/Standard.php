@@ -35,6 +35,7 @@ enum Standard: string implements EndpointDefinition, DocumentProvider, Validator
     case TdmRep = 'tdmrep.json';
     case Microsoft = 'microsoft-identity-association.json';
     case HttpOpportunistic = 'http-opportunistic';
+    case Mud = 'mud';
 
     public function id(): string
     {

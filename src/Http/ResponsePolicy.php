@@ -35,7 +35,7 @@ final readonly class ResponsePolicy
 
             return new self(
                 $methods,
-                $resource->mediaType,
+                $definition->responseType($document),
                 $definition->cacheControl,
                 $definition->cors,
                 $definition->preflightStatus,

@@ -24,7 +24,6 @@ jmap
 jwt-vc-issuer
 keybase.txt
 knx
-mud
 nfv-oauth-server-configuration
 ohttp-gateway
 ojobpub.json

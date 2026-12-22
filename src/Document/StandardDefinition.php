@@ -13,6 +13,7 @@ use DateTimeImmutable;
 final readonly class StandardDefinition
 {
     /**
+     * @param list<string> $fileTypes
      * @param Closure(Fields, ValidationProfile, ?DateTimeImmutable): (array<array-key, mixed>|string|RenderedDocument) $validator
      * @param (Closure(Fields, PublicationContext): void)|null $binding
      */
@@ -34,7 +35,15 @@ final readonly class StandardDefinition
         private ?string $privateKeyMessage = null,
         public bool $proof = false,
         public ?Closure $binding = null,
+        private array $fileTypes = [],
     ) {}
+
+    public function responseType(?Document $document): string
+    {
+        $type = $document?->fields['mediaType'] ?? null;
+
+        return \in_array($type, $this->fileTypes, true) ? $type : $this->mediaType;
+    }
 
     public function encode(Fields $fields, ?DateTimeImmutable $now, ValidationProfile $profile): RenderedDocument
     {
@@ -44,7 +53,7 @@ final readonly class StandardDefinition
         }
 
         $document = \is_string($data) ? new RenderedDocument($this->mediaType, $data) : $data;
-        if ($document->mediaType !== $this->mediaType) {
+        if ($document->mediaType !== $this->mediaType && \in_array($document->mediaType, $this->fileTypes, true) === false) {
             $fields->fail('mediaType', 'invalid_media_type', 'Expected the configured document media type.');
         }
         if ($this->privateKeyMessage !== null && stripos($document->body, 'PRIVATE KEY-----') !== false) {

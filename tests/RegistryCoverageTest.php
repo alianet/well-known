@@ -29,8 +29,8 @@ final class RegistryCoverageTest extends TestCase
         $registry = self::snapshot("matrix,,deprecated,,,,\n42,,permanent,,,,\njwks.json,,provisional,,,,\nmud,,obsoleted,,,,\n");
         $coverage = RegistryCoverage::forRegistry($registry);
         self::assertSame(4, $coverage->total);
-        self::assertSame(1, $coverage->handled);
-        self::assertSame(['42', 'jwks.json', 'mud'], $coverage->missing);
+        self::assertSame(2, $coverage->handled);
+        self::assertSame(['42', 'jwks.json'], $coverage->missing);
         $paths = ResourceCatalog::forRegistration('matrix');
         self::assertSame(['matrix/client', 'matrix/server'], array_column($paths, 'id'));
         foreach ($paths as $path) {

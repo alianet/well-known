@@ -38,6 +38,7 @@ enum Route: string
     case TdmRep = 'tdmrep.json';
     case Microsoft = 'microsoft-identity-association.json';
     case HttpOpportunistic = 'http-opportunistic';
+    case Mud = 'mud';
 
     public const string WEBFINGER_MEDIA_TYPE = 'application/jrd+json';
 

@@ -9,6 +9,8 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Publish supplied MUD JSON files at the withdrawn mud path with a validation warning.
+
 - Publish the Historic HTTP opportunistic encryption origin list with a withdrawal warning.
 
 - Register Thread as an external service without a local route or document.

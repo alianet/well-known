@@ -106,6 +106,7 @@ OAuth and OpenID Connect discovery support static publication for root identifie
 | `/.well-known/est/{operation}` | Certificate enrollment over secure transport with an application handler. | L3 | C0 | Dynamic, Redirect | Route options | [Guide](docs/standards/est.md) |
 | `/.well-known/gpc.json` | Global Privacy Control declaration. | L2 | C0 | Static, Dynamic | Fields | [Guide](docs/standards/gpc.json.md) |
 | `/.well-known/http-opportunistic` | HTTP origins for opportunistic encryption (Historic). | L2 | C0 | Static, Dynamic | Fields | [Guide](docs/standards/http-opportunistic.md) |
+| `/.well-known/mud` | Manufacturer Usage Description file at the withdrawn registration. | L2 | C0 | Static, Dynamic | Fields | [Guide](docs/standards/mud.md) |
 | `/.well-known/security.txt` | Vulnerability disclosure contacts and policy. | L2 | C0 | Static, Dynamic | Fields | [Guide](docs/standards/security.txt.md) |
 | `/.well-known/tdmrep.json` | Text and data mining reservation rules. | L2 | C0 | Static, Dynamic | Fields | [Guide](docs/standards/tdmrep.json.md) |
 
