@@ -38,7 +38,7 @@ final readonly class ServicePath
                 if (preg_match('/\A[A-Za-z0-9._~-]{0,255}\z/', $segment) !== 1 || $segment === '.' || str_contains($segment, '..')) {
                     throw new InvalidArgumentException('Invalid IdP protocol.');
                 }
-            } elseif (preg_match('/\A[A-Za-z0-9_-][A-Za-z0-9._-]*\z/', $segment) !== 1 || str_contains($segment, '..')) {
+            } elseif (!self::validLiteral($template, $segment)) {
                 throw new InvalidArgumentException('Invalid literal service segment.');
             }
             $template .= '/' . $segment;
@@ -61,7 +61,7 @@ final readonly class ServicePath
                 $raw = strtolower($raw);
             }
             if ($segment instanceof PathParameter) {
-                $value = $this->suffix === LookingGlass::ID ? $segment->decodeNetworkValue($raw) : $segment->decode($raw);
+                $value = $this->decode($segment, $raw);
                 if ($value === null) {
                     return null;
                 }
@@ -72,5 +72,22 @@ final readonly class ServicePath
         }
 
         return $parameters;
+    }
+
+    private static function validLiteral(string $template, string $segment): bool
+    {
+        if ($segment === '') {
+            return \in_array($template . '/', [Masque::UDP, Masque::IP], true);
+        }
+        return preg_match('/\A[A-Za-z0-9_-][A-Za-z0-9._-]*\z/', $segment) === 1 && !str_contains($segment, '..');
+    }
+
+    private function decode(PathParameter $segment, string $raw): ?string
+    {
+        return match ($this->suffix) {
+            LookingGlass::ID => $segment->decodeNetworkValue($raw),
+            Masque::ID => \in_array($this->template, [Masque::UDP, Masque::IP], true) ? $segment->decodeMasqueValue($raw) : $segment->decode($raw),
+            default => $segment->decode($raw),
+        };
     }
 }

@@ -23,6 +23,7 @@ use Alianet\WellKnown\Http\Genid;
 use Alianet\WellKnown\Http\Hoba;
 use Alianet\WellKnown\Http\IdpProxy;
 use Alianet\WellKnown\Http\LookingGlass;
+use Alianet\WellKnown\Http\Masque;
 use Alianet\WellKnown\Http\Origin;
 use Alianet\WellKnown\Http\Route;
 use Alianet\WellKnown\Registry\Registry;
@@ -34,6 +35,7 @@ final readonly class ResourceCapability
     private const array ORIGIN_POLICIES = [
         AppSpecific::ID => AppSpecific::class,
         Ashrae::ID => Ashrae::class,
+        Masque::ID => Masque::class,
         Brski::ID => Brski::class,
         Est::ID => Est::class,
         Hoba::ID => Hoba::class,
@@ -168,6 +170,7 @@ final readonly class ResourceCapability
         return match ($id) {
             Ashrae::ID => [Ashrae::path()->template, 'text/plain', PathStrategy::Fixed],
             CoapEap::ID => [CoapEap::path()->template, CoapEap::MEDIA_TYPE, PathStrategy::Fixed],
+            Masque::ID => [Masque::BASE, null, PathStrategy::Template],
             Dots::ID => [Dots::path()->template, Dots::MEDIA_TYPE, PathStrategy::Template],
             Edhoc::ID => [Edhoc::path()->template, Edhoc::MEDIA_TYPE, PathStrategy::Fixed],
             Coap::ID => [Coap::path()->template, null, PathStrategy::Fixed],

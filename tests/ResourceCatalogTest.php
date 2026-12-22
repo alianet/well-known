@@ -43,10 +43,11 @@ final class ResourceCatalogTest extends TestCase
             'hoba',
             'idp-proxy',
             'looking-glass',
+            'masque',
             self::HISTORICAL,
         ]);
         sort($expected, \SORT_STRING);
-        self::assertCount(43, $all);
+        self::assertCount(44, $all);
         self::assertSame($expected, array_column($all, 'id'));
         self::assertSame(Standard::cases(), ResourceCatalog::staticDocuments());
 
@@ -63,6 +64,14 @@ final class ResourceCatalogTest extends TestCase
                 self::assertSame(PathStrategy::Fixed, $capability->pathStrategy);
                 self::assertSame('/.well-known/' . $id, $capability->basePath);
                 self::assertSame(['ashrae' => 'text/plain', 'coap-eap' => 'application/coap-eap', 'edhoc' => 'application/edhoc+cbor-seq'][$id] ?? null, $capability->mediaType);
+                continue;
+            }
+            if ($id === 'masque') {
+                self::assertSame([], $capability->httpMethods());
+                self::assertSame([], $capability->publicationModes());
+                self::assertSame(PathStrategy::Template, $capability->pathStrategy);
+                self::assertSame('/.well-known/masque', $capability->basePath);
+                self::assertNull($capability->mediaType);
                 continue;
             }
             if ($id === 'dots') {

@@ -8,9 +8,10 @@ use InvalidArgumentException;
 
 final readonly class ServiceDefinition
 {
-    private const array NON_HTTP_SERVICES = [
+    private const array EXTERNAL_ONLY = [
         CoapEap::ID => CoapEap::NOTICE,
         Dots::ID => Dots::NOTICE,
+        Masque::ID => Masque::NOTICE,
         Edhoc::ID => Edhoc::NOTICE,
     ];
 
@@ -27,8 +28,8 @@ final readonly class ServiceDefinition
         public int $maxBodyBytes = 0,
         public bool $requiresHttps = true,
     ) {
-        if (isset(self::NON_HTTP_SERVICES[$path->suffix])) {
-            throw new InvalidArgumentException(self::NON_HTTP_SERVICES[$path->suffix]);
+        if (isset(self::EXTERNAL_ONLY[$path->suffix])) {
+            throw new InvalidArgumentException(self::EXTERNAL_ONLY[$path->suffix]);
         }
         if ($maxBodyBytes < 0 || $maxBodyBytes === \PHP_INT_MAX || $methods === [] || $statuses === []) {
             throw new InvalidArgumentException('Invalid service limits or empty policy.');

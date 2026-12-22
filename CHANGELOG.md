@@ -9,6 +9,8 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Describe external MASQUE UDP and IP paths and validate transport policy.
+
 - Add opt-in Looking Glass v1 routing and JSend validation for application handlers.
 
 - Serve application-owned WebRTC IdP proxy scripts or fixed HTTPS redirects.

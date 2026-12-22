@@ -15,6 +15,7 @@ use Alianet\WellKnown\Http\CoapEap;
 use Alianet\WellKnown\Http\Dots;
 use Alianet\WellKnown\Http\Edhoc;
 use Alianet\WellKnown\Http\EndpointUri;
+use Alianet\WellKnown\Http\Masque;
 use Alianet\WellKnown\Http\Route;
 use JsonException;
 use LogicException;
@@ -195,6 +196,7 @@ final class AuthoringSchema
         return match ($resource->id) {
             CoapEap::ID => CoapEap::NOTICE,
             Dots::ID => Dots::NOTICE,
+            Masque::ID => Masque::NOTICE,
             Edhoc::ID => Edhoc::NOTICE,
             Coap::ID => Coap::NOTICE,
             Ashrae::ID => Ashrae::NOTICE,

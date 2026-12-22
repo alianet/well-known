@@ -9,6 +9,7 @@ use Alianet\WellKnown\Http\Coap;
 use Alianet\WellKnown\Http\CoapEap;
 use Alianet\WellKnown\Http\Dots;
 use Alianet\WellKnown\Http\Edhoc;
+use Alianet\WellKnown\Http\Masque;
 use Alianet\WellKnown\Http\Route;
 use InvalidArgumentException;
 
@@ -60,17 +61,15 @@ final readonly class Configuration
 
     private static function standaloneRoute(int|string $id): ?Route
     {
-        if ($id === Dots::ID) {
-            throw new InvalidArgumentException(Dots::NOTICE);
-        }
-        if ($id === Edhoc::ID) {
-            throw new InvalidArgumentException(Edhoc::NOTICE);
-        }
-        if ($id === CoapEap::ID) {
-            throw new InvalidArgumentException(CoapEap::NOTICE);
-        }
-        if ($id === Coap::ID) {
-            throw new InvalidArgumentException(Coap::NOTICE . ' Omit coap from document and redirect configuration.');
+        $external = [
+            Masque::ID => Masque::NOTICE,
+            Dots::ID => Dots::NOTICE,
+            Edhoc::ID => Edhoc::NOTICE,
+            CoapEap::ID => CoapEap::NOTICE,
+            Coap::ID => Coap::NOTICE . ' Omit coap from document and redirect configuration.',
+        ];
+        if (isset($external[$id])) {
+            throw new InvalidArgumentException($external[$id]);
         }
 
         $route = \is_string($id) ? Route::tryFrom($id) : null;

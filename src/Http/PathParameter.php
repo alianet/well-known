@@ -45,6 +45,16 @@ final readonly class PathParameter
         return $this->decode($raw);
     }
 
+    /** @internal MASQUE scope uses encoded wildcards, IPv6 colons and prefix separators. */
+    public function decodeMasqueValue(string $raw): ?string
+    {
+        if (\strlen($raw) > 259 || preg_match('/\A(?:[a-zA-Z0-9._-]|%2[AaFf]|%3[Aa])+\z/', $raw) !== 1) {
+            return null;
+        }
+
+        return preg_match($this->expression(), $raw) === 1 ? rawurldecode($raw) : null;
+    }
+
     private function expression(): string
     {
         return '~\A(?:' . $this->pattern . ')\z~D';
