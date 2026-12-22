@@ -54,7 +54,7 @@ final class ResourceCatalogTest extends TestCase
             self::HISTORICAL,
         ]);
         sort($expected, \SORT_STRING);
-        self::assertCount(66, $all);
+        self::assertCount(67, $all);
         self::assertSame($expected, array_column($all, 'id'));
         self::assertSame(Standard::cases(), ResourceCatalog::staticDocuments());
 

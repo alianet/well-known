@@ -23,7 +23,6 @@ keybase.txt
 knx
 nfv-oauth-server-configuration
 ojobpub.json
-open-resource-discovery
 openbindings
 openid-federation
 openorg

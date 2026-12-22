@@ -132,6 +132,16 @@ final class Definitions
                 mediaType: 'text/plain; charset=utf-8',
                 limit: new SizeLimit(1_000_000),
             ),
+            Standard::OpenResourceDiscovery->value => new StandardDefinition(
+                'https://github.com/open-resource-discovery/specification/blob/v1.18.0/docs/spec-v1/index.md#ord-configuration-endpoint',
+                new DocumentMetadata('Open Resource Discovery 1.18.0', 'extended'),
+                OpenResourceDiscovery::encode(...),
+                OriginRule::Any,
+                null,
+                'application/json; charset=utf-8',
+                limit: $discoveryLimit,
+                privateKeyMessage: 'ORD configuration must exclude private keys.',
+            ),
             Standard::TrafficAdvice->value => new StandardDefinition(
                 'https://buettner.github.io/private-prefetch-proxy/traffic-advice.html',
                 new DocumentMetadata('Traffic Advice draft, 12 May 2022', 'extended'),

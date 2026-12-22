@@ -9,6 +9,7 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Support ORD 1.18.0 configuration at `/.well-known/open-resource-discovery` (L2).
 - Support traffic advice for prefetch proxies at `/.well-known/traffic-advice` (L2).
 - Support Terraform remote service discovery and login metadata at `/.well-known/terraform.json` (L2).
 - Support Tor relay RSA fingerprints and Ed25519 public master keys under `/.well-known/tor-relay/` (L2).

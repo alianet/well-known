@@ -78,7 +78,7 @@ The L0 column describes catalog metadata. Categories are assigned by this librar
 | <code>oauth-protected-resource</code> | permanent | identity | L0 | <code>[RFC 9728, Section 3]</code> |
 | <code>ohttp-gateway</code> | permanent | security | L0 | <code>[RFC 9540]</code> |
 | <code>ojobpub.json</code> | provisional | other | L0 | <code>[https://docs.letsemploy.org]</code> |
-| <code>open-resource-discovery</code> | provisional | other | L0 | <code>[https://sap.github.io/open-resource-discovery/]</code> |
+| <code>open-resource-discovery</code> | provisional | discovery | L0 | <code>[https://sap.github.io/open-resource-discovery/]</code> |
 | <code>openbindings</code> | provisional | other | L0 | <code>[https://openbindings.com/spec]</code> |
 | <code>openid-configuration</code> | permanent | identity | L0 | <code>[http://openid.net/specs/openid-connect-discovery-1_0.html]</code> |
 | <code>openid-federation</code> | provisional | identity | L0 | <code>[Section 9 of OpenID Federation 1.0]</code> |

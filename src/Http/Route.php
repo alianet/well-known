@@ -45,6 +45,7 @@ enum Route: string
     case DntPolicy = 'dnt-policy.txt';
     case Csvm = 'csvm';
     case IcDomains = 'ic-domains';
+    case OpenResourceDiscovery = 'open-resource-discovery';
     case TrafficAdvice = 'traffic-advice';
     case Terraform = 'terraform.json';
     case TorRelayRsa = 'tor-relay/rsa-fingerprint.txt';
