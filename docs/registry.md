@@ -34,7 +34,7 @@ The L0 column describes catalog metadata. Categories are assigned by this librar
 | <code>csaf</code> | provisional | security | L0 | <code>[Common Security Advisory Framework Version 2.0, OASIS Standard]</code> |
 | <code>csaf-aggregator</code> | provisional | security | L0 | <code>[Common Security Advisory Framework Version 2.0, OASIS Standard]</code> |
 | <code>csipaus</code> | provisional | other | L0 | <code>[SA TS 5573:2025 Common Smart Inverter Profile - Australia with Test Procedures]</code> |
-| <code>csvm</code> | permanent | other | L0 | <code>[https://www.w3.org/TR/tabular-data-model/#default-locations-and-site-wide-location-configuration]</code> |
+| <code>csvm</code> | permanent | discovery | L0 | <code>[https://www.w3.org/TR/tabular-data-model/#default-locations-and-site-wide-location-configuration]</code> |
 | <code>cyclic-trigger</code> | provisional | other | L0 | <code>[https://github.com/SmartStandards/.well-known.cyclic-trigger]</code> |
 | <code>did-configuration.json</code> | provisional | identity | L0 | <code>[https://identity.foundation/.well-known/resources/did-configuration]</code> |
 | <code>did.json</code> | provisional | identity | L0 | <code>[https://w3c-ccg.github.io/did-method-web]</code> |

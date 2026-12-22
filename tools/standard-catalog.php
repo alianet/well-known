@@ -80,6 +80,7 @@ $groups = [
         'mercure' => 'External hub for Server-Sent Events and publications.',
         'masque' => 'External UDP and IP proxy over HTTP Datagrams.',
         'looking-glass' => 'Application-provided network diagnostics in JSend JSON.',
+        'csvm' => 'Ordered URI templates for CSV metadata discovery.',
         'cyclic-trigger' => 'Parameterless activation of an application workload.',
         'api-catalog' => 'JSON Linkset with a catalog Link on GET and HEAD in dynamic'
             . ' and generated Apache/Nginx hosting.',

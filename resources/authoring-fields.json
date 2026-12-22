@@ -651,6 +651,19 @@
     "additionalProperties": false,
     "required": ["contact", "expires"]
   },
+  "csvm": {
+    "type": "object",
+    "properties": {
+      "templates": {
+        "type": "array",
+        "minItems": 1,
+        "items": {"type": "string", "minLength": 1},
+        "description": "Ordered CSV metadata URI templates, one per item. The optional url variable represents the CSV URL without its fragment."
+      }
+    },
+    "additionalProperties": false,
+    "required": ["templates"]
+  },
   "repute-template": {
     "type": "object",
     "properties": {

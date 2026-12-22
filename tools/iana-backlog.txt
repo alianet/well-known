@@ -6,7 +6,6 @@ core
 csaf
 csaf-aggregator
 csipaus
-csvm
 did-configuration.json
 dnt
 easy-proxy

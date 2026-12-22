@@ -79,6 +79,7 @@ See the [supported URI catalog](../../README.md#supported-well-known-uris) for m
 - [`api-catalog`](api-catalog.md)
 - [`ashrae`](ashrae.md)
 - [`coap`](coap.md)
+- [`csvm`](csvm.md)
 - [`cyclic-trigger`](cyclic-trigger.md)
 - [`looking-glass`](looking-glass.md)
 - [`masque`](masque.md)

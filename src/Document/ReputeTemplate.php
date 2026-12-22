@@ -9,9 +9,6 @@ final class ReputeTemplate
 {
     // A literal delimiter or a path/query operator must end the authority.
     private const string AUTHORITY = '~\Ahttps?://\{service\}(?::([0-9]{1,5}))?(?=[/?]|\{[/?])~';
-    private const string LITERAL = '#\G(?:[a-zA-Z0-9._~!$&\'()*+,;=:@/?-]++|%[0-9A-Fa-f]{2})++#';
-    private const string NAME_PART = '(?:[a-zA-Z0-9_]++|%[a-fA-F0-9]{2})++';
-    private const string VARIABLE = '/\A(' . self::NAME_PART . '(?:\.' . self::NAME_PART . ')*+)(?:\*|:[1-9][0-9]{0,3})?\z/';
 
     public static function encode(Fields $fields): string
     {
@@ -37,23 +34,8 @@ final class ReputeTemplate
     private static function validateTarget(Fields $fields, string $path, string $template, int $offset): void
     {
         $missing = ['application' => true, 'subject' => true];
-        while ($offset < \strlen($template)) {
-            if (preg_match(self::LITERAL, $template, $literal, 0, $offset) === 1) {
-                $offset += \strlen($literal[0]);
-                continue;
-            }
-
-            // RFC 6570 §§2.2–2.4. Fragments are not sent in HTTP requests.
-            if (preg_match('~\G\{[+./;?&]?([^{}]+)\}~', $template, $expression, 0, $offset) !== 1) {
-                $fields->fail($path, 'invalid_template', 'Invalid URI template literal or expression.');
-            }
-            foreach (explode(',', $expression[1]) as $spec) {
-                if (preg_match(self::VARIABLE, $spec, $variable) !== 1) {
-                    $fields->fail($path, 'invalid_variable', 'Invalid URI template variable or modifier.');
-                }
-                unset($missing[$variable[1]]);
-            }
-            $offset += \strlen($expression[0]);
+        foreach (UriTemplate::validate($fields, $path, $template, $offset, httpTarget: true) as $name) {
+            unset($missing[$name]);
         }
         if ($missing === []) {
             return;

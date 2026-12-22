@@ -95,6 +95,15 @@ final class Definitions
                 'Strict Privacy Sandbox attestation publication requires HTTPS.',
                 fileTypes: PrivacySandboxAttestations::TYPES,
             ),
+            Standard::Csvm->value => new StandardDefinition(
+                'https://www.w3.org/TR/tabular-data-model/#default-locations-and-site-wide-location-configuration',
+                new DocumentMetadata('W3C CSVW Model §5.3', 'extended'),
+                Csvm::encode(...),
+                OriginRule::Any,
+                null,
+                mediaType: 'text/plain; charset=utf-8',
+                limit: $discoveryLimit,
+            ),
             Standard::ReputeTemplate->value => new StandardDefinition(
                 'https://www.rfc-editor.org/rfc/rfc7072.html#section-3.2',
                 new DocumentMetadata('RFC 7072 §§3.2–3.3', 'extended'),

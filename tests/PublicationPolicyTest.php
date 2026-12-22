@@ -30,7 +30,7 @@ final class PublicationPolicyTest extends TestCase
             Standard::MatrixClient, Standard::MatrixServer, Standard::Microsoft, Standard::Nostr, Standard::WebAuthn,
         ];
         $atCustomPort = [Standard::AssetLinks, Standard::DidWeb];
-        $anyOrigin = [Standard::TdmRep, Standard::Trust, Standard::ReputeTemplate];
+        $anyOrigin = [Standard::TdmRep, Standard::Trust, Standard::ReputeTemplate, Standard::Csvm];
         $special = [Standard::HttpOpportunistic, ...$anyOrigin, Standard::MtaSts, ...$atDefaultPort, ...$atCustomPort];
         $https = array_values(array_filter(
             [...Standard::cases(), Route::CalDav, Route::CardDav, Route::ChangePassword, Route::WebFinger],
