@@ -75,6 +75,9 @@ final class AuthoringSchemaTest extends TestCase
             $config = json_decode($json, true, flags: \JSON_THROW_ON_ERROR);
             self::assertFalse($config['endpoints'][$standard->value]['enabled'], $guide);
             self::assertSame([], Configuration::fromArray($config)->documents, $guide);
+            if ($standard === Standard::DntPolicy) {
+                $config['endpoints'][$standard->value]['content'] = file_get_contents(__DIR__ . '/Fixtures/dnt-policy-1.0.txt');
+            }
             $config['endpoints'][$standard->value]['enabled'] = true;
             $configuration = Configuration::fromArray($config);
             $document = $configuration->documents[$standard->value];

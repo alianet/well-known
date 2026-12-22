@@ -95,6 +95,15 @@ final class Definitions
                 'Strict Privacy Sandbox attestation publication requires HTTPS.',
                 fileTypes: PrivacySandboxAttestations::TYPES,
             ),
+            Standard::DntPolicy->value => new StandardDefinition(
+                'https://www.eff.org/dnt-policy',
+                new DocumentMetadata('EFF DNT Policy 1.0 and listed drafts', 'raw'),
+                Discovery::dntPolicy(...),
+                OriginRule::Https,
+                'EFF requires HTTPS for dnt-policy.txt.',
+                mediaType: 'text/plain',
+                proof: true,
+            ),
             Standard::Tpcd->value => new StandardDefinition(
                 'https://github.com/explainers-by-googlers/3pcd-grace-period-opt-out/blob/main/well-known-specification.md',
                 new DocumentMetadata(

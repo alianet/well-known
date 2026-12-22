@@ -9,6 +9,8 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Validate and publish operator-supplied EFF DNT policy files at dnt-policy.txt (L1).
+
 - Add application-authorized STUN key delivery over mutual TLS.
 
 - Validate and publish deprecated TPCD grace period JSON files.

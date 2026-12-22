@@ -30,3 +30,5 @@ tests/Fixtures/documents/*.expected -text
 /phpstan.neon.dist export-ignore
 /phpunit.xml.dist export-ignore
 /.idea export-ignore
+
+/tests/Fixtures/dnt-policy-1.0.txt binary

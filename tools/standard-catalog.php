@@ -20,6 +20,7 @@ $groups = [
         'ohttp-gateway' => 'Oblivious HTTP key discovery and encapsulated requests.',
         'stun-key' => 'STUN key delivery over mutually authenticated HTTPS.',
         'security.txt' => 'Vulnerability disclosure contacts and policy.',
+        'dnt-policy.txt' => 'EFF Do Not Track policy commitment.',
         'gpc.json' => 'Global Privacy Control declaration.',
         'http-opportunistic' => 'HTTP origins for opportunistic encryption (Historic).',
         'privacy-sandbox-attestations.json' => 'Google Privacy Sandbox attestation file (deprecated).',

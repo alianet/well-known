@@ -39,6 +39,7 @@ enum Standard: string implements EndpointDefinition, DocumentProvider, Validator
     case PrivacySandboxAttestations = 'privacy-sandbox-attestations.json';
     case RelatedWebsiteSet = 'related-website-set.json';
     case Tpcd = 'tpcd/grace-period.json';
+    case DntPolicy = 'dnt-policy.txt';
 
     public function id(): string
     {

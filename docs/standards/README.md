@@ -10,6 +10,7 @@ See the [supported URI catalog](../../README.md#supported-well-known-uris) for m
 - [`change-password`](change-password.md)
 - [`cmp`](cmp.md)
 - [`coap-eap`](coap-eap.md)
+- [`dnt-policy.txt`](dnt-policy.txt.md)
 - [`dots`](dots.md)
 - [`edhoc`](edhoc.md)
 - [`est`](est.md)

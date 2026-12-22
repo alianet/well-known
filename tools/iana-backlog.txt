@@ -9,7 +9,6 @@ csipaus
 csvm
 did-configuration.json
 dnt
-dnt-policy.txt
 easy-proxy
 ecips
 enterprise-network-security

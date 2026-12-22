@@ -10,6 +10,17 @@ use Alianet\WellKnown\Http\Origin;
 /** @internal */
 final class Discovery
 {
+    // SHA-256 of files verified against https://github.com/EFForg/dnt-policy/blob/master/dnt-policies.json
+    private const array DNT_POLICIES = [
+        '1.0' => 'a7368d30d95931c08ae2b7d92a0f69b5044edefc9794ee13d7d02c0bf8626be1',
+        '1.0 dos-line-endings' => '54d30403e8808fe351868bca66d4c3e76ee1c0de8a27c5adc0790186fc960a4d',
+        '1.0 no-eof-newline' => '21c37d6ed82cdddad9682bd1b781e9c07e4359984fba5971df3c69ed0a64a066',
+        '1.0 no-trailing-space' => '5eac0e426c037a54e7d2d29d59ed5bf1b437fa6eda3e29bfeae4e49d97692aea',
+        '0.2' => 'bbff35ecb6015e121ed10963b40f6d67be9d937841ae90fe61f9f8355f31e3be',
+        '0.1' => 'b1bbe893156ffd90ac5a7724e2829f31c0ba21ae0e697c50429f838799a707da',
+        'preliminary' => '4b398e5a686b1c50574372b45304f350599463035c5745bb6d37c1765e3a4a22',
+    ];
+
     public static function url(Fields $fields, string $key): string
     {
         return self::checkedUrl($fields, $key, $fields->string($key));
@@ -79,6 +90,22 @@ final class Discovery
         }
 
         return DocumentEncoder::lines($fields, $urls);
+    }
+
+    public static function dntPolicy(Fields $fields): string
+    {
+        $fields->only('content');
+        $body = $fields->rawString('content');
+        if (
+            \strlen($body) > 65536
+            || preg_match('/[\x00-\x09\x0b\x0c\x0e-\x1f\x7f]/', $body) !== 0
+            || stripos($body, 'PRIVATE KEY-----') !== false
+            || !\in_array(hash('sha256', $body), self::DNT_POLICIES, true)
+        ) {
+            $fields->fail('content', 'invalid_proof', 'Expected a recognized, unmodified EFF DNT policy file.');
+        }
+
+        return $body;
     }
 
     public static function appleProof(Fields $fields): string
