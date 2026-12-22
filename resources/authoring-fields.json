@@ -694,6 +694,36 @@
     "additionalProperties": false,
     "required": ["publicKeys"]
   },
+  "terraform.json": {
+    "type": "object",
+    "required": ["services"],
+    "additionalProperties": false,
+    "properties": {
+      "services": {
+        "type": "object",
+        "propertyNames": {"pattern": "^[a-z][a-z0-9-]*[.]v[1-9][0-9]*$"},
+        "properties": {
+          "login.v1": {
+            "type": "object",
+            "required": ["client", "authz", "token"],
+            "additionalProperties": false,
+            "properties": {
+              "client": {"type": "string", "pattern": "^[ -~]+$"},
+              "grant_types": {"const": ["authz_code"]},
+              "authz": {"type": "string", "format": "uri-reference", "minLength": 1},
+              "token": {"type": "string", "format": "uri-reference", "minLength": 1},
+              "ports": {
+                "type": "array", "minItems": 2, "maxItems": 2,
+                "items": {"type": "integer", "minimum": 1, "maximum": 65535}
+              }
+            }
+          }
+        },
+        "additionalProperties": {"type": "string", "format": "uri-reference", "minLength": 1}
+      }
+    },
+    "examples": [{"services": {"modules.v1": "../modules/v1/"}}]
+  },
   "ic-domains": {
     "type": "object",
     "properties": {

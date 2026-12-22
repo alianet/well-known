@@ -132,6 +132,15 @@ final class Definitions
                 mediaType: 'text/plain; charset=utf-8',
                 limit: new SizeLimit(1_000_000),
             ),
+            Standard::Terraform->value => new StandardDefinition(
+                'https://developer.hashicorp.com/terraform/internals/remote-service-discovery',
+                new DocumentMetadata('Terraform v1.17.x Remote Service Discovery and Login', 'extended'),
+                Terraform::encode(...),
+                OriginRule::QualifiedDns,
+                'Terraform discovery requires HTTPS on a qualified DNS host.',
+                limit: $discoveryLimit,
+                privateKeyMessage: 'Terraform discovery must exclude private keys.',
+            ),
             Standard::IcDomains->value => new StandardDefinition(
                 'https://docs.internetcomputer.org/guides/frontends/custom-domains/',
                 new DocumentMetadata('ICP Custom domains, steps 2–3', 'extended'),

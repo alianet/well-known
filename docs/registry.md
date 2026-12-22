@@ -104,7 +104,7 @@ The L0 column describes catalog metadata. Categories are assigned by this librar
 | <code>stun-key</code> | permanent | security | L0 | <code>[RFC 7635]</code> |
 | <code>tdmrep.json</code> | provisional | other | L0 | <code>[https://www.w3.org/2022/tdmrep/]</code> |
 | <code>tea</code> | provisional | other | L0 | <code>[Transparency Exchange API (coming)]</code> |
-| <code>terraform.json</code> | provisional | other | L0 | <code>[https://developer.hashicorp.com/terraform/internals/remote-service-discovery]</code> |
+| <code>terraform.json</code> | provisional | discovery | L0 | <code>[https://developer.hashicorp.com/terraform/internals/remote-service-discovery]</code> |
 | <code>thread</code> | permanent | other | L0 | <code>[https://www.threadgroup.org/support#specifications]</code> |
 | <code>time</code> | permanent | other | L0 | <code>[http://phk.freebsd.dk/time/20151129/]</code> |
 | <code>timezone</code> | permanent | other | L0 | <code>[RFC 7808]</code> |

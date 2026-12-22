@@ -88,6 +88,7 @@ See the [supported URI catalog](../../README.md#supported-well-known-uris) for m
 - [`masque`](masque.md)
 - [`mercure`](mercure.md)
 - [`rd`](rd.md)
+- [`terraform.json`](terraform.json.md)
 - [`thread`](thread.md)
 
 ## Open source and funding

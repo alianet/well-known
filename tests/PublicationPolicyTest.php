@@ -29,7 +29,7 @@ final class PublicationPolicyTest extends TestCase
             Standard::AppleAssociation, Standard::AppleMerchant, Standard::AppleMerchantTxt, Standard::Atproto,
             Standard::MatrixClient, Standard::MatrixServer, Standard::Microsoft, Standard::Nostr, Standard::WebAuthn,
         ];
-        $atCustomPort = [Standard::AssetLinks, Standard::DidWeb];
+        $atCustomPort = [Standard::AssetLinks, Standard::DidWeb, Standard::Terraform];
         $anyOrigin = [Standard::TdmRep, Standard::Trust, Standard::ReputeTemplate, Standard::Csvm, Standard::IcDomains];
         $special = [Standard::HttpOpportunistic, ...$anyOrigin, Standard::MtaSts, ...$atDefaultPort, ...$atCustomPort];
         $https = array_values(array_filter(

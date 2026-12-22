@@ -39,7 +39,6 @@ ssf-configuration
 ssh-known-hosts
 sshfp
 tea
-terraform.json
 time
 timezone
 traffic-advice
