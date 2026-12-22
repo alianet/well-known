@@ -21,7 +21,6 @@ host-meta.json
 hosting-provider
 http-opportunistic
 ic-domains
-idp-proxy
 jmap
 jwt-vc-issuer
 keybase.txt

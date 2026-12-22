@@ -58,7 +58,7 @@ The L0 column describes catalog metadata. Categories are assigned by this librar
 | <code>hosting-provider</code> | provisional | other | L0 | <code>[https://github.com/Automattic/hosting-provider]</code> |
 | <code>http-opportunistic</code> | obsoleted | other | L0 | <code>[RFC 8164, Section 2.3]; [Status change of HTTP experiments to Historic]</code> |
 | <code>ic-domains</code> | provisional | other | L0 | <code>[https://docs.internetcomputer.org/building-apps/frontends/custom-domains/using-custom-domains#step-2-create-a-file-named-ic-domains-in-your-canister-under-the-well-known-directory-containing-the-custom-domain]</code> |
-| <code>idp-proxy</code> | permanent | other | L0 | <code>[RFC 8827]</code> |
+| <code>idp-proxy</code> | permanent | identity | L0 | <code>[RFC 8827]</code> |
 | <code>jmap</code> | permanent | mail | L0 | <code>[RFC 8620, Section 2.2]</code> |
 | <code>jwt-vc-issuer</code> | permanent | other | L0 | <code>[RFC-ietf-oauth-sd-jwt-vc-28, Section 4]</code> |
 | <code>keybase.txt</code> | permanent | other | L0 | <code>[https://keybase.io/__/keybase_well_known]</code> |

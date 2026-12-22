@@ -33,6 +33,11 @@ final readonly class ServicePath
                 }
                 $names[$segment->name] = true;
                 $segment = '{' . $segment->name . '}';
+            } elseif ($suffix === IdpProxy::ID && \count($segments) === 1) {
+                // RFC 8827 §7.5 distinguishes an explicit empty protocol from "default".
+                if (preg_match('/\A[A-Za-z0-9._~-]{0,255}\z/', $segment) !== 1 || $segment === '.' || str_contains($segment, '..')) {
+                    throw new InvalidArgumentException('Invalid IdP protocol.');
+                }
             } elseif (preg_match('/\A[A-Za-z0-9_-][A-Za-z0-9._-]*\z/', $segment) !== 1 || str_contains($segment, '..')) {
                 throw new InvalidArgumentException('Invalid literal service segment.');
             }

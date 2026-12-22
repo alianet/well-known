@@ -82,4 +82,6 @@ union across operations. Redirect mode covers requestvoucher only.
 [EST](standards/est.md) uses exact HTTPS operation paths with optional configured CA labels.
 
 [Genid](standards/genid.md) resolves RDF Skolem IRIs via GET and HEAD. The application selects the RDF media type or a redirect target.
+[IdP proxy](standards/idp-proxy.md) serves application JavaScript on configured protocol paths or redirects to HTTPS.
+
 [HOBA](standards/hoba.md) handles registration, logout and challenge POSTs with a trusted application handler or a same-origin redirect.

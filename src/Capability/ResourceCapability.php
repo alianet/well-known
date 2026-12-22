@@ -21,6 +21,7 @@ use Alianet\WellKnown\Http\Edhoc;
 use Alianet\WellKnown\Http\Est;
 use Alianet\WellKnown\Http\Genid;
 use Alianet\WellKnown\Http\Hoba;
+use Alianet\WellKnown\Http\IdpProxy;
 use Alianet\WellKnown\Http\Origin;
 use Alianet\WellKnown\Http\Route;
 use Alianet\WellKnown\Registry\Registry;
@@ -29,10 +30,20 @@ use LogicException;
 
 final readonly class ResourceCapability
 {
+    private const array ORIGIN_POLICIES = [
+        AppSpecific::ID => AppSpecific::class,
+        Ashrae::ID => Ashrae::class,
+        Brski::ID => Brski::class,
+        Est::ID => Est::class,
+        Hoba::ID => Hoba::class,
+        IdpProxy::ID => IdpProxy::class,
+    ];
+
     private const array LOOKUP_METHODS = [
         AcmeChallenge::ID => AcmeChallenge::METHODS,
         AppSpecific::ID => AppSpecific::METHODS,
         Genid::ID => Genid::METHODS,
+        IdpProxy::ID => IdpProxy::METHODS,
     ];
 
     public string $basePath;
@@ -113,20 +124,9 @@ final readonly class ResourceCapability
         Origin $origin,
         ValidationProfile $profile = ValidationProfile::Strict,
     ): ?ValidationIssue {
-        if ($this->id === Hoba::ID) {
-            return Hoba::originIssue($origin, $profile);
-        }
-        if ($this->id === Est::ID) {
-            return Est::originIssue($origin, $profile);
-        }
-        if ($this->id === Brski::ID) {
-            return Brski::originIssue($origin, $profile);
-        }
-        if ($this->id === Ashrae::ID) {
-            return Ashrae::originIssue($origin, $profile);
-        }
-        if ($this->id === AppSpecific::ID) {
-            return AppSpecific::originIssue($origin, $profile);
+        $service = self::ORIGIN_POLICIES[$this->id] ?? null;
+        if ($service !== null) {
+            return $service::originIssue($origin, $profile);
         }
         $endpoint = $this->standard ?? $this->httpRoute;
 
@@ -151,6 +151,7 @@ final readonly class ResourceCapability
     {
         return match ($id) {
             AppSpecific::ID => [AppSpecific::TEMPLATE, null, PathStrategy::Template],
+            IdpProxy::ID => [IdpProxy::TEMPLATE, IdpProxy::MEDIA_TYPE, PathStrategy::Template],
             Genid::ID => [Genid::path()->template, null, PathStrategy::Template],
             AcmeChallenge::ID => [AcmeChallenge::path()->template, AcmeChallenge::MEDIA_TYPE, PathStrategy::Template],
             default => self::externalMetadata($id),

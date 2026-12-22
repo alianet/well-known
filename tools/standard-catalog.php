@@ -24,6 +24,7 @@ $groups = [
     ],
     'Authentication and identity' => [
         'genid' => 'RDF Skolem IRI lookup for replaced blank nodes.',
+        'idp-proxy' => 'Application JavaScript for WebRTC identity providers.',
         'hoba' => 'Origin-bound authentication with application-managed keys and challenges.',
         'oauth-authorization-server' => 'OAuth authorization server metadata.',
         'oauth-protected-resource' => 'OAuth protected resource metadata.',

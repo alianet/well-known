@@ -41,10 +41,11 @@ final class ResourceCatalogTest extends TestCase
             'est',
             'genid',
             'hoba',
+            'idp-proxy',
             self::HISTORICAL,
         ]);
         sort($expected, \SORT_STRING);
-        self::assertCount(41, $all);
+        self::assertCount(42, $all);
         self::assertSame($expected, array_column($all, 'id'));
         self::assertSame(Standard::cases(), ResourceCatalog::staticDocuments());
 
@@ -76,6 +77,13 @@ final class ResourceCatalogTest extends TestCase
                 self::assertSame('/.well-known/cyclic-trigger/go', $capability->basePath);
                 self::assertSame('application/json', $capability->mediaType);
                 self::assertSame([PublicationMode::Dynamic], $capability->publicationModes());
+                continue;
+            }
+            if ($id === 'idp-proxy') {
+                self::assertSame(['GET', 'HEAD'], $capability->httpMethods());
+                self::assertSame('/.well-known/idp-proxy/{protocol}', $capability->basePath);
+                self::assertSame('text/javascript', $capability->mediaType);
+                self::assertSame([PublicationMode::Dynamic, PublicationMode::Redirect], $capability->publicationModes());
                 continue;
             }
             if ($id === 'hoba') {
