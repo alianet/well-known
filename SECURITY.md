@@ -6,6 +6,7 @@ Security updates are provided for the latest patch release of the supported vers
 
 | Version | Supported |
 | ------- | --------- |
+| 0.2.x   | Yes       |
 | 0.1.x   | Yes       |
 
 Users are encouraged to keep their installations up to date.
@@ -63,7 +64,7 @@ attestations are not currently provided.
 
 ## Additional Information
 
-- [Supported publication profiles](docs/release-scope-0.1.0.md)
+- [Supported publication profiles](docs/release-scope-0.2.0.md)
 - [Static publication and filesystem security](docs/static-publishing.md)
 - [HTTP responsibilities](docs/http.md)
 - [Validation profiles](docs/validation-profiles.md)

@@ -1,4 +1,4 @@
-# Public API for Core 0.1.0
+# Public API for Core 0.2.0
 
 The namespace is `Alianet\WellKnown`. PHP ^8.3 and the date, filter, hash,
 json, pcre and random platform extensions are required. No third-party runtime
@@ -28,7 +28,7 @@ extension points. Consult source annotations for the exact method set.
 Private constructors require factories; public DTO constructors remain
 available but do not imply that arbitrary values satisfy publication invariants.
 
-The unreleased coverage API adds `ResourceCapability::$handlingKind` and
+The 0.2.0 coverage API adds `ResourceCapability::$handlingKind` and
 `isWithdrawn(Registry)`. Existing descriptor properties and enum values remain
 available. Code serializing all public properties will see an extra nullable
 backed enum. See [coverage and retained registrations](capabilities.md#iana-coverage).
@@ -95,8 +95,7 @@ for complete inputs, operational boundaries and examples.
 
 ## Pre-1.0 change policy
 
-0.1.0 is a first public pre-1.0 release, not a 1.0 compatibility promise. Within
-0.1.x preserve supported signatures, constructor parameter names (including named
+Core remains pre-1.0. Within 0.2.x preserve supported signatures, constructor parameter names (including named
 arguments), DTO properties, enum values, collection shapes and diagnostic codes
 where possible. Additive behavior still requires regression and impact review.
 Necessary security or confirmed compliance corrections may tighten acceptance;

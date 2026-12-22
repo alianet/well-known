@@ -41,10 +41,10 @@ the supported filesystem scope.
 It neither loads YAML nor installs web routes; adapters own trusted request mapping
 and response emission. All endpoints are disabled until explicitly enabled.
 
-Read the [supported publication profiles](docs/release-scope-0.1.0.md),
+Read the [supported publication profiles](docs/release-scope-0.2.0.md),
 [validation profiles](docs/validation-profiles.md), [roadmap](docs/roadmap.md)
 and [security policy](SECURITY.md). Core performs no network requests,
-cryptographic verification or trust/ownership assurance. Rendering is not proof
+signature verification or trust/ownership assurance. Rendering is not proof
 of protocol interoperability or vendor acceptance.
 
 ## Key features
@@ -53,6 +53,7 @@ of protocol interoperability or vendor acceptance.
 - Typed document authoring, validation, rendering and editor schemas.
 - Static publication plans, previews, ownership tracking and conflict checks.
 - Framework-neutral HTTP results with origin isolation and per-resource policies.
+- Origin-bound HTTP services and configurable redirects.
 - Strict production validation and explicit development/testing profiles.
 
 ## Quick start
@@ -77,7 +78,7 @@ trusted origin. Review contacts and expiry before enabling an endpoint.
 ## Documentation
 
 Start with [documents](docs/documents.md), [static publishing](docs/static-publishing.md)
-and [HTTP discovery](docs/http.md). See the [profile matrix](docs/release-scope-0.1.0.md),
+and [HTTP discovery](docs/http.md). See the [profile matrix](docs/release-scope-0.2.0.md),
 [public API](docs/public-api.md), [authoring schema](docs/authoring-schema.md) and
 [validation profiles](docs/validation-profiles.md) for integration contracts.
 
@@ -267,7 +268,7 @@ document with the selected origin, mode, profile and clock.
 
 ## Releases
 
-Review the [changelog](CHANGELOG.md) and the [0.1.0 release notes](docs/release-notes/0.1.0.md).
+Review the [changelog](CHANGELOG.md) and the [0.2.0 release notes](docs/release-notes/0.2.0.md).
 
 ## Development
 
@@ -294,7 +295,7 @@ Third-party material retains its original terms; see [third-party notices](THIRD
 See the [public API boundary and pre-1.0 change policy](docs/public-api.md) for
 supported integration points and compatibility guarantees.
 
-The [Core 0.1.0 feature scope](docs/release-scope-0.1.0.md) records supported profiles, exclusions and the limited Apple Pay scope.
+The [Core 0.2.0 feature scope](docs/release-scope-0.2.0.md) records supported profiles, exclusions and the limited Apple Pay scope.
 
 Core documentation can be checked in a standalone checkout with
 `php tools/standard-catalog.php --check`. This verifies the Core catalog

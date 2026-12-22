@@ -7,108 +7,55 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-22
+
+The resource catalog grows from 28 to 67 profiles. All endpoints remain opt-in.
+
 ### Added
 
-- Support ORD 1.18.0 configuration at `/.well-known/open-resource-discovery` (L2).
-- Support traffic advice for prefetch proxies at `/.well-known/traffic-advice` (L2).
-- Support Terraform remote service discovery and login metadata at `/.well-known/terraform.json` (L2).
-- Support Tor relay RSA fingerprints and Ed25519 public master keys under `/.well-known/tor-relay/` (L2).
-- Support Internet Computer custom domains at `/.well-known/ic-domains` (L2).
-- Support CSV metadata location templates at `/.well-known/csvm` (L2).
-
-- Support RFC 7072 reputation query templates at `/.well-known/repute-template` (L2).
-
-- Support RFC 9511 probe descriptions at `/.well-known/probing.txt` (L2).
-
-- Publish ordered JournalList trust.txt declarations (L2).
-
-- Validate and publish operator-supplied EFF DNT policy files at dnt-policy.txt (L1).
-
-- Add application-authorized STUN key delivery over mutual TLS.
-
-- Validate and publish deprecated TPCD grace period JSON files.
-
-- Validate and publish deprecated Related Website Set files for primary and member sites.
-
-- Publish supplied Privacy Sandbox attestation JSON unchanged with a deprecation warning.
-
-- Publish supplied MUD JSON files at the withdrawn mud path with a validation warning.
-
-- Publish the Historic HTTP opportunistic encryption origin list with a withdrawal warning.
-
-- Register Thread as an external service without a local route or document.
-
-- Describe external CoRE Resource Directory simple registration and reject HTTP providers under `rd`.
-
-- Serve origin-bound pki-validation proofs and checked 307 redirects.
-
-- Add OHTTP gateway discovery, application handling and HTTP 307 redirects.
-
-- Resolve RFC 6920 names with digest verification and safe redirects.
-
-- Describe external Mercure hubs and validate their transport policy.
-
-- Describe external MASQUE UDP and IP paths and validate transport policy.
-
-- Add opt-in Looking Glass v1 routing and JSend validation for application handlers.
-
-- Serve application-owned WebRTC IdP proxy scripts or fixed HTTPS redirects.
-
-- Add HOBA POST services with registration checks, logout, uncached challenges and local redirects.
-
-- Resolve RDF Skolem IRIs through a genid handler or a checked redirect.
-
-- Add EST enrollment handlers, CA labels and HTTPS redirects.
-
-- Catalog external EDHOC key exchange and reject HTTP routes.
-
-- Describe external DOTS signaling and reject HTTP routes under its prefix.
-
-- Add an opt-in cyclic trigger POST service with redacted JSON faults.
-
-- Catalog the external CoAP-EAP trigger and reject HTTP and file publication.
-
-- Describe external CoAP over WebSockets and validate handshake upstreams.
-
-- Add CMP HTTP dispatch, profile routes and temporary redirects.
-
-- Dispatch BRSKI operations to application handlers and support voucher request delegation.
-
-- Describe external BACnet/WS discovery and check its public port.
-
-- Serve exact appspecific names from supplied files, application stores or HTTPS redirects.
-
-- Serve ACME HTTP-01 from an origin-scoped store or delegate to a fixed origin.
-
-### Fixed
-
-- Reject removal dates containing null bytes with the same CSV exception as
-  other invalid dates. Keep archive row checks compatible with PHPStan 2.3.
+- Configure and assess CalDAV, CardDAV and change-password redirects alongside
+  documents. Export a mixed authoring schema with redirect settings.
+- Register HTTP service providers per origin with validated path templates,
+  bounded request bodies and binary response policies.
+- Serve ACME HTTP-01 challenges, application-specific files and PKI validation
+  proofs from local stores or delegate requests to configured targets.
+- Dispatch BRSKI, CMP and EST operations to application handlers. Support HOBA,
+  WebRTC IdP proxies and application-authorized STUN key delivery over mutual TLS.
+- Handle cyclic triggers, RDF Skolem IRIs, Looking Glass queries, RFC 6920 named
+  objects with digest checks, and OHTTP gateway discovery and requests.
+- Describe external BACnet/WS, CoAP over WebSockets, CoAP-EAP, DOTS, EDHOC,
+  MASQUE, Mercure, CoRE Resource Directory and Thread services.
+- Publish ORD 1.18.0 configuration, traffic advice, Terraform discovery,
+  Internet Computer domains, CSVW metadata templates and both Tor relay key files.
+- Publish RFC 7072 reputation templates, RFC 9511 probe descriptions,
+  JournalList trust declarations and supplied EFF DNT policy files.
+- Support legacy HTTP opportunistic encryption, MUD, Privacy Sandbox
+  attestations, Related Website Sets and TPCD grace period files with warnings.
+- Report coverage by IANA suffix, expose resource handling kinds and retain
+  removed registrations with their first observed removal date.
 
 ### Changed
 
-- Centralize document definitions while preserving the Standard and Route APIs
-  and configuration order. Validation warns when a document's IANA registration
-  is deprecated, obsoleted or removed from the bundled snapshot.
+- Refresh the offline IANA snapshot with `jwt-vc-issuer`. Core handles 58 of
+  108 registrations. Release checks flag changes to the remaining backlog.
+- Centralize document definitions and encoders while preserving configuration
+  order. Validation warns about deprecated, obsolete and removed registrations.
+- Check the generated catalog and guides during QA. Support PHP_CodeSniffer 4
+  alongside 3 and report test coverage to Codecov in CI.
 
-### Added
+### Fixed
 
-- Dispatch BRSKI operations to application handlers and support voucher request delegation.
+- Report removal dates containing null bytes through the same CSV exception as
+  other invalid dates.
 
-- Add origin-bound service providers, validated path templates, bounded request bodies and binary response policies.
-- Report IANA coverage by suffix, expose handling kinds and withdrawal status,
-  and retain removed registrations for existing configurations. Check new
-  coverage gaps separately during release qualification.
-- Check the generated README catalog, index and guide files during `composer qa`.
-- Configure and assess CalDAV, CardDAV and change-password redirects alongside documents. The mixed authoring schema describes redirect settings. WebFinger configuration reports `application_service_required`.
+See the [upgrade notes](docs/release-notes/0.2.0.md) and
+[profile matrix](docs/release-scope-0.2.0.md).
 
 ## [0.1.0] - 2026-12-04
 
 First public release of Alianet Well-Known.
 
 ### Added
-
-- Dispatch BRSKI operations to application handlers and support voucher request delegation.
 
 - Framework-independent PHP library for working with well-known URIs.
 - Offline IANA Well-Known URI registry containing 107 registered entries and six separately maintained vendor/convention additions (113 default registry entries).
@@ -142,7 +89,7 @@ First public release of Alianet Well-Known.
 - PHP 8.3 and later within the PHP 8.x series.
 - Framework-independent runtime.
 - Native Windows and macOS qualification across PHP 8.3–8.6.
-- Linux qualification across PHP 8.3–8.6.
+- Linux qualification across PHP 8.3–8.5.
 - Composer PSR-4 autoloading.
 
 ### Limitations
