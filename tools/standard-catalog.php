@@ -15,6 +15,7 @@ $groups = [
         'cmp' => 'Certificate management over HTTP with an application PKI handler.',
         'coap-eap' => 'EAP authentication over CoAP.',
         'dots' => 'DDoS mitigation signaling over CoAP.',
+        'edhoc' => 'EDHOC key exchange over CoAP.',
         'security.txt' => 'Vulnerability disclosure contacts and policy.',
         'gpc.json' => 'Global Privacy Control declaration.',
         'tdmrep.json' => 'Text and data mining reservation rules.',

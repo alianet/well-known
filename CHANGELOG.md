@@ -9,6 +9,8 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Catalog external EDHOC key exchange and reject HTTP routes.
+
 - Describe external DOTS signaling and reject HTTP routes under its prefix.
 
 - Add an opt-in cyclic trigger POST service with redacted JSON faults.

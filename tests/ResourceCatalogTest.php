@@ -37,10 +37,11 @@ final class ResourceCatalogTest extends TestCase
             'coap-eap',
             'cyclic-trigger',
             'dots',
+            'edhoc',
             self::HISTORICAL,
         ]);
         sort($expected, \SORT_STRING);
-        self::assertCount(37, $all);
+        self::assertCount(38, $all);
         self::assertSame($expected, array_column($all, 'id'));
         self::assertSame(Standard::cases(), ResourceCatalog::staticDocuments());
 
@@ -51,12 +52,12 @@ final class ResourceCatalogTest extends TestCase
             $route = Route::tryFrom($id);
             self::assertSame($standard, $capability->standard);
             self::assertSame($route, $capability->httpRoute);
-            if (\in_array($id, ['ashrae', 'coap', 'coap-eap'], true)) {
+            if (\in_array($id, ['ashrae', 'coap', 'coap-eap', 'edhoc'], true)) {
                 self::assertSame([], $capability->httpMethods());
                 self::assertSame([], $capability->publicationModes());
                 self::assertSame(PathStrategy::Fixed, $capability->pathStrategy);
                 self::assertSame('/.well-known/' . $id, $capability->basePath);
-                self::assertSame(['ashrae' => 'text/plain', 'coap-eap' => 'application/coap-eap'][$id] ?? null, $capability->mediaType);
+                self::assertSame(['ashrae' => 'text/plain', 'coap-eap' => 'application/coap-eap', 'edhoc' => 'application/edhoc+cbor-seq'][$id] ?? null, $capability->mediaType);
                 continue;
             }
             if ($id === 'dots') {

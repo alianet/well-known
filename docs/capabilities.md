@@ -73,6 +73,8 @@ union across operations. Redirect mode covers requestvoucher only.
 
 [CoAP-EAP](standards/coap-eap.md) identifies an external CoAP authenticator. Its media type describes the CoAP payload.
 
+[EDHOC](standards/edhoc.md) identifies an external CoAP key exchange service. It has no HTTP methods.
+
 [DOTS](standards/dots.md) describes the operation prefix of an external CoAP signal channel. It has no HTTP methods.
 
 [CoAP over WebSockets](standards/coap.md) is external-only. Core validates the handshake upstream and owns no HTTP methods.

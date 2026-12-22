@@ -13,6 +13,7 @@ use Alianet\WellKnown\Http\Ashrae;
 use Alianet\WellKnown\Http\Coap;
 use Alianet\WellKnown\Http\CoapEap;
 use Alianet\WellKnown\Http\Dots;
+use Alianet\WellKnown\Http\Edhoc;
 use Alianet\WellKnown\Http\EndpointUri;
 use Alianet\WellKnown\Http\Route;
 use JsonException;
@@ -194,6 +195,7 @@ final class AuthoringSchema
         return match ($resource->id) {
             CoapEap::ID => CoapEap::NOTICE,
             Dots::ID => Dots::NOTICE,
+            Edhoc::ID => Edhoc::NOTICE,
             Coap::ID => Coap::NOTICE,
             Ashrae::ID => Ashrae::NOTICE,
             default => 'No authoring or publication capability.',

@@ -17,6 +17,7 @@ use Alianet\WellKnown\Http\Coap;
 use Alianet\WellKnown\Http\CoapEap;
 use Alianet\WellKnown\Http\CyclicTrigger;
 use Alianet\WellKnown\Http\Dots;
+use Alianet\WellKnown\Http\Edhoc;
 use Alianet\WellKnown\Http\Origin;
 use Alianet\WellKnown\Http\Route;
 use Alianet\WellKnown\Registry\Registry;
@@ -139,6 +140,7 @@ final readonly class ResourceCapability
             Ashrae::ID => [Ashrae::path()->template, 'text/plain', PathStrategy::Fixed],
             CoapEap::ID => [CoapEap::path()->template, CoapEap::MEDIA_TYPE, PathStrategy::Fixed],
             Dots::ID => [Dots::path()->template, Dots::MEDIA_TYPE, PathStrategy::Template],
+            Edhoc::ID => [Edhoc::path()->template, Edhoc::MEDIA_TYPE, PathStrategy::Fixed],
             Coap::ID => [Coap::path()->template, null, PathStrategy::Fixed],
             default => throw new LogicException('Missing service metadata.'),
         };

@@ -8,6 +8,12 @@ use InvalidArgumentException;
 
 final readonly class ServiceDefinition
 {
+    private const array NON_HTTP_SERVICES = [
+        CoapEap::ID => CoapEap::NOTICE,
+        Dots::ID => Dots::NOTICE,
+        Edhoc::ID => Edhoc::NOTICE,
+    ];
+
     /**
      * @param list<string> $methods
      * @param list<int> $statuses
@@ -21,11 +27,8 @@ final readonly class ServiceDefinition
         public int $maxBodyBytes = 0,
         public bool $requiresHttps = true,
     ) {
-        if ($path->suffix === Dots::ID) {
-            throw new InvalidArgumentException(Dots::NOTICE);
-        }
-        if ($path->suffix === CoapEap::ID) {
-            throw new InvalidArgumentException(CoapEap::NOTICE);
+        if (isset(self::NON_HTTP_SERVICES[$path->suffix])) {
+            throw new InvalidArgumentException(self::NON_HTTP_SERVICES[$path->suffix]);
         }
         if ($maxBodyBytes < 0 || $maxBodyBytes === \PHP_INT_MAX || $methods === [] || $statuses === []) {
             throw new InvalidArgumentException('Invalid service limits or empty policy.');

@@ -12,7 +12,6 @@ dnt
 dnt-policy.txt
 easy-proxy
 ecips
-edhoc
 enterprise-network-security
 enterprise-transport-security
 est
