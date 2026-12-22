@@ -12,6 +12,7 @@ See the [supported URI catalog](../../README.md#supported-well-known-uris) for m
 - [`coap-eap`](coap-eap.md)
 - [`dots`](dots.md)
 - [`edhoc`](edhoc.md)
+- [`est`](est.md)
 - [`gpc.json`](gpc.json.md)
 - [`security.txt`](security.txt.md)
 - [`tdmrep.json`](tdmrep.json.md)

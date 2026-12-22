@@ -16,6 +16,7 @@ $groups = [
         'coap-eap' => 'EAP authentication over CoAP.',
         'dots' => 'DDoS mitigation signaling over CoAP.',
         'edhoc' => 'EDHOC key exchange over CoAP.',
+        'est' => 'Certificate enrollment over secure transport with an application handler.',
         'security.txt' => 'Vulnerability disclosure contacts and policy.',
         'gpc.json' => 'Global Privacy Control declaration.',
         'tdmrep.json' => 'Text and data mining reservation rules.',

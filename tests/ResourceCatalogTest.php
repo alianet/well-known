@@ -38,10 +38,11 @@ final class ResourceCatalogTest extends TestCase
             'cyclic-trigger',
             'dots',
             'edhoc',
+            'est',
             self::HISTORICAL,
         ]);
         sort($expected, \SORT_STRING);
-        self::assertCount(38, $all);
+        self::assertCount(39, $all);
         self::assertSame($expected, array_column($all, 'id'));
         self::assertSame(Standard::cases(), ResourceCatalog::staticDocuments());
 
@@ -82,9 +83,9 @@ final class ResourceCatalogTest extends TestCase
                 self::assertSame([PublicationMode::Dynamic, PublicationMode::Redirect], $capability->publicationModes());
                 continue;
             }
-            if ($id === 'brski') {
+            if ($id === 'brski' || $id === 'est') {
                 self::assertSame(['POST', 'GET', 'HEAD'], $capability->httpMethods());
-                self::assertSame('/.well-known/brski/{operation}', $capability->basePath);
+                self::assertSame('/.well-known/' . $id . '/{operation}', $capability->basePath);
                 self::assertNull($capability->mediaType);
                 self::assertSame([PublicationMode::Dynamic, PublicationMode::Redirect], $capability->publicationModes());
                 continue;

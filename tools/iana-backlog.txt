@@ -14,7 +14,6 @@ easy-proxy
 ecips
 enterprise-network-security
 enterprise-transport-security
-est
 genid
 gnap-as-rs
 gs1resolver

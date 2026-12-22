@@ -46,7 +46,7 @@ The L0 column describes catalog metadata. Categories are assigned by this librar
 | <code>edhoc</code> | permanent | security | L0 | <code>[RFC 9528]</code> |
 | <code>enterprise-network-security</code> | permanent | other | L0 | <code>[ETSI TS 103 523-5 clause 4.3.4.3.4.2]</code> |
 | <code>enterprise-transport-security</code> | permanent | other | L0 | <code>[ETSI TS 103 523-3 clause 4.3.8.3]</code> |
-| <code>est</code> | permanent | other | L0 | <code>[RFC 7030]; [RFC 9148]</code> |
+| <code>est</code> | permanent | security | L0 | <code>[RFC 7030]; [RFC 9148]</code> |
 | <code>funding-manifest-urls</code> | provisional | other | L0 | <code>[https://fundingjson.org/]</code> |
 | <code>genid</code> | permanent | other | L0 | <code>[RDF 1.1 Concepts and Abstract Syntax]</code> |
 | <code>gnap-as-rs</code> | permanent | other | L0 | <code>[RFC 9767, Section 3.1]</code> |

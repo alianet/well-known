@@ -9,6 +9,8 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Add EST enrollment handlers, CA labels and HTTPS redirects.
+
 - Catalog external EDHOC key exchange and reject HTTP routes.
 
 - Describe external DOTS signaling and reject HTTP routes under its prefix.
