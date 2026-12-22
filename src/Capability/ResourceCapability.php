@@ -24,6 +24,7 @@ use Alianet\WellKnown\Http\Hoba;
 use Alianet\WellKnown\Http\IdpProxy;
 use Alianet\WellKnown\Http\LookingGlass;
 use Alianet\WellKnown\Http\Masque;
+use Alianet\WellKnown\Http\Mercure;
 use Alianet\WellKnown\Http\Origin;
 use Alianet\WellKnown\Http\Route;
 use Alianet\WellKnown\Registry\Registry;
@@ -36,6 +37,7 @@ final readonly class ResourceCapability
         AppSpecific::ID => AppSpecific::class,
         Ashrae::ID => Ashrae::class,
         Masque::ID => Masque::class,
+        Mercure::ID => Mercure::class,
         Brski::ID => Brski::class,
         Est::ID => Est::class,
         Hoba::ID => Hoba::class,
@@ -155,6 +157,7 @@ final readonly class ResourceCapability
     private static function lookupMetadata(string $id): array
     {
         return match ($id) {
+            Mercure::ID => [Mercure::paths()[0]->template, Mercure::MEDIA_TYPE, PathStrategy::Fixed],
             AppSpecific::ID => [AppSpecific::TEMPLATE, null, PathStrategy::Template],
             IdpProxy::ID => [IdpProxy::TEMPLATE, IdpProxy::MEDIA_TYPE, PathStrategy::Template],
             LookingGlass::ID => [LookingGlass::TEMPLATE, LookingGlass::MEDIA_TYPE, PathStrategy::Template],

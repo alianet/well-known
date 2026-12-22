@@ -12,6 +12,7 @@ final readonly class ServiceDefinition
         CoapEap::ID => CoapEap::NOTICE,
         Dots::ID => Dots::NOTICE,
         Masque::ID => Masque::NOTICE,
+        Mercure::ID => Mercure::NOTICE,
         Edhoc::ID => Edhoc::NOTICE,
     ];
 

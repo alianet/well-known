@@ -16,6 +16,7 @@ use Alianet\WellKnown\Http\Dots;
 use Alianet\WellKnown\Http\Edhoc;
 use Alianet\WellKnown\Http\EndpointUri;
 use Alianet\WellKnown\Http\Masque;
+use Alianet\WellKnown\Http\Mercure;
 use Alianet\WellKnown\Http\Route;
 use JsonException;
 use LogicException;
@@ -193,15 +194,15 @@ final class AuthoringSchema
 
     private static function catalogReason(ResourceCapability $resource): string
     {
-        return match ($resource->id) {
+        return [
             CoapEap::ID => CoapEap::NOTICE,
             Dots::ID => Dots::NOTICE,
             Masque::ID => Masque::NOTICE,
+            Mercure::ID => Mercure::NOTICE,
             Edhoc::ID => Edhoc::NOTICE,
             Coap::ID => Coap::NOTICE,
             Ashrae::ID => Ashrae::NOTICE,
-            default => 'No authoring or publication capability.',
-        };
+        ][$resource->id] ?? 'No authoring or publication capability.';
     }
 
     /** @return array<string, mixed> */

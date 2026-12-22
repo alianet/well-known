@@ -25,7 +25,6 @@ jmap
 jwt-vc-issuer
 keybase.txt
 knx
-mercure
 mud
 nfv-oauth-server-configuration
 ni

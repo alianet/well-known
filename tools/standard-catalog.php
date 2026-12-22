@@ -62,6 +62,7 @@ $groups = [
     'APIs and artificial intelligence' => [
         'ashrae' => 'BACnet/WS server discovery.',
         'coap' => 'CoAP over WebSockets.',
+        'mercure' => 'External hub for Server-Sent Events and publications.',
         'masque' => 'External UDP and IP proxy over HTTP Datagrams.',
         'looking-glass' => 'Application-provided network diagnostics in JSend JSON.',
         'cyclic-trigger' => 'Parameterless activation of an application workload.',

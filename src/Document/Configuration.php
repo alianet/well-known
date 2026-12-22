@@ -10,6 +10,7 @@ use Alianet\WellKnown\Http\CoapEap;
 use Alianet\WellKnown\Http\Dots;
 use Alianet\WellKnown\Http\Edhoc;
 use Alianet\WellKnown\Http\Masque;
+use Alianet\WellKnown\Http\Mercure;
 use Alianet\WellKnown\Http\Route;
 use InvalidArgumentException;
 
@@ -63,6 +64,7 @@ final readonly class Configuration
     {
         $external = [
             Masque::ID => Masque::NOTICE,
+            Mercure::ID => Mercure::NOTICE,
             Dots::ID => Dots::NOTICE,
             Edhoc::ID => Edhoc::NOTICE,
             CoapEap::ID => CoapEap::NOTICE,

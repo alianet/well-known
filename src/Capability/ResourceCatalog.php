@@ -22,6 +22,7 @@ use Alianet\WellKnown\Http\Hoba;
 use Alianet\WellKnown\Http\IdpProxy;
 use Alianet\WellKnown\Http\LookingGlass;
 use Alianet\WellKnown\Http\Masque;
+use Alianet\WellKnown\Http\Mercure;
 use Alianet\WellKnown\Http\Route;
 
 final class ResourceCatalog
@@ -50,6 +51,7 @@ final class ResourceCatalog
         CyclicTrigger::ID => ['registered-subpath', CyclicTrigger::ID, 'SmartStandards 2026-06-23', CyclicTrigger::REFERENCE, 'basic'],
         Coap::ID => ['registered', Coap::ID, 'RFC 8323 §§4, 8.3–8.4', Coap::REFERENCE, 'none'],
         CoapEap::ID => ['registered', CoapEap::ID, 'RFC 9820 §§3.2, 4, 9.3–9.6', CoapEap::REFERENCE, 'none'],
+        Mercure::ID => ['registered', Mercure::ID, 'Mercure draft-08 §§3, 5, 9.1', Mercure::REFERENCE, 'none'],
         Masque::ID => ['registered', Masque::ID, 'RFC 9298, RFC 9484 and RFC 9931', Masque::REFERENCE, 'none'],
         Dots::ID => ['registered', Dots::ID, 'RFC 9132 §§4.2, 4.4–4.7, 10.2–10.4', Dots::REFERENCE, 'none'],
         Edhoc::ID => ['registered', Edhoc::ID, 'RFC 9528 §§3.9, 10.7–10.10, A.2', Edhoc::REFERENCE, 'none'],
@@ -148,7 +150,7 @@ final class ResourceCatalog
     private static function nonDocumentKind(string $id, ?Route $route): ?HandlingKind
     {
         return match ($id) {
-            Ashrae::ID, Coap::ID, CoapEap::ID, Dots::ID, Edhoc::ID, Masque::ID => HandlingKind::ExternalService,
+            Ashrae::ID, Coap::ID, CoapEap::ID, Dots::ID, Edhoc::ID, Masque::ID, Mercure::ID => HandlingKind::ExternalService,
             AcmeChallenge::ID, AppSpecific::ID, Brski::ID, Cmp::ID, CyclicTrigger::ID, Est::ID, Genid::ID, Hoba::ID, IdpProxy::ID, LookingGlass::ID => HandlingKind::Service,
             default => $route === null ? null : HandlingKind::Route,
         };

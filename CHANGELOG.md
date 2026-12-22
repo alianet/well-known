@@ -9,6 +9,8 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Describe external Mercure hubs and validate their transport policy.
+
 - Describe external MASQUE UDP and IP paths and validate transport policy.
 
 - Add opt-in Looking Glass v1 routing and JSend validation for application handlers.

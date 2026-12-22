@@ -69,6 +69,7 @@ See the [supported URI catalog](../../README.md#supported-well-known-uris) for m
 - [`cyclic-trigger`](cyclic-trigger.md)
 - [`looking-glass`](looking-glass.md)
 - [`masque`](masque.md)
+- [`mercure`](mercure.md)
 
 ## Open source and funding
 

@@ -44,10 +44,11 @@ final class ResourceCatalogTest extends TestCase
             'idp-proxy',
             'looking-glass',
             'masque',
+            'mercure',
             self::HISTORICAL,
         ]);
         sort($expected, \SORT_STRING);
-        self::assertCount(44, $all);
+        self::assertCount(45, $all);
         self::assertSame($expected, array_column($all, 'id'));
         self::assertSame(Standard::cases(), ResourceCatalog::staticDocuments());
 
@@ -58,12 +59,12 @@ final class ResourceCatalogTest extends TestCase
             $route = Route::tryFrom($id);
             self::assertSame($standard, $capability->standard);
             self::assertSame($route, $capability->httpRoute);
-            if (\in_array($id, ['ashrae', 'coap', 'coap-eap', 'edhoc'], true)) {
+            if (\in_array($id, ['ashrae', 'coap', 'coap-eap', 'edhoc', 'mercure'], true)) {
                 self::assertSame([], $capability->httpMethods());
                 self::assertSame([], $capability->publicationModes());
                 self::assertSame(PathStrategy::Fixed, $capability->pathStrategy);
                 self::assertSame('/.well-known/' . $id, $capability->basePath);
-                self::assertSame(['ashrae' => 'text/plain', 'coap-eap' => 'application/coap-eap', 'edhoc' => 'application/edhoc+cbor-seq'][$id] ?? null, $capability->mediaType);
+                self::assertSame(['ashrae' => 'text/plain', 'coap-eap' => 'application/coap-eap', 'edhoc' => 'application/edhoc+cbor-seq', 'mercure' => 'text/event-stream'][$id] ?? null, $capability->mediaType);
                 continue;
             }
             if ($id === 'masque') {
