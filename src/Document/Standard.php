@@ -40,6 +40,7 @@ enum Standard: string implements EndpointDefinition, DocumentProvider, Validator
     case RelatedWebsiteSet = 'related-website-set.json';
     case Tpcd = 'tpcd/grace-period.json';
     case DntPolicy = 'dnt-policy.txt';
+    case ReputeTemplate = 'repute-template';
     case Probing = 'probing.txt';
     case Trust = 'trust.txt';
 

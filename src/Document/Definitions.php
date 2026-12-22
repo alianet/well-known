@@ -95,6 +95,16 @@ final class Definitions
                 'Strict Privacy Sandbox attestation publication requires HTTPS.',
                 fileTypes: PrivacySandboxAttestations::TYPES,
             ),
+            Standard::ReputeTemplate->value => new StandardDefinition(
+                'https://www.rfc-editor.org/rfc/rfc7072.html#section-3.2',
+                new DocumentMetadata('RFC 7072 §§3.2–3.3', 'extended'),
+                ReputeTemplate::encode(...),
+                OriginRule::Any,
+                null,
+                mediaType: 'text/plain; charset=utf-8',
+                cacheControl: 'public, max-age=86400',
+                limit: $discoveryLimit,
+            ),
             Standard::Probing->value => new StandardDefinition(
                 'https://www.rfc-editor.org/rfc/rfc9511.html#section-2.2',
                 new DocumentMetadata('RFC 9511 §2.2', 'extended'),

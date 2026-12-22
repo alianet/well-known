@@ -21,6 +21,7 @@ See the [supported URI catalog](../../README.md#supported-well-known-uris) for m
 - [`privacy-sandbox-attestations.json`](privacy-sandbox-attestations.json.md)
 - [`probing.txt`](probing.txt.md)
 - [`related-website-set.json`](related-website-set.json.md)
+- [`repute-template`](repute-template.md)
 - [`security.txt`](security.txt.md)
 - [`stun-key`](stun-key.md)
 - [`tdmrep.json`](tdmrep.json.md)

@@ -34,7 +34,6 @@ posh
 private-token-issuer-directory
 pvd
 reload-config
-repute-template
 resourcesync
 sbom
 scitt-keys
