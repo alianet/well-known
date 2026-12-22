@@ -6,6 +6,7 @@ See the [supported URI catalog](../../README.md#supported-well-known-uris) for m
 
 ## Security and privacy
 
+- [`brski`](brski.md)
 - [`change-password`](change-password.md)
 - [`gpc.json`](gpc.json.md)
 - [`security.txt`](security.txt.md)

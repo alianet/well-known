@@ -63,3 +63,6 @@ the supplied snapshot and extensions. Callers own both streams.
 Every archive row must include an eighth column, `Removed On`, with a valid
 `YYYY-MM-DD` date. Invalid dates and incorrect row widths raise
 `UnexpectedValueException`.
+
+[BRSKI](standards/brski.md) is an L3 service. Its catalog methods are the
+union across operations. Redirect mode covers requestvoucher only.

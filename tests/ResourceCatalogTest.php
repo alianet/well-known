@@ -31,10 +31,11 @@ final class ResourceCatalogTest extends TestCase
             'acme-challenge',
             'appspecific',
             'ashrae',
+            'brski',
             self::HISTORICAL,
         ]);
         sort($expected, \SORT_STRING);
-        self::assertCount(31, $all);
+        self::assertCount(32, $all);
         self::assertSame($expected, array_column($all, 'id'));
         self::assertSame(Standard::cases(), ResourceCatalog::staticDocuments());
 
@@ -51,6 +52,13 @@ final class ResourceCatalogTest extends TestCase
                 self::assertSame(PathStrategy::Fixed, $capability->pathStrategy);
                 self::assertSame('/.well-known/ashrae', $capability->basePath);
                 self::assertSame('text/plain', $capability->mediaType);
+                continue;
+            }
+            if ($id === 'brski') {
+                self::assertSame(['POST', 'GET', 'HEAD'], $capability->httpMethods());
+                self::assertSame('/.well-known/brski/{operation}', $capability->basePath);
+                self::assertNull($capability->mediaType);
+                self::assertSame([PublicationMode::Dynamic, PublicationMode::Redirect], $capability->publicationModes());
                 continue;
             }
             if ($id === 'appspecific') {

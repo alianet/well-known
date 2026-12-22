@@ -11,6 +11,7 @@ require __DIR__ . '/../vendor/autoload.php';
 // Editorial labels and groupings. Publication modes come from Core's definitions.
 $groups = [
     'Security and privacy' => [
+        'brski' => 'Device bootstrapping with application-managed vouchers.',
         'security.txt' => 'Vulnerability disclosure contacts and policy.',
         'gpc.json' => 'Global Privacy Control declaration.',
         'tdmrep.json' => 'Text and data mining reservation rules.',

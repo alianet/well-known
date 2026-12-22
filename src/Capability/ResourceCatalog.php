@@ -9,6 +9,7 @@ use Alianet\WellKnown\Document\Standard;
 use Alianet\WellKnown\Http\AcmeChallenge;
 use Alianet\WellKnown\Http\AppSpecific;
 use Alianet\WellKnown\Http\Ashrae;
+use Alianet\WellKnown\Http\Brski;
 use Alianet\WellKnown\Http\Route;
 
 final class ResourceCatalog
@@ -27,6 +28,7 @@ final class ResourceCatalog
             AppSpecific::REFERENCE,
             'basic',
         ],
+        Brski::ID => ['registered', Brski::ID, 'RFC 8995 §5 and BRSKI-PRM draft 23 §7', Brski::REFERENCE, 'basic'],
         Ashrae::ID => [
             'registered', Ashrae::ID,
             'ANSI/ASHRAE 135-2012 Addendum am (2016), W.2',
@@ -123,7 +125,7 @@ final class ResourceCatalog
     {
         return match ($id) {
             Ashrae::ID => HandlingKind::ExternalService,
-            AcmeChallenge::ID, AppSpecific::ID => HandlingKind::Service,
+            AcmeChallenge::ID, AppSpecific::ID, Brski::ID => HandlingKind::Service,
             default => $route === null ? null : HandlingKind::Route,
         };
     }

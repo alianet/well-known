@@ -9,6 +9,8 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Dispatch BRSKI operations to application handlers and support voucher request delegation.
+
 - Describe external BACnet/WS discovery and check its public port.
 
 - Serve exact appspecific names from supplied files, application stores or HTTPS redirects.
@@ -28,6 +30,8 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Dispatch BRSKI operations to application handlers and support voucher request delegation.
+
 - Add origin-bound service providers, validated path templates, bounded request bodies and binary response policies.
 - Report IANA coverage by suffix, expose handling kinds and withdrawal status,
   and retain removed registrations for existing configurations. Check new
@@ -40,6 +44,8 @@ and this project follows [Semantic Versioning](https://semver.org/).
 First public release of Alianet Well-Known.
 
 ### Added
+
+- Dispatch BRSKI operations to application handlers and support voucher request delegation.
 
 - Framework-independent PHP library for working with well-known URIs.
 - Offline IANA Well-Known URI registry containing 107 registered entries and six separately maintained vendor/convention additions (113 default registry entries).

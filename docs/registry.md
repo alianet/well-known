@@ -22,7 +22,7 @@ The L0 column describes catalog metadata. Categories are assigned by this librar
 | <code>atproto-did</code> |  | identity | L0 | <code>https://atproto.com/specs/handle#https-well-known-method</code> |
 | <code>bluejetty</code> | provisional | other | L0 | <code>[https://bluejettyai.com/standards/iana-well-known/bluejetty]</code> |
 | <code>broadband-labels</code> | provisional | other | L0 | <code>[https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5681704]</code> |
-| <code>brski</code> | permanent | other | L0 | <code>[RFC 8995]</code> |
+| <code>brski</code> | permanent | security | L0 | <code>[RFC 8995]</code> |
 | <code>caldav</code> | permanent | other | L0 | <code>[RFC 6764]</code> |
 | <code>carddav</code> | permanent | other | L0 | <code>[RFC 6764]</code> |
 | <code>cdmi</code> | provisional | other | L0 | <code>[https://www.snia.org/sites/default/files/technical-work/cdmi/Public_Review/well_known_0.0.1.pdf]</code> |

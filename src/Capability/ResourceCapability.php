@@ -11,6 +11,7 @@ use Alianet\WellKnown\Document\ValidationProfile;
 use Alianet\WellKnown\Http\AcmeChallenge;
 use Alianet\WellKnown\Http\AppSpecific;
 use Alianet\WellKnown\Http\Ashrae;
+use Alianet\WellKnown\Http\Brski;
 use Alianet\WellKnown\Http\Origin;
 use Alianet\WellKnown\Http\Route;
 use Alianet\WellKnown\Registry\Registry;
@@ -83,6 +84,7 @@ final readonly class ResourceCapability
     public function httpMethods(): array
     {
         return match ($this->id) {
+            Brski::ID => ['POST', 'GET', 'HEAD'],
             AppSpecific::ID => AppSpecific::METHODS,
             AcmeChallenge::ID => AcmeChallenge::METHODS,
             default => $this->httpRoute?->methods() ?? [],
@@ -94,6 +96,9 @@ final readonly class ResourceCapability
         Origin $origin,
         ValidationProfile $profile = ValidationProfile::Strict,
     ): ?ValidationIssue {
+        if ($this->id === Brski::ID) {
+            return Brski::originIssue($origin, $profile);
+        }
         if ($this->id === Ashrae::ID) {
             return Ashrae::originIssue($origin, $profile);
         }
@@ -109,6 +114,7 @@ final readonly class ResourceCapability
     private static function serviceMetadata(string $id): array
     {
         return match ($id) {
+            Brski::ID => [Brski::TEMPLATE, null, PathStrategy::Template],
             AppSpecific::ID => [AppSpecific::TEMPLATE, null, PathStrategy::Template],
             Ashrae::ID => [Ashrae::path()->template, 'text/plain', PathStrategy::Fixed],
             AcmeChallenge::ID => [AcmeChallenge::path()->template, AcmeChallenge::MEDIA_TYPE, PathStrategy::Template],

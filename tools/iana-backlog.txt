@@ -1,7 +1,6 @@
 amphtml
 bluejetty
 broadband-labels
-brski
 cdmi
 cmp
 coap
