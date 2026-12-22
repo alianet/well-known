@@ -178,6 +178,7 @@ OAuth and OpenID Connect discovery support static publication for root identifie
 | `/.well-known/masque` | External UDP and IP proxy over HTTP Datagrams. | L0 | C0 | External | — | [Guide](docs/standards/masque.md) |
 | `/.well-known/mercure` | External hub for Server-Sent Events and publications. | L0 | C0 | External | — | [Guide](docs/standards/mercure.md) |
 | `/.well-known/rd` | CoRE Resource Directory simple registration over CoAP. | L0 | C0 | External | — | [Guide](docs/standards/rd.md) |
+| `/.well-known/thread` | External Thread service. The format is not validated. | L0 | C0 | External | — | [Guide](docs/standards/thread.md) |
 
 ### Open source and funding
 

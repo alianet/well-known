@@ -51,7 +51,6 @@ sshfp
 stun-key
 tea
 terraform.json
-thread
 time
 timezone
 tor-relay

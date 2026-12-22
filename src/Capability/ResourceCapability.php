@@ -30,6 +30,7 @@ use Alianet\WellKnown\Http\Origin;
 use Alianet\WellKnown\Http\PkiValidation;
 use Alianet\WellKnown\Http\Rd;
 use Alianet\WellKnown\Http\Route;
+use Alianet\WellKnown\Http\Thread;
 use Alianet\WellKnown\Registry\Registry;
 use Alianet\WellKnown\Registry\Status;
 use LogicException;
@@ -181,6 +182,7 @@ final readonly class ResourceCapability
             Masque::ID => [Masque::BASE, null, PathStrategy::Template],
             Mercure::ID => [Mercure::paths()[0]->template, Mercure::MEDIA_TYPE, PathStrategy::Fixed],
             Dots::ID => [Dots::path()->template, Dots::MEDIA_TYPE, PathStrategy::Template],
+            Thread::ID => [Thread::path()->template, null, PathStrategy::Fixed],
             default => self::fixedMetadata($id),
         };
     }

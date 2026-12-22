@@ -13,6 +13,7 @@ use Alianet\WellKnown\Http\Masque;
 use Alianet\WellKnown\Http\Mercure;
 use Alianet\WellKnown\Http\Rd;
 use Alianet\WellKnown\Http\Route;
+use Alianet\WellKnown\Http\Thread;
 use InvalidArgumentException;
 
 final readonly class Configuration
@@ -69,6 +70,7 @@ final readonly class Configuration
             Dots::ID => Dots::NOTICE,
             Edhoc::ID => Edhoc::NOTICE,
             Rd::ID => Rd::NOTICE,
+            Thread::ID => Thread::NOTICE,
             CoapEap::ID => CoapEap::NOTICE,
             Coap::ID => Coap::NOTICE . ' Omit coap from document and redirect configuration.',
         ];

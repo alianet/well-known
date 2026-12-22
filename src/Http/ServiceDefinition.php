@@ -15,6 +15,7 @@ final readonly class ServiceDefinition
         Mercure::ID => Mercure::NOTICE,
         Edhoc::ID => Edhoc::NOTICE,
         Rd::ID => Rd::NOTICE,
+        Thread::ID => Thread::NOTICE,
     ];
 
     /**

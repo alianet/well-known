@@ -75,6 +75,7 @@ union across operations. Redirect mode covers requestvoucher only.
 
 [EDHOC](standards/edhoc.md) identifies an external CoAP key exchange service. It has no HTTP methods.
 [CoRE Resource Directory](standards/rd.md) simple registration is an external CoAP operation without an HTTP binding.
+[Thread](standards/thread.md) has an external owner. Core does not validate the format.
 
 [DOTS](standards/dots.md) describes the operation prefix of an external CoAP signal channel. It has no HTTP methods.
 
