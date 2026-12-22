@@ -48,6 +48,27 @@ final class ServiceResolverTest extends TestCase
         }
     }
 
+    public function testInclusiveLimitsAndHeaderNamesAcrossProfiles(): void
+    {
+        $parameter = new PathParameter('id', '[a-z]+');
+        self::assertSame(str_repeat('a', 255), $parameter->decode(str_repeat('%61', 255)));
+        $definition = $this->provider()->definition();
+        self::assertTrue($definition->accepts(new EndpointResult(200, ['content-type' => ['text/plain']])));
+        self::assertFalse($definition->accepts(new EndpointResult(200, [
+            'Content-Type' => ['text/plain'],
+            'content-type' => ['text/plain'],
+        ])));
+
+        foreach (ValidationProfile::cases() as $profile) {
+            $resolver = new ServiceResolver([self::HOST => [$this->provider()]], $profile);
+            $request = new EndpointContext(self::HOST . ':443', 'POST', self::PATH . 'a', body: 'Ł');
+            self::assertSame('aŁ', $resolver->resolve($request)?->body);
+            $oversized = new EndpointContext(self::HOST, 'POST', self::PATH . 'a', body: 'Łx');
+            self::assertSame(413, $resolver->resolve($oversized)?->statusCode);
+            self::assertNull($resolver->resolve(new EndpointContext(self::HOST . ':444', 'GET', self::PATH . 'a')));
+        }
+    }
+
     public function testBodyReaderIsBoundedAndDeferred(): void
     {
         $resolver = new ServiceResolver([self::HOST => [$this->provider()]]);
