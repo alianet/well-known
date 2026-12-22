@@ -1,0 +1,68 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Alianet\WellKnown\Http;
+
+use InvalidArgumentException;
+
+final readonly class ServicePath
+{
+    /** Reserved namespaces, independent of implemented protocol coverage. */
+    public const array SUFFIXES = [
+        'acme-challenge', 'appspecific', 'ashrae', 'brski', 'cmp', 'coap', 'coap-eap', 'cyclic-trigger',
+        'dots', 'edhoc', 'est', 'genid', 'hoba', 'idp-proxy', 'looking-glass', 'masque', 'mercure',
+        'ni', 'ohttp-gateway', 'pki-validation', 'rd', 'stun-key', 'thread',
+    ];
+
+    public string $template;
+
+    /** @param array<int, string|PathParameter> $segments */
+    public function __construct(public string $suffix, public array $segments = [])
+    {
+        if (!\in_array($suffix, self::SUFFIXES, true) || !array_is_list($segments)) {
+            throw new InvalidArgumentException('Expected a service suffix and ordered segments.');
+        }
+
+        $template = '/.well-known/' . $suffix;
+        $names = [];
+        foreach ($segments as $segment) {
+            if ($segment instanceof PathParameter) {
+                if (isset($names[$segment->name])) {
+                    throw new InvalidArgumentException('Duplicate service parameter.');
+                }
+                $names[$segment->name] = true;
+                $segment = '{' . $segment->name . '}';
+            } elseif (preg_match('/\A[A-Za-z0-9_-][A-Za-z0-9._-]*\z/', $segment) !== 1 || str_contains($segment, '..')) {
+                throw new InvalidArgumentException('Invalid literal service segment.');
+            }
+            $template .= '/' . $segment;
+        }
+        $this->template = $template;
+    }
+
+    /** @return array<string, string>|null */
+    public function match(string $path): ?array
+    {
+        $parts = explode('/', $path, 4 + \count($this->segments));
+        if (\count($parts) !== 3 + \count($this->segments) || \array_slice($parts, 0, 3) !== ['', '.well-known', $this->suffix]) {
+            return null;
+        }
+
+        $parameters = [];
+        foreach ($this->segments as $index => $segment) {
+            $raw = $parts[$index + 3];
+            if ($segment instanceof PathParameter) {
+                $value = $segment->decode($raw);
+                if ($value === null) {
+                    return null;
+                }
+                $parameters[$segment->name] = $value;
+            } elseif ($segment !== $raw) {
+                return null;
+            }
+        }
+
+        return $parameters;
+    }
+}

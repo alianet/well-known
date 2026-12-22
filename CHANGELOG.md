@@ -9,6 +9,7 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Add origin-bound service providers, validated path templates, bounded request bodies and binary response policies.
 - Report IANA coverage by suffix, expose handling kinds and withdrawal status,
   and retain removed registrations for existing configurations. Check new
   coverage gaps separately during release qualification.

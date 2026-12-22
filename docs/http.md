@@ -76,3 +76,43 @@ The redirect routes publish only HTTP responses. The Matrix documents are
 buffered at resolver configuration time and exposed through the HTTP API.
 See [static publishing](static-publishing.md) for the existing document
 profiles.
+
+## Application services
+
+Implement `Alianet\WellKnown\Http\ServiceProvider` in the application. Its
+`definition()` returns a stable `ServiceDefinition`. Its
+`handle(EndpointContext $request, array $parameters): EndpointResult` receives
+named decoded strings and a byte string in `$request->body`. Adapters should
+supply lowercase request header names with lists of string values.
+
+This example illustrates a test path and policy only. It implements no EST operation.
+
+```php
+use Alianet\WellKnown\Http\PathParameter;
+use Alianet\WellKnown\Http\ServiceDefinition;
+use Alianet\WellKnown\Http\ServicePath;
+
+return new ServiceDefinition(
+    new ServicePath('est', ['test', new PathParameter('id', '[a-z]{1,32}')]),
+    ['GET', 'HEAD', 'POST'],
+    [200, 202],
+    ['Content-Type'],
+    maxBodyBytes: 4096,
+);
+```
+
+Construct `new ServiceResolver(['https://example.com' => [$provider]])` and
+call `resolve($context)`. An unmatched request returns null. A second argument
+may be a closure taking a maximum byte count and returning up to that many bytes
+from the request stream. It replaces the context body. Enforce transport limits
+before buffering. The default body limit is zero. Strict mode enforces HTTPS
+unless the resource explicitly opts out. Development and testing relax transport
+only.
+
+Use trusted PCRE fragments without delimiters, escaping the tilde delimiter.
+Core matches the full parameter after one decode, allowing 1–255 ASCII letters,
+digits, dots, underscores, tildes and hyphens, excluding a single dot and any
+double dot. Do not decode again. Return binary strings unchanged, with an explicit
+permitted Content-Type. Header names are matched case-insensitively. The provider
+owns authorization and standard-specific validation of input and output.
+See [ADR 0004](adr/0004-service-dispatch.md) for dispatch and failure behavior.
