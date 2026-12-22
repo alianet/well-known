@@ -95,6 +95,19 @@ final class RegistryCoverageTest extends TestCase
         self::snapshot("a,,permanent,,,,\n", "b,,permanent,,,,,2026-02-29\n");
     }
 
+    public function testRemovalDateWithNullByteUsesTheCsvErrorContract(): void
+    {
+        $this->expectException(UnexpectedValueException::class);
+        self::snapshot("a,,permanent,,,,\n", "b,,permanent,,,,,2026-12-21\0\n");
+    }
+
+    public function testArchiveRequiresTheExtraColumnOnEveryRow(): void
+    {
+        $this->expectException(UnexpectedValueException::class);
+        $this->expectExceptionMessage('Unexpected IANA CSV row.');
+        self::snapshot("a,,permanent,,,,\n", "b,,permanent,,,,,2026-12-21\nc,,permanent,,,,\n");
+    }
+
     public function testArchiveCannotShadowLiveEntries(): void
     {
         $this->expectException(InvalidArgumentException::class);

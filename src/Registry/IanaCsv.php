@@ -28,13 +28,14 @@ final class IanaCsv
     {
         $removals = [];
         $header = $archive ? [...self::HEADER, 'Removed On'] : self::HEADER;
+        $columns = \count($header);
         if (fgetcsv($stream, escape: '') !== $header) {
             throw new UnexpectedValueException('Unexpected IANA CSV header.');
         }
 
         $entries = [];
         while (($row = fgetcsv($stream, escape: '')) !== false) {
-            if (\count($row) !== \count($header)) {
+            if (\count($row) !== $columns) {
                 throw new UnexpectedValueException('Unexpected IANA CSV row.');
             }
 
@@ -76,6 +77,10 @@ final class IanaCsv
 
     private static function removalDate(string $removed): string
     {
+        if (str_contains($removed, "\0")) {
+            throw new UnexpectedValueException('Invalid removal date.');
+        }
+
         $date = DateTimeImmutable::createFromFormat('!Y-m-d', $removed);
         if ($date === false || $date->format('Y-m-d') !== $removed) {
             throw new UnexpectedValueException('Invalid removal date.');

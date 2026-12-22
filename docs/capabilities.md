@@ -60,3 +60,6 @@ the UTC date when removal was first observed, or null. Archived entries keep
 their last known IANA fields. For custom streams use `fromSnapshots($csv, $archive)`
 with the same headers as the bundled files. `fromIanaCsv($csv)` only imports
 the supplied snapshot and extensions. Callers own both streams.
+Every archive row must include an eighth column, `Removed On`, with a valid
+`YYYY-MM-DD` date. Invalid dates and incorrect row widths raise
+`UnexpectedValueException`.

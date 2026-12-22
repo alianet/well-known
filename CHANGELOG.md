@@ -7,6 +7,11 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- Reject removal dates containing null bytes with the same CSV exception as
+  other invalid dates. Keep archive row checks compatible with PHPStan 2.3.
+
 ### Changed
 
 - Centralize document definitions while preserving the Standard and Route APIs
