@@ -13,6 +13,7 @@ use Alianet\WellKnown\Http\Brski;
 use Alianet\WellKnown\Http\Cmp;
 use Alianet\WellKnown\Http\Coap;
 use Alianet\WellKnown\Http\CoapEap;
+use Alianet\WellKnown\Http\Dots;
 use Alianet\WellKnown\Http\Route;
 
 final class ResourceCatalog
@@ -35,6 +36,7 @@ final class ResourceCatalog
         Cmp::ID => ['registered', Cmp::ID, 'RFC 9811 §3', Cmp::REFERENCE, 'basic'],
         Coap::ID => ['registered', Coap::ID, 'RFC 8323 §§4, 8.3–8.4', Coap::REFERENCE, 'none'],
         CoapEap::ID => ['registered', CoapEap::ID, 'RFC 9820 §§3.2, 4, 9.3–9.6', CoapEap::REFERENCE, 'none'],
+        Dots::ID => ['registered', Dots::ID, 'RFC 9132 §§4.2, 4.4–4.7, 10.2–10.4', Dots::REFERENCE, 'none'],
         Ashrae::ID => [
             'registered', Ashrae::ID,
             'ANSI/ASHRAE 135-2012 Addendum am (2016), W.2',
@@ -130,7 +132,7 @@ final class ResourceCatalog
     private static function nonDocumentKind(string $id, ?Route $route): ?HandlingKind
     {
         return match ($id) {
-            Ashrae::ID, Coap::ID, CoapEap::ID => HandlingKind::ExternalService,
+            Ashrae::ID, Coap::ID, CoapEap::ID, Dots::ID => HandlingKind::ExternalService,
             AcmeChallenge::ID, AppSpecific::ID, Brski::ID, Cmp::ID => HandlingKind::Service,
             default => $route === null ? null : HandlingKind::Route,
         };

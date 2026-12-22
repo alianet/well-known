@@ -101,6 +101,7 @@ OAuth and OpenID Connect discovery support static publication for root identifie
 | `/.well-known/change-password` | Password change page discovery. | L3 | C0 | Redirect | Route options | [Guide](docs/standards/change-password.md) |
 | `/.well-known/cmp` | Certificate management over HTTP with an application PKI handler. | L3 | C0 | Dynamic, Redirect | Route options | [Guide](docs/standards/cmp.md) |
 | `/.well-known/coap-eap` | EAP authentication over CoAP. | L0 | C0 | External | — | [Guide](docs/standards/coap-eap.md) |
+| `/.well-known/dots/{operation}` | DDoS mitigation signaling over CoAP. | L0 | C0 | External | — | [Guide](docs/standards/dots.md) |
 | `/.well-known/gpc.json` | Global Privacy Control declaration. | L2 | C0 | Static, Dynamic | Fields | [Guide](docs/standards/gpc.json.md) |
 | `/.well-known/security.txt` | Vulnerability disclosure contacts and policy. | L2 | C0 | Static, Dynamic | Fields | [Guide](docs/standards/security.txt.md) |
 | `/.well-known/tdmrep.json` | Text and data mining reservation rules. | L2 | C0 | Static, Dynamic | Fields | [Guide](docs/standards/tdmrep.json.md) |

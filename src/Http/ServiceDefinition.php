@@ -21,6 +21,9 @@ final readonly class ServiceDefinition
         public int $maxBodyBytes = 0,
         public bool $requiresHttps = true,
     ) {
+        if ($path->suffix === Dots::ID) {
+            throw new InvalidArgumentException(Dots::NOTICE);
+        }
         if ($path->suffix === CoapEap::ID) {
             throw new InvalidArgumentException(CoapEap::NOTICE);
         }

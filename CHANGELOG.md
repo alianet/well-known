@@ -9,6 +9,8 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Describe external DOTS signaling and reject HTTP routes under its prefix.
+
 - Catalog the external CoAP-EAP trigger and reject HTTP and file publication.
 
 - Describe external CoAP over WebSockets and validate handshake upstreams.

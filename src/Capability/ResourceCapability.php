@@ -15,6 +15,7 @@ use Alianet\WellKnown\Http\Brski;
 use Alianet\WellKnown\Http\Cmp;
 use Alianet\WellKnown\Http\Coap;
 use Alianet\WellKnown\Http\CoapEap;
+use Alianet\WellKnown\Http\Dots;
 use Alianet\WellKnown\Http\Origin;
 use Alianet\WellKnown\Http\Route;
 use Alianet\WellKnown\Registry\Registry;
@@ -132,6 +133,7 @@ final readonly class ResourceCapability
         return match ($id) {
             Ashrae::ID => [Ashrae::path()->template, 'text/plain', PathStrategy::Fixed],
             CoapEap::ID => [CoapEap::path()->template, CoapEap::MEDIA_TYPE, PathStrategy::Fixed],
+            Dots::ID => [Dots::path()->template, Dots::MEDIA_TYPE, PathStrategy::Template],
             Coap::ID => [Coap::path()->template, null, PathStrategy::Fixed],
             default => throw new LogicException('Missing service metadata.'),
         };

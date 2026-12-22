@@ -40,7 +40,7 @@ The L0 column describes catalog metadata. Categories are assigned by this librar
 | <code>did.json</code> | provisional | identity | L0 | <code>[https://w3c-ccg.github.io/did-method-web]</code> |
 | <code>dnt</code> | permanent | other | L0 | <code>[http://www.w3.org/TR/tracking-dnt/#status-resource]</code> |
 | <code>dnt-policy.txt</code> | permanent | other | L0 | <code>[https://www.eff.org/dnt-policy]</code> |
-| <code>dots</code> | permanent | other | L0 | <code>[RFC 9132]</code> |
+| <code>dots</code> | permanent | security | L0 | <code>[RFC 9132]</code> |
 | <code>easy-proxy</code> | provisional | other | L0 | <code>[https://github.com/bytedance/g3/blob/master/doc/easy-proxy.md]</code> |
 | <code>ecips</code> | provisional | other | L0 | <code>[https://ecips.that.world/24-ECIPURI]</code> |
 | <code>edhoc</code> | permanent | other | L0 | <code>[RFC 9528]</code> |

@@ -35,10 +35,11 @@ final class ResourceCatalogTest extends TestCase
             'cmp',
             'coap',
             'coap-eap',
+            'dots',
             self::HISTORICAL,
         ]);
         sort($expected, \SORT_STRING);
-        self::assertCount(35, $all);
+        self::assertCount(36, $all);
         self::assertSame($expected, array_column($all, 'id'));
         self::assertSame(Standard::cases(), ResourceCatalog::staticDocuments());
 
@@ -55,6 +56,14 @@ final class ResourceCatalogTest extends TestCase
                 self::assertSame(PathStrategy::Fixed, $capability->pathStrategy);
                 self::assertSame('/.well-known/' . $id, $capability->basePath);
                 self::assertSame(['ashrae' => 'text/plain', 'coap-eap' => 'application/coap-eap'][$id] ?? null, $capability->mediaType);
+                continue;
+            }
+            if ($id === 'dots') {
+                self::assertSame([], $capability->httpMethods());
+                self::assertSame([], $capability->publicationModes());
+                self::assertSame(PathStrategy::Template, $capability->pathStrategy);
+                self::assertSame('/.well-known/dots/{operation}', $capability->basePath);
+                self::assertSame('application/dots+cbor', $capability->mediaType);
                 continue;
             }
             if ($id === 'cmp') {
