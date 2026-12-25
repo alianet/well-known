@@ -38,7 +38,7 @@ jobs:
           cp resources/iana/well-known-uris.csv "$RUNNER_TEMP/previous.csv"
           cp "$snapshots"/well-known-uris.* resources/iana/
           echo 'changed=true' >> "$GITHUB_OUTPUT"
-      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0 (v2)
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.40.0 (v2)
         if: steps.fetch.outputs.changed == 'true'
         with:
           php-version: '8.3'
