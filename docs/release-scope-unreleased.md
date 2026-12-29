@@ -10,6 +10,7 @@ that scope. All publication resources remain disabled until explicitly enabled.
 | --- | --- | --- |
 | Generic JSON | Lossless tree, exact number lexemes, source locations, duplicate decoded member rejection | Unknown data remains untrusted; no document semantics or secret-free guarantee. |
 | JSON documents | 25 profiles enumerated in the [Wire matrix](wire.md#json-document-profiles) | No network dereferencing, linked protocol implementation or authorization. |
+| OAuth server, protected resource and OpenID discovery | Publication and Wire validate one RFC 6749 §3.3 token per `scopes_supported` entry in every profile. | The provider selects advertised scopes and enforces access. |
 | Text | 11 profiles enumerated in the [text matrix](wire.md#text-files) | OpenPGP framing is not signature verification; Contact syntax does not authorize active links. |
 | Opaque files | Explicit byte retention, including three document profiles without a structured reader | No format, proof or signature verification. |
 | GET headers | All 39 document standards; required/recommended/optional field, parameter and directive rules | Successful final document GET only; caller parses HTTP syntax and resolves duplicates. No service, HEAD, OPTIONS, redirect or error-response qualification. |

@@ -98,7 +98,7 @@ Unreleased [Wire readers](docs/wire.md) add bounded offline JSON/text parsing an
 
 The registry also lists resources without a publication profile. Each of `matrix` and `tor-relay` has two supported paths below. Neither base path has an endpoint.
 
-OAuth and OpenID Connect discovery support static publication for root identifiers. Identifiers with path segments require an HTTP adapter.
+OAuth and OpenID Connect discovery support static publication for root identifiers. Identifiers with path segments require an HTTP adapter. Server, provider and protected resource metadata require one RFC 6749 scope token per `scopes_supported` entry.
 
 ### Security and privacy
 

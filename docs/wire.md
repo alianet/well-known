@@ -236,8 +236,8 @@ foreach ($result->value()?->children() ?? [] as $statement) {
 
 | Standard | Structural checks in profile v1 |
 | --- | --- |
-| OpenId, OAuthServer | Issuer, grant-dependent endpoints, response types, authentication algorithms, PAR, mTLS aliases, logout and CIBA. OpenID also requires JWKS URI, subject types and RS256 support. |
-| OAuthResource | Resource identifier (query permitted), authorization servers, localized names and links, token and algorithm metadata. |
+| OpenId, OAuthServer | Issuer, grant-dependent endpoints, response types, individual RFC 6749 §3.3 scope tokens, authentication algorithms, PAR, mTLS aliases, logout and CIBA. OpenID also requires JWKS URI, subject types and RS256 support. |
+| OAuthResource | Resource identifier (query permitted), authorization servers, localized names and links, individual RFC 6749 §3.3 scope tokens, token and algorithm metadata. |
 | Jwks | Public RSA, EC including secp256k1, OKP and AKP (ML-DSA-44/65/87), key operations, certificate fields and lifecycle metadata. Unsupported/incomplete public keys are skipped with warnings in the assessed view; raw nodes remain. |
 | DidWeb | Root or path did:web, controllers, aliases, services, embedded and referenced methods, public JWK and [bounded Multikey formats](#multikey-format-scope). |
 | AssetLinks | Android package and fingerprints, web origins, standalone include URLs. Dynamic relation extensions remain opaque. |

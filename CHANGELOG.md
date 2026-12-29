@@ -37,6 +37,12 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- Tightened OAuth authorization server and OpenID Connect discovery validation
+  in every profile. Existing configurations with malformed `scopes_supported`
+  entries now fail before publication. Replace space-separated scopes with
+  separate array entries. Protected resource metadata, Wire and all three
+  authoring schemas use the same token syntax.
+
 - Bound aggregate base58 conversion work and use linear private-PEM marker
   scanning, including decoded JSON member names and opaque identity extensions.
   Secret findings and exhausted budgets never expose a model.

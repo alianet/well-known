@@ -95,7 +95,7 @@ final readonly class MetadataProfile
             'subject_types_supported' => static fn(string $s): bool => \in_array($s, ['public', 'pairwise'], true),
             'backchannel_token_delivery_modes_supported' => static fn(string $s): bool => \in_array($s, ['poll', 'push', 'ping'], true),
             'bearer_methods_supported' => static fn(string $s): bool => \in_array($s, ['header', 'body', 'query'], true),
-            'scopes_supported' => static fn(string $s): bool => preg_match('/^[\x21\x23-\x5b\x5d-\x7e]+\z/', $s) === 1,
+            'scopes_supported' => OAuthMetadata::isScopeToken(...),
             'authorization_servers' => $this->issuer(...),
             'protected_resources' => $this->endpoint(...),
             default => self::signingRule($name),

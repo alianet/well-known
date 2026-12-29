@@ -12,6 +12,9 @@ use Alianet\WellKnown\Http\Endpoint;
 use Alianet\WellKnown\Http\EndpointContext;
 use Alianet\WellKnown\Http\EndpointResolver;
 use Alianet\WellKnown\StaticPublishing\PublicationPlan;
+use Alianet\WellKnown\Wire\JsonDocumentParser;
+use Alianet\WellKnown\Wire\ParseContext;
+use Alianet\WellKnown\Wire\ParseOutcome;
 use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -44,6 +47,90 @@ final class DiscoveryTest extends TestCase
         'token_endpoint' => self::ORIGIN . '/token',
         'response_types_supported' => ['code'],
     ];
+
+    /** @return iterable<string, array{Standard, array<string, mixed>, ValidationProfile}> */
+    public static function scopeProfiles(): iterable
+    {
+        foreach (self::profiles() as $name => [$standard, $fields]) {
+            if (!\in_array($standard, [Standard::OAuthServer, Standard::OpenId, Standard::OAuthResource], true)) {
+                continue;
+            }
+
+            if ($standard !== Standard::OAuthResource) {
+                $fields['response_types_supported'] = ['code', 'code id_token'];
+            }
+            foreach (ValidationProfile::cases() as $profile) {
+                yield "$name $profile->value" => [$standard, $fields, $profile];
+            }
+        }
+    }
+
+    /** @param array<string, mixed> $fields */
+    #[DataProvider('scopeProfiles')]
+    public function testInvalidScopeBlocksPublication(Standard $standard, array $fields, ValidationProfile $profile): void
+    {
+        $parser = new JsonDocumentParser($standard, $profile);
+        foreach (['a"b', 'a\\b', 'a b', ' a', 'a ', '', "a\0", "a\n", "\t", "\x7f", 'café'] as $token) {
+            foreach ([[$token], ['openid', $token]] as $tokens) {
+                $fields['scopes_supported'] = $tokens;
+                $document = $standard->provide($fields);
+                $config = Configuration::fromArray(['endpoints' => [$standard->value => ['enabled' => true] + $fields]]);
+                $path = 'scopes_supported.' . array_key_last($tokens);
+                $code = $token === '' ? 'string_required' : 'invalid_format';
+                $validation = $standard->validate($document, profile: $profile);
+                self::assertFalse($validation->isValid());
+                self::assertSame($path, $validation->issues[0]->path);
+                self::assertSame($code, $validation->issues[0]->code);
+                $wire = $parser->parse(json_encode($fields, \JSON_THROW_ON_ERROR), new ParseContext());
+                self::assertSame(ParseOutcome::Invalid, $wire->outcome);
+
+                foreach ([
+                    static fn() => $standard->render($document, profile: $profile),
+                    static fn() => PublicationPlan::fromConfiguration($config, self::ORIGIN, profile: $profile),
+                    static fn() => Endpoint::discovery($document, self::ORIGIN, $profile),
+                ] as $publish) {
+                    try {
+                        $publish();
+                        self::fail("Published invalid $path");
+                    } catch (InvalidDocument $error) {
+                        self::assertSame($path, $error->issue->path);
+                        self::assertSame($code, $error->issue->code);
+                    }
+                }
+            }
+        }
+    }
+
+    /** @param array<string, mixed> $fields */
+    #[DataProvider('scopeProfiles')]
+    public function testScopeRoundTrip(Standard $standard, array $fields, ValidationProfile $profile): void
+    {
+        $fields['scopes_supported'] = ['openid', 'books:read', '!#[]~'];
+        $config = Configuration::fromArray(['endpoints' => [$standard->value => ['enabled' => true] + $fields]]);
+        $plan = PublicationPlan::fromConfiguration($config, self::ORIGIN, profile: $profile);
+        $body = $plan->files[substr($standard->path(), 1)]->body;
+        $endpoint = Endpoint::discovery($standard->provide($fields), self::ORIGIN, $profile);
+        $resolver = new EndpointResolver([self::ORIGIN => [$endpoint]]);
+        $response = $resolver->resolve(new EndpointContext(self::ORIGIN, 'GET', $standard->path()));
+        self::assertSame(200, $response?->statusCode);
+        self::assertSame($body, $response->body);
+        $decoded = json_decode($body, true, flags: \JSON_THROW_ON_ERROR);
+        self::assertIsArray($decoded);
+        self::assertSame($fields['scopes_supported'], $decoded['scopes_supported']);
+        if (isset($fields['response_types_supported'])) {
+            self::assertSame($fields['response_types_supported'], $decoded['response_types_supported']);
+        }
+        $wire = (new JsonDocumentParser($standard, $profile))->parse($body, new ParseContext());
+        self::assertSame(ParseOutcome::Parsed, $wire->outcome);
+
+        $fields['scopes_supported'] = [];
+        $empty = $standard->provide($fields);
+        if ($standard === Standard::OAuthServer) {
+            self::assertSame('list_required', $standard->validate($empty, profile: $profile)->issues[0]->code);
+        } else {
+            self::assertStringNotContainsString('scopes_supported', $standard->render($empty, profile: $profile)->body);
+        }
+    }
 
     public function testProtectedResourceProfileRejectsQueryBearingIdentifiers(): void
     {

@@ -31,6 +31,12 @@ final class OAuthMetadata
             : self::serverData($standard, $fields, $profile);
     }
 
+    /** RFC 6749 §3.3, one scope-token per metadata entry. */
+    public static function isScopeToken(string $value): bool
+    {
+        return preg_match('/\A[\x21\x23-\x5b\x5d-\x7e]+\z/', $value) === 1;
+    }
+
     /** @return array<string, string|list<string>> */
     private static function serverData(Standard $standard, Fields $fields, ValidationProfile $profile): array
     {
@@ -150,6 +156,24 @@ final class OAuthMetadata
         return $data;
     }
 
+    /** @return non-empty-list<string> */
+    private static function scopes(Fields $fields): array
+    {
+        $scopes = [];
+        foreach ($fields->list('scopes_supported') as $index => $value) {
+            $path = "scopes_supported.$index";
+            if (!\is_string($value) || $value === '') {
+                $fields->fail($path, 'string_required', 'Expected a non-empty UTF-8 string without control characters.');
+            }
+            if (!self::isScopeToken($value)) {
+                $fields->fail($path, 'invalid_format', 'Invalid list item format.');
+            }
+            $scopes[] = $value;
+        }
+
+        return $scopes;
+    }
+
     /** @return list<string> */
     private static function resourceList(Fields $fields, string $key): array
     {
@@ -157,9 +181,12 @@ final class OAuthMetadata
             return [];
         }
 
+        if ($key === 'scopes_supported') {
+            return self::scopes($fields);
+        }
+
         $pattern = match ($key) {
             'bearer_methods_supported' => '/\A(?:header|body|query)\z/',
-            'scopes_supported' => '/\A[\x21\x23-\x5b\x5d-\x7e]+\z/',
             default => null,
         };
         $values = $fields->strings($key, $pattern);
@@ -226,6 +253,10 @@ final class OAuthMetadata
     /** @return non-empty-list<string> */
     private static function listValues(Fields $fields, string $key): array
     {
+        if ($key === 'scopes_supported') {
+            return self::scopes($fields);
+        }
+
         $pattern = match ($key) {
             'subject_types_supported' => '/\A(?:public|pairwise)\z/',
             default => null,
