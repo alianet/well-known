@@ -7,6 +7,60 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- Offline Wire v1 parsing: bounded, lossless JSON trees, 25 JSON document
+  profiles, 11 text profiles and explicit opaque-file retention. Preserve
+  unknown fields and number lexemes without fetching linked resources.
+- Separate parse outcomes, source diagnostics and exact local identity
+  comparison. Parsing establishes neither trust nor protocol authorization.
+- Response header requirements for successful document GETs across all 39
+  document standards, with explicit single-value/list and case comparison.
+- Structurally assessed JWKS candidates and independent GPC support/date
+  assessments alongside the original JSON tree; explicit safe diagnostic export.
+
+### Changed
+
+- `ParseContext` now permits omitted evaluation time and specification revision;
+  both properties are nullable informational metadata. Wire version defaults to
+  1. Future positive versions return Unsupported before representation checks
+  or parsing, after the input byte ceiling. Existing argument order is retained.
+- `HeaderRule` appends an optional `comparison` argument and exposes
+  `matchesValues()` for already parsed tokens. Custom rules must select exact
+  comparison or list containment when appropriate.
+- `ParseResult` appends optional assessment arguments and adds `jwkSet()`,
+  `gpc()` and `safeDiagnostics()`. Its debug view now shows safe outcome and
+  diagnostic summaries. New diagnostic enum cases require exhaustive consumers
+  to be updated; `line_bytes_limit` remains reserved with no independent ceiling.
+- Split internal JSON profile families and share matching authoring/reader
+  grammars while preserving distinct publication policies.
+
+### Fixed
+
+- Bound aggregate base58 conversion work and use linear private-PEM marker
+  scanning, including decoded JSON member names and opaque identity extensions.
+  Secret findings and exhausted budgets never expose a model.
+- Enforce Multikey material lengths and RSA DER structure for the documented
+  23 public codecs. Support the larger fixed formats within a 3544-character
+  text ceiling and the unchanged shared work budget; no mathematical key
+  validity or cryptographic suitability is asserted.
+- Reject duplicate DID definitions and conflicting cross-collection methods;
+  enforce absolute DID URL identifier roles and safe did:web DNS authorities,
+  encoded ports and path segments in every validation profile.
+- Preserve readable JWKS sets when individual public keys are unsupported or
+  incomplete, excluding them from assessed candidates with warnings. Recognized
+  private or symmetric material still invalidates the entire document.
+- Apply receiver semantics to WebAuthn skipped strings and unknown GPC members.
+  Preserve future Terraform service references and grants with scope warnings;
+  require login endpoints only for default or explicit `authz_code`.
+- Identify missing known fields with fixed diagnostic messages without copying
+  input names or values. Document debug/export boundaries and consumer duties
+  for untrusted security.txt Contact links.
+
+See the [Wire scope, examples and migration boundaries](docs/wire.md),
+[public API](docs/public-api.md#unreleased-wire-api) and
+[unreleased scope matrix](docs/release-scope-unreleased.md).
+
 ## [0.2.0] - 2026-12-22
 
 The resource catalog grows from 28 to 67 profiles. All endpoints remain opt-in.

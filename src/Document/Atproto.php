@@ -25,8 +25,17 @@ final class Atproto
     {
         $fields->only('did');
         $did = $fields->string('did');
-        if (preg_match('/\Adid:plc:[a-z2-7]{24}\z/', $did) === 1) {
+        if (self::validIdentifier($did)) {
             return $did;
+        }
+
+        $fields->fail('did', 'invalid_did', 'Expected a supported AT Protocol did:plc or hostname-level did:web.');
+    }
+
+    public static function validIdentifier(string $did): bool
+    {
+        if (preg_match('/\Adid:plc:[a-z2-7]{24}\z/', $did) === 1) {
+            return true;
         }
 
         if (str_starts_with($did, 'did:web:')) {
@@ -38,11 +47,11 @@ final class Atproto
                     && (int) ($parts[1] ?? 443) <= 65535
                 )
             ) {
-                return $did;
+                return true;
             }
         }
 
-        $fields->fail('did', 'invalid_did', 'Expected a supported AT Protocol did:plc or hostname-level did:web.');
+        return false;
     }
 
     public static function validatePublication(Fields $fields, ValidationProfile $profile): void

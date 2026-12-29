@@ -4,14 +4,13 @@ declare(strict_types=1);
 
 namespace Alianet\WellKnown\Document;
 
-use Alianet\WellKnown\Http\EndpointUri;
-use Alianet\WellKnown\Http\Origin;
+use SensitiveParameter;
 
 /** @internal */
 final class Terraform
 {
     /** @return array<array-key, mixed>|string */
-    public static function encode(Fields $fields, ValidationProfile $profile): array|string
+    public static function encode(#[SensitiveParameter] Fields $fields, ValidationProfile $profile): array|string
     {
         $fields->only('services');
         $services = $fields->map('services');
@@ -34,7 +33,12 @@ final class Terraform
         return $services;
     }
 
-    private static function login(Fields $login, ValidationProfile $profile): void
+    public static function validReference(#[SensitiveParameter] string $url, ValidationProfile $profile): bool
+    {
+        return ServiceReference::validReference($url, $profile);
+    }
+
+    private static function login(#[SensitiveParameter] Fields $login, ValidationProfile $profile): void
     {
         $login->only('client', 'grant_types', 'authz', 'token', 'ports');
         $login->string('client', '/^[ -~]+$/D');
@@ -58,33 +62,13 @@ final class Terraform
         $login->fail('ports', 'invalid_ports', 'Expected an inclusive TCP port range from 1 to 65535.');
     }
 
-    private static function url(Fields $fields, string $key, ValidationProfile $profile): void
+    private static function url(#[SensitiveParameter] Fields $fields, #[SensitiveParameter] string $key, ValidationProfile $profile): void
     {
-        $url = $fields->string($key);
-        // Check a temporary absolute URL without resolving or rewriting the published reference.
-        $absolute = match (true) {
-            str_starts_with($url, '//') => 'https:' . $url,
-            preg_match('~^[^/?#]*:~', $url) === 1 => $url,
-            default => 'https://example.invalid/' . $url,
-        };
-        $origin = preg_match('~^(https?://[^/?#]+)[^#\[\]]*$~iD', $absolute, $parts) === 1
-            ? Origin::tryFromString($parts[1]) : null;
-        if (
-            $origin !== null && EndpointUri::hasAbsoluteUriSyntax($absolute)
-            && ($profile !== ValidationProfile::Strict || $origin->scheme === 'https')
-            && !self::containsCredentials($url)
-        ) {
+        if (self::validReference($fields->string($key), $profile)) {
             return;
         }
 
         $fields->fail($key, 'invalid_url', 'Expected a relative reference or secure service URL without credentials or fragment.');
     }
 
-    private static function containsCredentials(string $url): bool
-    {
-        $decoded = rawurldecode($url);
-
-        return stripos($decoded, 'PRIVATE KEY-----') !== false
-            || preg_match('/[?&;](?:access_token|token|password|client_secret|api_key)=/i', $decoded) === 1;
-    }
 }

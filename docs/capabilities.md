@@ -1,5 +1,17 @@
 # Resource capabilities
 
+The unreleased [offline JSON and text parsers](wire.md) include
+[25 JSON document profiles](wire.md#json-document-profiles),
+[11 text profiles](wire.md#text-files) and explicit opaque retention.
+Readers can inspect [response header rules](wire.md#response-headers-for-document-gets)
+for all 39 document standards. The [Multikey format matrix](wire.md#multikey-format-scope)
+records all 23 supported public codecs, exact fixed material sizes, the bounded
+variable RSA DER format, and the explicit Cryptid share profile. These are wire
+checks, not cryptographic suitability checks. All resource-specific consumer
+levels remain C0; parsing does not qualify network retrieval or a complete
+consumer protocol. See the [unreleased scope matrix](release-scope-unreleased.md)
+and [API changes](public-api.md#unreleased-wire-api).
+
 Use the concrete catalog to inspect what Core can publish. Looking up metadata leaves publication disabled until an application configures and enables it.
 
 ```php
@@ -98,3 +110,39 @@ union across operations. Redirect mode covers requestvoucher only.
 [STUN key delivery](standards/stun-key.md) requires an application handler and mutual TLS.
 
 [PKI validation](standards/pki-validation.md) serves origin-bound CA proofs or redirects a single filename.
+
+DID Wire identifier coverage: absolute DID URLs for method IDs and relationship
+references; absolute URIs for service IDs. Relative references are unsupported
+in every profile. See [versioned scope](wire.md#did-url-identifier-roles).
+
+DID Wire uniqueness coverage: duplicate service IDs, duplicate method IDs within
+collections, and conflicting method definitions across supported collections
+are rejected; identical definitions and references may be shared between
+collections. See [policy](wire.md#did-definition-uniqueness).
+
+
+The DidWeb Wire document ID uses a DNS-only authority in all profiles, with
+valid encoded ports and the publisher's strict production hostname policy.
+Development/Testing allow local DNS names; IP authorities remain invalid.
+See [authority coverage and limitations](wire.md#didweb-authorities-and-local-profiles).
+
+DID Wire path coverage: nonempty DID Core segments with one-pass structural
+inspection, rejecting dot segments, encoded separators and nested escapes in
+all profiles. Original valid escapes and ports are preserved. See the
+[segment policy and Client follow-up](wire.md#didweb-path-segments).
+
+JWKS Wire consumption preserves the raw JSON tree and exposes a separate
+structurally assessed key list; unsupported or incomplete keys are excluded
+with warnings. Secret recognition still invalidates the whole document.
+See [Wire identity and public keys](wire.md#identity-and-public-keys).
+
+Wire receiver coverage: WebAuthn distinguishes structural errors from skipped
+URI strings without performing Related Origins authorization; GPC independently
+assesses support and last-update date while preserving raw members. All profiles
+share these receiver semantics. See [scope and date limitations](wire.md#webauthn-and-gpc-receiver-interpretation).
+
+[Terraform discovery](standards/terraform.json.md#wire-reading-scope) validates
+versioned service-map references, not Module/Provider Registry API semantics.
+Wire preserves future versions and families with scope warnings. Login v1
+endpoint requirements follow default/explicit `authz_code`; future grants are
+uninterpreted. Publication authors authorization code login only.

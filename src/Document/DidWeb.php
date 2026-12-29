@@ -5,10 +5,18 @@ declare(strict_types=1);
 namespace Alianet\WellKnown\Document;
 
 use Alianet\WellKnown\Http\Origin;
+use SensitiveParameter;
 
 /** @internal */
 final class DidWeb
 {
+    public const array RELATIONSHIPS = [
+        'authentication',
+        'assertionMethod',
+        'keyAgreement',
+        'capabilityInvocation',
+        'capabilityDelegation',
+    ];
     private const array LOCAL_SUFFIXES = [
         'alt',
         'arpa',
@@ -21,13 +29,13 @@ final class DidWeb
         'test',
     ];
 
-    private const array RELATIONSHIPS = [
-        'authentication',
-        'assertionMethod',
-        'keyAgreement',
-        'capabilityInvocation',
-        'capabilityDelegation',
-    ];
+    /** DNS authority only; decode the port separator once, never the hostname. */
+    public static function authorityOrigin(#[SensitiveParameter] string $authority): ?Origin
+    {
+        $origin = Origin::tryFromString('https://' . str_ireplace('%3A', ':', $authority));
+
+        return $origin?->isDnsHost() === true ? $origin : null;
+    }
 
     public static function productionOrigin(Origin $origin): bool
     {
@@ -91,11 +99,9 @@ final class DidWeb
     private static function identifier(Fields $fields): string
     {
         $id = $fields->string('id');
-        if (preg_match('/\Adid:web:([a-z0-9.-]+)(?:%3A([1-9][0-9]{0,4}))?\z/', $id, $parts) === 1) {
-            $authority = $parts[1] . (isset($parts[2]) ? ':' . $parts[2] : '');
-            if (Origin::tryFromString('https://' . $authority)?->isDnsHost() === true) {
-                return $id;
-            }
+        if (preg_match('/\Adid:web:([a-z0-9.-]+)(?:%3A([1-9][0-9]{0,4}))?\z/', $id) === 1
+            && self::authorityOrigin(substr($id, \strlen('did:web:'))) !== null) {
+            return $id;
         }
 
         $fields->fail('id', 'invalid_did', 'Expected a canonical hostname-level did:web identifier.');

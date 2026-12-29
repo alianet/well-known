@@ -6,12 +6,16 @@ namespace Alianet\WellKnown\Document;
 
 use Alianet\WellKnown\Http\EndpointUri;
 use Alianet\WellKnown\Http\Origin;
+use SensitiveParameter;
 
 /** @internal */
 final class AssetLinks
 {
+    public const string ANDROID_PACKAGE = '/^[a-z][a-z0-9_]*(?:\.[a-z][a-z0-9_]*)+$/iD';
+    public const string SHA256_FINGERPRINT = '/^(?:[0-9a-f]{2}:){31}[0-9a-f]{2}$/iD';
+
     /** @return non-empty-list<array<string, mixed>> */
-    public static function data(Fields $fields): array
+    public static function data(#[SensitiveParameter] Fields $fields): array
     {
         $fields->only('statements');
         $statements = [];
@@ -37,16 +41,29 @@ final class AssetLinks
         return $statements;
     }
 
+    public static function siteError(#[SensitiveParameter] string $site): ?string
+    {
+        $origin = Origin::tryFromString($site);
+        if ($origin === null || !str_contains($origin->host, '.') || !EndpointUri::dnsHost($origin->host)) {
+            return 'Expected an HTTP or HTTPS origin with a fully qualified hostname.';
+        }
+
+        $defaultPort = $origin->scheme === 'https' ? 443 : 80;
+
+        return $origin->port === $defaultPort && str_ends_with($site, ':' . $defaultPort)
+            ? 'Omit the default port from a web target.' : null;
+    }
+
     /** @return array{namespace: string, package_name: string, sha256_cert_fingerprints: list<string>} */
-    private static function androidTarget(Fields $target): array
+    private static function androidTarget(#[SensitiveParameter] Fields $target): array
     {
         $target->only('namespace', 'package_name', 'sha256_cert_fingerprints');
         $package = $target->string('package_name');
-        if (preg_match('/^[a-z][a-z0-9_]*(?:\.[a-z][a-z0-9_]*)+$/iD', $package) !== 1) {
+        if (preg_match(self::ANDROID_PACKAGE, $package) !== 1) {
             $target->fail('package_name', 'invalid_package', 'Invalid Android application ID.');
         }
 
-        $fingerprints = $target->strings('sha256_cert_fingerprints', '/^(?:[0-9a-f]{2}:){31}[0-9a-f]{2}$/iD');
+        $fingerprints = $target->strings('sha256_cert_fingerprints', self::SHA256_FINGERPRINT);
         return [
             'namespace' => 'android_app',
             'package_name' => $package,
@@ -55,22 +72,13 @@ final class AssetLinks
     }
 
     /** @return array{namespace: string, site: string} */
-    private static function webTarget(Fields $target): array
+    private static function webTarget(#[SensitiveParameter] Fields $target): array
     {
         $target->only('namespace', 'site');
         $site = $target->string('site');
-        $origin = Origin::tryFromString($site);
-        if (
-            $origin === null
-            || !str_contains($origin->host, '.')
-            || !EndpointUri::dnsHost($origin->host)
-        ) {
-            $target->fail('site', 'invalid_site', 'Expected an HTTP or HTTPS origin with a fully qualified hostname.');
-        }
-
-        $defaultPort = $origin->scheme === 'https' ? 443 : 80;
-        if ($origin->port === $defaultPort && str_ends_with($site, ':' . $defaultPort)) {
-            $target->fail('site', 'invalid_site', 'Omit the default port from a web target.');
+        $error = self::siteError($site);
+        if ($error !== null) {
+            $target->fail('site', 'invalid_site', $error);
         }
 
         return ['namespace' => 'web', 'site' => $site];

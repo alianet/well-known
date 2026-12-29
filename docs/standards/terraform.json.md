@@ -32,3 +32,30 @@ For login, supply `client`, `authz` and `token`. Omit `grant_types` for the defa
 Strict publication requires a qualified DNS host over HTTPS, preferably on port 443. Service URLs may use HTTPS or relative references. Core preserves spelling and rejects user information and fragments. Development and testing also allow HTTP and local origins for testing only. Check DNS, TLS and service ownership separately.
 
 GET returns 200 with `application/json` and `Cache-Control: no-store`. HEAD omits the body and other methods return 405. The 256 KiB limit includes the final LF.
+
+## Wire reading scope
+
+The reader validates the discovery map structure and references for all service
+families using the ID syntax above. Future versions (including `modules.v2`)
+and unknown families are preserved with `unassessed_service` warnings. This is
+not an implementation of Module Registry v1/v2, Provider Registry, or any other
+service API. Only `login.v1` receives login-specific structural checks; other
+service values must be URL strings, including future login versions.
+
+For `login.v1`, absent `grant_types` means `["authz_code"]`. Both `authz` and
+`token` are required for that grant, including when mixed with future grants.
+An explicit array without `authz_code` (including an empty array) requires
+neither endpoint. Unknown grants are retained with `unassessed_grant` warnings;
+no grant flow is implemented or declared usable. Present endpoints are always
+validated, as are client, port range, transport profile and credential guards.
+Malformed grant arrays invalidate the document and return no model.
+
+Publication intentionally remains narrower: it authors only the default or
+explicit authorization code grant and rejects other grant lists. This prevents
+advertising an unimplemented login configuration as validated publication.
+Publication and reading share the service-map ID, reference and known login
+structure rules within that authoring scope. Reading is lossless and does not
+turn unknown protocols into supported protocols. Strict, Development and Testing
+change transport policy only. Wire profileVersion remains independent of service
+versions. Neither discovery nor login metadata validation verifies the remote
+service, performs OAuth, follows redirects or sends credentials.

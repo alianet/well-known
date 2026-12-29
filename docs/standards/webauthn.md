@@ -139,3 +139,10 @@ publisher.
 ## Related standards
 
 [`oauth-authorization-server`](oauth-authorization-server.md), [`oauth-protected-resource`](oauth-protected-resource.md).
+
+## Offline Wire receiver
+
+The receiver preserves all strings and warns on entries outside its URI lexical
+profile instead of rejecting adjacent entries. Empty or fully skipped lists are
+parsed; a missing/non-array `origins` or non-string item is invalid. No trust or
+RP ID authorization follows from parsing. See [receiver limitations](../wire.md#webauthn-and-gpc-receiver-interpretation).

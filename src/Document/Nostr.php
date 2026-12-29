@@ -6,14 +6,17 @@ namespace Alianet\WellKnown\Document;
 
 use Alianet\WellKnown\Http\EndpointUri;
 use Alianet\WellKnown\Http\Origin;
+use SensitiveParameter;
 
 /** @internal */
 final class Nostr
 {
-    private const string PUBLIC_KEY = '/\A[0-9a-f]{64}\z/';
+    public const string PUBLIC_KEY = '/\A[0-9a-f]{64}\z/';
+
+    public const string LOCAL_PART = '/\A[a-z0-9_.-]+\z/';
 
     /** @return array{names: object, relays?: object} */
-    public static function data(Fields $fields): array
+    public static function data(#[SensitiveParameter] Fields $fields): array
     {
         $fields->only('names', 'relays');
 
@@ -21,7 +24,7 @@ final class Nostr
         // including maps whose only names are "0", "1", and so on.
         $names = $fields->map('names');
         foreach ($names as $name => $key) {
-            if (preg_match('/\A[a-z0-9_.-]+\z/', (string) $name) !== 1) {
+            if (preg_match(self::LOCAL_PART, (string) $name) !== 1) {
                 $fields->fail('names', 'invalid_name', 'Expected a lowercase NIP-05 local part.');
             }
 
@@ -40,7 +43,14 @@ final class Nostr
         return $data + ['relays' => self::relays($fields)];
     }
 
-    private static function relays(Fields $fields): object
+    public static function validRelay(#[SensitiveParameter] string $url): bool
+    {
+        return EndpointUri::hasAbsoluteUriSyntax($url) && !str_contains($url, '#')
+            && preg_match('~\Awss?://([^/?]+)~i', $url, $parts) === 1
+            && Origin::tryFromString('https://' . $parts[1]) !== null;
+    }
+
+    private static function relays(#[SensitiveParameter] Fields $fields): object
     {
         $relays = $fields->map('relays');
         foreach ($relays as $key => $urls) {
@@ -66,12 +76,5 @@ final class Nostr
         }
 
         return (object) $relays;
-    }
-
-    private static function validRelay(string $url): bool
-    {
-        return EndpointUri::hasAbsoluteUriSyntax($url) && !str_contains($url, '#')
-            && preg_match('~\Awss?://([^/?]+)~i', $url, $parts) === 1
-            && Origin::tryFromString('https://' . $parts[1]) !== null;
     }
 }

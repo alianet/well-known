@@ -71,6 +71,15 @@ Core checks public parameter names, unpadded base64url and supported curves. It 
 
 Serve `application/jwk-set+json` over HTTPS in strict mode. Core’s HTTP resolver serves GET and HEAD with wildcard CORS and `Cache-Control: no-store`. Configure appropriate headers on static hosting and verify that clients can fetch the advertised URL.
 
+## Reading remote sets
+
+The Wire consumer follows RFC 7517 §5's SHOULD for unsupported or incomplete
+keys using a separate assessed view while preserving the original JSON tree.
+Global recognition of private or symmetric material invalidates the entire set,
+including skipped keys and extensions. Empty sets and sets with no assessed keys
+are readable but supply no candidates. See [the Wire usage example](../wire.md#identity-and-public-keys).
+These consumer rules do not relax publication validation or embedded DID keys.
+
 ## Related standards
 
 [`openid-configuration`](openid-configuration.md), [`oauth-authorization-server`](oauth-authorization-server.md).

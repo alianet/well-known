@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Alianet\WellKnown\Document;
 
+use SensitiveParameter;
+
 /** @internal */
 final class PublicKeys
 {
@@ -50,6 +52,14 @@ final class PublicKeys
         return $public;
     }
 
+    public static function decode(#[SensitiveParameter] string $member): ?string
+    {
+        $decoded = base64_decode(strtr($member, '-_', '+/'), true);
+
+        return $decoded !== false && $member === rtrim(strtr(base64_encode($decoded), '+/', '-_'), '=')
+            ? $decoded : null;
+    }
+
     /** @return list<string> */
     private static function parameters(Fields $key, string $type): array
     {
@@ -71,8 +81,7 @@ final class PublicKeys
                 $key->fail($parameter, 'unsupported_curve', 'Unsupported elliptic curve.');
             }
         } else {
-            $decoded = base64_decode(strtr($member, '-_', '+/'), true);
-            if ($decoded === false || $member !== rtrim(strtr(base64_encode($decoded), '+/', '-_'), '=')) {
+            if (self::decode($member) === null) {
                 $key->fail($parameter, 'invalid_base64url', 'Expected unpadded base64url key material.');
             }
         }

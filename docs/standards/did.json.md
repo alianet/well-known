@@ -157,3 +157,30 @@ live key and credential verification depend on the deployment and client.
 ## Related standards
 
 [`atproto-did`](atproto-did.md), [`webfinger`](webfinger.md).
+
+## Consumer identifier validation
+
+The separate Wire reader requires absolute DID URLs for verification methods
+and relationship references, while service IDs may be other absolute URIs.
+Relative references are rejected in all validation profiles, following did:web.
+See [identifier roles and versioned specification scope](../wire.md#did-url-identifier-roles).
+The publisher retains its narrower local-method profile described above.
+
+The Wire reader also rejects duplicate service IDs and conflicting method
+definitions. Identical method definitions may be shared across collections;
+references may be shared across relationships. See [uniqueness policy](../wire.md#did-definition-uniqueness).
+
+
+For Wire document IDs, the [authority and local profile policy](../wire.md#didweb-authorities-and-local-profiles)
+uses the same DNS-only authority and production hostname checks as the publisher.
+The reader preserves host case and accepts either case of the `%3A` escape;
+the publisher keeps its canonical lowercase host and uppercase escape rules.
+Only the encoded port colon is decoded, never the hostname. Local names and
+HTTP previews do not demonstrate production compliance or successful resolution.
+
+
+Wire document IDs also enforce [safe path segments](../wire.md#didweb-path-segments)
+in every profile: no empty or dot segments, encoded separators, malformed
+escapes or nested percent encoding. Valid path identifiers remain reader-only;
+the publisher continues to serve hostname-level IDs at `/.well-known/did.json`.
+The reader preserves the encoded ID and does not resolve or fetch its URL.

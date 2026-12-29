@@ -182,6 +182,20 @@ Expires before it elapses, regenerate static files or refresh long-lived HTTP
 workers, keep reporting links reachable and verify any OpenPGP signature with
 a trusted key. [RFC 9116 §§3–5](https://www.rfc-editor.org/rfc/rfc9116.html#section-3)
 
+## Wire consumption
+
+The unreleased [TextParser](../wire.md#text-files) reads unsigned or
+OpenPGP-framed files, preserves ordered contacts and extensions, and checks
+syntax without verifying signatures, freshness or canonical retrieval identity.
+It has a broader URI syntax profile than the publication subset above.
+
+A syntactically valid `Contact` is **not permission to render an active link**.
+The consuming application must enforce its own scheme allowlist, reject userinfo
+where required and escape output for its display context. The reader can retain
+non-web schemes and HTTPS URIs containing userinfo. Display them as escaped
+plain text until application policy approves activation. Strict parsing does
+not replace these controls; Development and Testing keep the same boundary.
+
 ## Related standards
 
 [`gpc.json`](gpc.json.md), [`tdmrep.json`](tdmrep.json.md).

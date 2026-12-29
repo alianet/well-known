@@ -93,6 +93,36 @@ See [documents](documents.md), [HTTP](http.md), [static publication](static-publ
 [authoring schema](authoring-schema.md) and [profiles](validation-profiles.md)
 for complete inputs, operational boundaries and examples.
 
+## Unreleased Wire API
+
+The [Wire API](wire.md) adds `WireParser`, `JsonParser`, `JsonDocumentParser`,
+`TextParser`, `ParseContext`, `ParseLimits`, `ParseResult`, `ParseOutcome`,
+`ParseCode`, `Diagnostic`, `IdentityMatch`, `OpaqueFile`, the
+`Wire\Model` value types, `ResponseHeaderPolicy`, `HeaderRule`,
+`HeaderRequirement` and `HeaderValueComparison`. `JwkSetAssessment` and
+`GpcAssessment` are separate assessed views, not replacements for the raw tree.
+Internal readers, profile families, base58/DER helpers and their budgets are
+implementation details, not extension points.
+
+Existing positional and named arguments retain their order and names.
+`ParseContext::$evaluatedAt` and `$specificationRevision` now accept null and
+default to null; metadata does not select a specification or assess freshness.
+`profileVersion` defaults to 1. Custom parsers should follow the documented
+byte-limit/version/representation precedence. `HeaderRule` appends `comparison`
+with a `SingleAsciiInsensitive` default; compare parsed tokens with
+`matchesValues()` and assess field presence separately.
+
+`ParseResult` appends optional `jwkSet` and `gpc` arguments. Consumers must use
+`jwkSet()->keys()` for assessed JWKS candidates, handle an empty candidate list,
+and use nullable `gpc()` members for known support/date values. Raw nodes can
+contain skipped keys and invalid GPC members. Neither view establishes trust.
+Use `safeDiagnostics()` for logging; the debug view now contains that summary.
+Whole-object export remains unsafe. New `ParseCode` cases are additive but
+affect exhaustive enum matches; human messages are not stable identifiers.
+
+The [scope matrix](release-scope-unreleased.md) distinguishes these additions
+from released publication support. No consumer level is raised by this API.
+
 ## Pre-1.0 change policy
 
 Core remains pre-1.0. Within 0.2.x preserve supported signatures, constructor parameter names (including named

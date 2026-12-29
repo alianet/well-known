@@ -19,6 +19,8 @@ and uses the `Alianet\WellKnown` PSR-4 namespace.
 ![Runtime Dependencies](https://img.shields.io/badge/Runtime%20dependencies-0-brightgreen)
 ![Framework Agnostic](https://img.shields.io/badge/Framework-agnostic-blue)
 
+The [offline JSON and text parsers](docs/wire.md) read bounded input without enabling publication or making network requests. Use [JsonDocumentParser](docs/wire.md#json-document-profiles) to check a specific JSON resource.
+
 ## Installation and first document
 
 Install the library with Composer:
@@ -55,6 +57,8 @@ of protocol interoperability or vendor acceptance.
 - Framework-neutral HTTP results with origin isolation and per-resource policies.
 - Origin-bound HTTP services and configurable redirects.
 - Strict production validation and explicit development/testing profiles.
+- Unreleased [bounded offline Wire readers](docs/wire.md) and document GET
+  header rules, with a separate [reader scope matrix](docs/release-scope-unreleased.md).
 
 ## Quick start
 
@@ -89,6 +93,8 @@ and [HTTP discovery](docs/http.md). See the [profile matrix](docs/release-scope-
 [Browse the standard guides](docs/standards/README.md) · [Complete registry catalog](docs/registry.md)
 
 Publication is opt-in. Core levels describe catalog entries (L0), proof publication (L1), validated and rendered documents (L2), and HTTP lookups or redirects (L3). Consumer level C0 records catalog metadata for offline consumers.
+
+Unreleased [Wire readers](docs/wire.md) add bounded offline JSON/text parsing and document GET header rules. See the [reader scope matrix](docs/release-scope-unreleased.md); publication and consumer levels below are unchanged.
 
 The registry also lists resources without a publication profile. Each of `matrix` and `tor-relay` has two supported paths below. Neither base path has an endpoint.
 

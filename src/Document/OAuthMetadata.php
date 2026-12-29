@@ -10,6 +10,12 @@ use Alianet\WellKnown\Http\Origin;
 /** @internal */
 final class OAuthMetadata
 {
+    public const array NON_INTERACTIVE_GRANTS = [
+        'client_credentials', 'password', 'refresh_token', 'urn:ietf:params:oauth:grant-type:jwt-bearer',
+        'urn:ietf:params:oauth:grant-type:saml2-bearer', 'urn:ietf:params:oauth:grant-type:device_code',
+        'urn:ietf:params:oauth:grant-type:token-exchange',
+    ];
+
     private const string TOKEN_AUTH_ALGORITHMS = 'token_endpoint_auth_signing_alg_values_supported';
 
     private const array PROHIBITED_RESOURCE_ALGORITHMS = [
@@ -248,12 +254,7 @@ final class OAuthMetadata
         }
 
         $grants = $fields->strings('grant_types_supported');
-        $withoutAuthorization = [
-            'client_credentials', 'password', 'refresh_token', 'urn:ietf:params:oauth:grant-type:jwt-bearer',
-            'urn:ietf:params:oauth:grant-type:saml2-bearer', 'urn:ietf:params:oauth:grant-type:device_code',
-            'urn:ietf:params:oauth:grant-type:token-exchange',
-        ];
-        if (!$fields->has('authorization_endpoint') && array_diff($grants, $withoutAuthorization) === []) {
+        if (!$fields->has('authorization_endpoint') && array_diff($grants, self::NON_INTERACTIVE_GRANTS) === []) {
             return [['token_endpoint'], ['authorization_endpoint', ...$optional]];
         }
         if (!$fields->has('token_endpoint') && array_diff($grants, ['implicit']) === []) {

@@ -114,3 +114,11 @@ declaration are outside the publication profile.
 ## Related standards
 
 [`security.txt`](security.txt.md), [`tdmrep.json`](tdmrep.json.md).
+
+## Offline Wire receiver
+
+`ParseResult::gpc()` separates unknown support from an unknown last-update date.
+Missing, wrongly typed or malformed members produce warnings and null assessment
+members while retaining the raw tree. These rules follow the receiver behavior
+in [GPC WD §4.1](https://www.w3.org/TR/2026/WD-gpc-20260924/#gpc-support-representation).
+See [date profile and usage](../wire.md#webauthn-and-gpc-receiver-interpretation).

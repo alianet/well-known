@@ -10,7 +10,8 @@ use Alianet\WellKnown\Http\Origin;
 /** @internal */
 final class OpenResourceDiscovery
 {
-    private const string ID = '/^[a-z0-9]+(?:\.[a-z0-9]+)*:[a-zA-Z0-9._-]+:v(?:0|[1-9][0-9]*)$/D';
+    public const string PERSPECTIVE = '/^system-(type|version|instance|independent)$/D';
+    public const string ID = '/^[a-z0-9]+(?:\.[a-z0-9]+)*:[a-zA-Z0-9._-]+:v(?:0|[1-9][0-9]*)$/D';
 
     /** @return array<string, mixed> */
     public static function encode(Fields $fields, ValidationProfile $profile): array
@@ -34,7 +35,7 @@ final class OpenResourceDiscovery
             $document->only('url', 'accessStrategies', 'perspective');
             self::url($document);
             if ($document->has('perspective')) {
-                $document->string('perspective', '/^system-(type|version|instance|independent)$/D');
+                $document->string('perspective', self::PERSPECTIVE);
             }
             foreach ($document->list('accessStrategies') as $key => $strategy) {
                 self::strategy($document->record($strategy, "accessStrategies.$key"));
