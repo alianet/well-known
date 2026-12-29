@@ -49,7 +49,12 @@ $endpoint = Endpoint::discovery($document, $origin, $profile);
 
 ### Fields
 
-Set `keys` to public key objects. RSA uses `n` and `e`, EC uses `crv`, `x` and `y`, and OKP uses `crv` and `x`. Each object requires `kty` and can supply `kid`, `use` and `alg`.
+Core requires at least one public key in `keys` when authoring a set in any
+validation profile. [RFC 7517 §§5–5.1](https://www.rfc-editor.org/rfc/rfc7517#section-5)
+requires an array without specifying a minimum length. Wire can read
+`{"keys":[]}` and returns zero candidates.
+
+RSA uses `n` and `e`, EC uses `crv`, `x` and `y`, and OKP uses `crv` and `x`. Each object requires `kty` and can supply `kid`, `use` and `alg`.
 
 ## Development and testing
 

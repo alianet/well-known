@@ -14,6 +14,16 @@ suffixes as handled. It includes external services. Both `matrix` and
 This snapshot lists each resource in `ResourceCatalog::all()`. External services
 run outside Core. The historical Apple entry has no publication mode.
 
+Publication modes describe how Core serves a resource. Applications remain
+responsible for protocol checks beyond each guide’s documented scope.
+
+- `appspecific` checks file names and publication constraints. Chrome DevTools
+  integrations must validate the workspace root and UUID.
+- `mud` checks the JSON object and file constraints. Applications must validate
+  the MUD YANG model.
+- `privacy-sandbox-attestations.json` checks metadata, policy and platform
+  structure. Applications must validate individual API declarations.
+
 | Resource and guide | Level | Handling | Publication modes | Specification baseline |
 | --- | --- | --- | --- | --- |
 | [`acme-challenge`](standards/acme-challenge.md) | L3 | Service | Dynamic, Redirect | RFC 8555 §§8.1, 8.3 |
