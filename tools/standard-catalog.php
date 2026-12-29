@@ -44,6 +44,7 @@ $groups = [
         'oauth-authorization-server' => 'OAuth authorization server metadata.',
         'oauth-protected-resource' => 'OAuth protected resource metadata.',
         'openid-configuration' => 'OpenID Connect provider discovery.',
+        'openid-federation' => 'Supplied OpenID Federation Entity Configuration JWT.',
         'jwks.json' => 'Public JSON Web Key Set at a conventional path.',
         'webauthn' => 'Related origins for a WebAuthn relying party ID.',
         'did-configuration.json' => 'Domain linkage credentials for decentralized identifiers.',

@@ -15,6 +15,7 @@ final readonly class StandardDefinition
     /**
      * @param list<string> $fileTypes
      * @param Closure(Fields, ValidationProfile, ?DateTimeImmutable): (array<array-key, mixed>|string|RenderedDocument) $validator
+     * @param (Closure(Fields, ValidationProfile): string)|null $identifierResolver
      * @param (Closure(Fields, PublicationContext): void)|null $binding
      */
     public function __construct(
@@ -36,6 +37,7 @@ final readonly class StandardDefinition
         public bool $proof = false,
         public ?Closure $binding = null,
         private array $fileTypes = [],
+        public ?Closure $identifierResolver = null,
     ) {}
 
     public function responseType(?Document $document): string

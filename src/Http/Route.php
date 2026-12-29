@@ -32,6 +32,7 @@ enum Route: string
     case MtaSts = 'mta-sts.txt';
     case Funding = 'funding-manifest-urls';
     case NodeInfo = 'nodeinfo';
+    case OpenIdFederation = 'openid-federation';
     case DidConfiguration = 'did-configuration.json';
     case DidWeb = 'did.json';
     case Nostr = 'nostr.json';

@@ -408,6 +408,18 @@ final class Definitions
                 'The strict NodeInfo publication policy requires HTTPS at the discovery origin.',
                 limit: $discoveryLimit,
             ),
+            Standard::OpenIdFederation->value => new StandardDefinition(
+                'https://openid.net/specs/openid-federation-1_0.html#section-9',
+                new DocumentMetadata('OpenID Federation 1.0 Final', 'raw'),
+                OpenIdFederation::encode(...),
+                OriginRule::Https,
+                'OpenID Federation requires HTTPS.',
+                mediaType: 'application/entity-statement+jwt',
+                pathStrategy: PathStrategy::WellKnownAfterIdentifierPath,
+                identifier: 'content',
+                proof: true,
+                identifierResolver: OpenIdFederation::identifier(...),
+            ),
             Standard::DidConfiguration->value => new StandardDefinition(
                 'https://identity.foundation/well-known-did-configuration/resources/did-configuration/',
                 new DocumentMetadata('DIF Well Known DID Configuration 1.0.0', 'extended'),

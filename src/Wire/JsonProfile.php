@@ -31,6 +31,14 @@ final class JsonProfile
     /** @param literal-string $reference */
     public function __construct(private readonly string $reference, private readonly ValidationProfile $profile) {}
 
+    public static function containsPrivateMaterial(#[SensitiveParameter] JsonValue $root): bool
+    {
+        $rules = new self('OpenID Federation 1.0 §3', ValidationProfile::Strict);
+        (new JwkProfile($rules))->guard($root);
+
+        return $rules->outcome !== ParseOutcome::Parsed;
+    }
+
     /** @return ParseResult<JsonValue|null> */
     public function check(Standard $standard, #[SensitiveParameter] JsonValue $root, #[SensitiveParameter] string $bytes, #[SensitiveParameter] string $mime): ParseResult
     {

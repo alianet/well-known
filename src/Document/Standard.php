@@ -28,6 +28,7 @@ enum Standard: string implements EndpointDefinition, DocumentProvider, Validator
     case ApiCatalog = 'api-catalog';
     case Funding = 'funding-manifest-urls';
     case NodeInfo = 'nodeinfo';
+    case OpenIdFederation = 'openid-federation';
     case DidConfiguration = 'did-configuration.json';
     case DidWeb = 'did.json';
     case Nostr = 'nostr.json';
@@ -144,30 +145,30 @@ enum Standard: string implements EndpointDefinition, DocumentProvider, Validator
             ($definition->binding)($fields, new PublicationContext($document, $origin, $profile));
         }
 
-        $strategy = $definition->pathStrategy;
-        if ($strategy === PathStrategy::Fixed) {
+        if ($definition->pathStrategy === PathStrategy::Fixed) {
             return $this->path();
         }
 
-        return $this->identifierPath($fields, $definition->identifier, $origin, $profile, $strategy);
+        return $this->identifierPath($fields, $definition, $origin, $profile);
     }
 
     private function identifierPath(
         Fields $fields,
-        string $identifier,
+        StandardDefinition $definition,
         string $origin,
         ValidationProfile $profile,
-        PathStrategy $strategy,
     ): string {
-        $uri = Discovery::identifier($fields, $identifier, $profile);
+        $uri = $definition->identifierResolver === null
+            ? Discovery::identifier($fields, $definition->identifier, $profile)
+            : ($definition->identifierResolver)($fields, $profile);
         $path = (string) parse_url($uri, \PHP_URL_PATH);
         $identifierOrigin = Origin::fromString(substr($uri, 0, \strlen($uri) - \strlen($path)));
         if ($identifierOrigin->key() !== Origin::fromString($origin)->key()) {
-            $fields->fail($identifier, 'origin_mismatch', 'The identifier must use the publication origin.');
+            $fields->fail($definition->identifier, 'origin_mismatch', 'The identifier must use the publication origin.');
         }
         $path = rtrim($path, '/');
 
-        return $strategy === PathStrategy::WellKnownAfterIdentifierPath
+        return $definition->pathStrategy === PathStrategy::WellKnownAfterIdentifierPath
             ? $path . $this->path() : $this->path() . $path;
     }
 

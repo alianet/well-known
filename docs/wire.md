@@ -208,6 +208,7 @@ strict, development and testing profiles. Publisher defaults such as
 | Recommended application/json | agent-card.json, nostr.json, microsoft-identity-association.json | [A2A 1.0.1 §8.6](https://a2a-protocol.org/v1.0.1/specification/) recommends Cache-Control with max-age and ETag, with optional Last-Modified. [NIP-05](https://github.com/nostr-protocol/nips/blob/master/05.md) recommends wildcard CORS. [Microsoft Entra](https://learn.microsoft.com/en-us/entra/identity-platform/howto-configure-publisher-domain#verify-a-new-domain-for-your-app) accepts UTF-8. |
 | Recommended application/json | apple-app-site-association, nodeinfo discovery, tdmrep.json, privacy-sandbox-attestations.json, related-website-set.json, tpcd/grace-period.json | General HTTP recommendation for known representations. The [NodeInfo](https://nodeinfo.diaspora.software/protocol.html) versioned profile belongs on the linked payload. |
 | Recommended text/plain | trust.txt, csvm, funding-manifest-urls, ic-domains | General HTTP recommendation for known representations. |
+| Required application/entity-statement+jwt | openid-federation | OpenID Federation 1.0 §9.2. |
 | Optional, unconstrained | Apple merchant files and dnt-policy.txt | Opaque retention only. |
 
 Rules citing [RFC 9110 §8.3](https://www.rfc-editor.org/rfc/rfc9110.html#section-8.3)
@@ -487,7 +488,7 @@ did:web identifiers. These exceptions grant no network access.
 ## Opaque files
 
 Use `Alianet\WellKnown\Wire\OpaqueFile::retain($bytes, $limits)` for vendor
-proofs, both Apple Pay association paths and dnt-policy.txt. It returns null
+proofs, OpenID Federation JWTs, both Apple Pay association paths and dnt-policy.txt. It returns null
 over the byte limit. Otherwise `bytes()` yields the unchanged input, including
 any line endings or binary data. No fields are interpreted, signatures checked,
 ownership established or policy commitments inferred. These files stay outside

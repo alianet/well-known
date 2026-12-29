@@ -8,6 +8,7 @@ use Alianet\WellKnown\Document\DidConfiguration;
 use Alianet\WellKnown\Document\Document;
 use Alianet\WellKnown\Document\Fields;
 use Alianet\WellKnown\Document\InvalidDocument;
+use Alianet\WellKnown\Document\OpenIdFederation;
 use Alianet\WellKnown\Document\PublicationPolicy;
 use Alianet\WellKnown\Document\RenderedDocument;
 use Alianet\WellKnown\Document\Severity;
@@ -50,6 +51,7 @@ final readonly class Endpoint
             $path,
             $origin,
             expiresAt: match (true) {
+                $standard === Standard::OpenIdFederation => OpenIdFederation::expiresAt(new Fields($document->fields, $standard->reference())),
                 $standard === Standard::DidConfiguration => DidConfiguration::expiresAt(new Fields($document->fields, $standard->reference())),
                 self::hasExpiry($standard) && $rendered !== null => (new Fields($document->fields, $standard->reference()))->date('expires'),
                 default => null,
@@ -151,7 +153,7 @@ final readonly class Endpoint
 
     private static function hasExpiry(Standard $standard): bool
     {
-        return $standard === Standard::Security || $standard === Standard::Probing;
+        return $standard === Standard::OpenIdFederation || $standard === Standard::Security || $standard === Standard::Probing;
     }
 
     private static function renderDiscovery(

@@ -202,6 +202,21 @@
     "additionalProperties": false,
     "required": ["content"]
   },
+  "openid-federation": {
+    "type": "object",
+    "properties": {
+      "content": {
+        "type": "string",
+        "minLength": 1,
+        "writeOnly": true,
+        "x-sensitive": true,
+        "maxLength": 65536,
+        "description": "Original compact signed Entity Configuration JWT without surrounding whitespace."
+      }
+    },
+    "additionalProperties": false,
+    "required": ["content"]
+  },
   "apple-developer-merchantid-domain-association": {
     "type": "object",
     "properties": {

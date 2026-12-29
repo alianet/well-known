@@ -22,7 +22,6 @@ knx
 nfv-oauth-server-configuration
 ojobpub.json
 openbindings
-openid-federation
 openorg
 oslc
 posh

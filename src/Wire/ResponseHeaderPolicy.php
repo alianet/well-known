@@ -81,6 +81,9 @@ final readonly class ResponseHeaderPolicy
             Standard::Csvm->value => new self($text),
             Standard::Funding->value => new self($text),
             Standard::IcDomains->value => new self($text),
+            Standard::OpenIdFederation->value => new self(
+                new HeaderRule(self::TYPE, HeaderRequirement::Required, 'OpenID Federation 1.0 §9.2', ['application/entity-statement+jwt']),
+            ),
             Standard::AppleMerchant->value => $opaque,
             Standard::AppleMerchantTxt->value => $opaque,
             Standard::DntPolicy->value => $opaque,
