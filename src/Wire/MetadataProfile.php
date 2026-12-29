@@ -6,6 +6,7 @@ namespace Alianet\WellKnown\Wire;
 
 use Alianet\WellKnown\Document\OAuthMetadata;
 use Alianet\WellKnown\Document\Standard;
+use Alianet\WellKnown\Http\EndpointUri;
 use Alianet\WellKnown\Wire\Model\JsonKind;
 use Alianet\WellKnown\Wire\Model\JsonValue;
 use SensitiveParameter;
@@ -59,6 +60,12 @@ final readonly class MetadataProfile
         }
         foreach (['service_documentation', 'op_policy_uri', 'op_tos_uri'] as $name) {
             $this->rules->text($root, $name, fn(string $s): bool => $this->rules->url($s, false), true);
+        }
+        if ($standard === Standard::Uma2Configuration) {
+            $this->rules->text($root, 'claims_interaction_endpoint', $this->endpoint(...), true);
+            if ($root->member('uma_profiles_supported') !== null) {
+                $this->rules->strings($root, 'uma_profiles_supported', EndpointUri::hasAbsoluteUriSyntax(...));
+            }
         }
         $this->lists($root);
         $this->grants($root, $standard === Standard::OpenId);

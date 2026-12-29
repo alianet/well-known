@@ -118,7 +118,7 @@ The L0 column describes catalog metadata. Categories are assigned by this librar
 | <code>traffic-advice</code> | provisional | other | L0 | <code>[https://buettner.github.io/private-prefetch-proxy/traffic-advice.html]</code> |
 | <code>trust.txt</code> | provisional | other | L0 | <code>[https://journallist.net/reference-document-for-trust-txt-specifications]</code> |
 | <code>ucp</code> | provisional | other | L0 | <code>[https://ucp.dev/latest/specification/overview/#profile-structure]</code> |
-| <code>uma2-configuration</code> | permanent | other | L0 | <code>[UMA 2.0 Grant for OAuth 2.0, Section 2]</code> |
+| <code>uma2-configuration</code> | permanent | identity | L0 | <code>[UMA 2.0 Grant for OAuth 2.0, Section 2]</code> |
 | <code>vacation-rental.json</code> | provisional | other | L0 | <code>[https://vacationrentalprotocol.com/spec/well-known-uri-v0.1]</code> |
 | <code>void</code> | permanent | other | L0 | <code>[http://www.w3.org/TR/void]</code> |
 | <code>webauthn</code> | permanent | identity | L0 | <code>[https://www.w3.org/TR/webauthn-3/#well-known-uri-registration]</code> |

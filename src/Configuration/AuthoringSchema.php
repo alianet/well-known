@@ -48,6 +48,19 @@ final class AuthoringSchema
         $properties['jwks'] = $documents[Standard::Jwks->value];
         $documents[Standard::JwtVcIssuer->value]['properties'] = $properties;
 
+        /** @var array<string, array<string, mixed>> $oauth */
+        $oauth = $documents[Standard::OAuthServer->value]['properties'];
+        foreach (array_keys($oauth) as $name) {
+            if ($name === 'response_types_supported') {
+                continue;
+            }
+
+            unset($oauth[$name]['minItems']);
+        }
+        /** @var array<string, mixed> $uma */
+        $uma = $documents[Standard::Uma2Configuration->value]['properties'];
+        $documents[Standard::Uma2Configuration->value]['properties'] = $oauth + $uma;
+
         return new self($documents);
     }
 

@@ -17,6 +17,7 @@ enum Route: string
     case MatrixServer = 'matrix/server';
 
     case JwtVcIssuer = 'jwt-vc-issuer';
+    case Uma2Configuration = 'uma2-configuration';
     case OAuthServer = 'oauth-authorization-server';
     case OAuthResource = 'oauth-protected-resource';
     case OpenId = 'openid-configuration';

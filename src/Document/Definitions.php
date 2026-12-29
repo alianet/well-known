@@ -283,6 +283,17 @@ final class Definitions
                 limit: $discoveryLimit,
                 privateKeyMessage: 'Issuer metadata must exclude private keys.',
             ),
+            Standard::Uma2Configuration->value => new StandardDefinition(
+                'https://docs.kantarainitiative.org/uma/wg/rec-oauth-uma-grant-2.0.html#as-config',
+                new DocumentMetadata('UMA 2.0 Grant §2 and RFC 8414 §2', 'extended'),
+                static fn(Fields $fields, ValidationProfile $profile): array
+                    => OAuthMetadata::data(Standard::Uma2Configuration, $fields, $profile),
+                OriginRule::Https,
+                'UMA discovery requires HTTPS at the issuer origin.',
+                pathStrategy: PathStrategy::WellKnownAfterIdentifierPath,
+                cors: true,
+                limit: $discoveryLimit,
+            ),
             Standard::OAuthServer->value => new StandardDefinition(
                 'https://www.rfc-editor.org/rfc/rfc8414.html',
                 new DocumentMetadata('RFC 8414 §§2–3 and applicable registered metadata', 'extended'),

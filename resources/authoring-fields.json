@@ -565,6 +565,16 @@
     "oneOf": [{"required": ["jwks"]}, {"required": ["jwks_uri"]}],
     "examples": [{"issuer": "https://example.com", "jwks_uri": "https://example.com/keys"}]
   },
+  "uma2-configuration": {
+    "type": "object",
+    "properties": {
+      "claims_interaction_endpoint": {"type": "string", "minLength": 1},
+      "uma_profiles_supported": {"type": "array", "items": {"type": "string", "format": "uri", "minLength": 1}}
+    },
+    "additionalProperties": false,
+    "required": ["issuer", "response_types_supported"],
+    "description": "UMA extends OAuth server metadata. Empty optional arrays are omitted during rendering."
+  },
   "oauth-authorization-server": {
     "type": "object",
     "properties": {

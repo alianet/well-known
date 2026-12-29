@@ -60,9 +60,9 @@ final class OAuthMetadata
         foreach ($requiredLists as $key) {
             $data[$key] = self::listValues($fields, $key);
         }
-        $data += self::optionalLists($fields, $optionalLists, $standard === Standard::OpenId);
+        $data += self::optionalLists($fields, $optionalLists, $standard !== Standard::OAuthServer);
 
-        if ($standard === Standard::OAuthServer) {
+        if ($standard !== Standard::OpenId) {
             self::validateJwtAuthentication($fields, $data);
         }
 
@@ -216,7 +216,12 @@ final class OAuthMetadata
             $requiredLists[] = 'id_token_signing_alg_values_supported';
             $optionalLists[] = 'claims_supported';
         } else {
-            [$requiredUrls, $optionalUrls] = self::serverUrls($fields, $requiredUrls, $optionalUrls);
+            $uma = $standard === Standard::Uma2Configuration;
+            if ($uma) {
+                $optionalUrls[] = 'claims_interaction_endpoint';
+                $optionalLists[] = 'uma_profiles_supported';
+            }
+            [$requiredUrls, $optionalUrls] = self::serverUrls($fields, $requiredUrls, $optionalUrls, $uma);
             array_push(
                 $optionalUrls,
                 'jwks_uri',
@@ -251,10 +256,29 @@ final class OAuthMetadata
     }
 
     /** @return non-empty-list<string> */
+    private static function umaProfiles(Fields $fields): array
+    {
+        $profiles = $fields->strings('uma_profiles_supported');
+        foreach ($profiles as $index => $uri) {
+            if (EndpointUri::hasAbsoluteUriSyntax($uri)) {
+                continue;
+            }
+
+            $fields->fail("uma_profiles_supported.$index", 'invalid_format', 'Expected an absolute UMA profile URI.');
+        }
+
+        return $profiles;
+    }
+
+    /** @return non-empty-list<string> */
     private static function listValues(Fields $fields, string $key): array
     {
         if ($key === 'scopes_supported') {
             return self::scopes($fields);
+        }
+
+        if ($key === 'uma_profiles_supported') {
+            return self::umaProfiles($fields);
         }
 
         $pattern = match ($key) {
@@ -278,9 +302,9 @@ final class OAuthMetadata
      *
      * @return array{list<string>, list<string>}
      */
-    private static function serverUrls(Fields $fields, array $required, array $optional): array
+    private static function serverUrls(Fields $fields, array $required, array $optional, bool $omitEmpty): array
     {
-        if (!$fields->has('grant_types_supported')) {
+        if (!$fields->has('grant_types_supported') || ($omitEmpty && $fields->map('grant_types_supported') === [])) {
             return [$required, $optional];
         }
 

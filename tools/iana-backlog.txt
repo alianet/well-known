@@ -40,7 +40,6 @@ tea
 time
 timezone
 ucp
-uma2-configuration
 vacation-rental.json
 void
 webhook-authorized-senders.json

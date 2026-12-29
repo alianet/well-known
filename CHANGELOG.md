@@ -9,14 +9,16 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Add opt-in [UMA 2.0 discovery](docs/standards/uma2-configuration.md) with issuer-relative routing.
+
 - Add opt-in [SD-JWT VC issuer metadata](docs/standards/jwt-vc-issuer.md) with inline or referenced public keys.
 
-- Offline Wire v1 parsing: bounded, lossless JSON trees, 26 JSON document
+- Offline Wire v1 parsing: bounded, lossless JSON trees, 27 JSON document
   profiles, 11 text profiles and explicit opaque-file retention. Preserve
   unknown fields and number lexemes without fetching linked resources.
 - Separate parse outcomes, source diagnostics and exact local identity
   comparison. Parsing establishes neither trust nor protocol authorization.
-- Response header requirements for successful document GETs across all 40
+- Response header requirements for successful document GETs across all 41
   document standards, with explicit single-value/list and case comparison.
 - Structurally assessed JWKS candidates and independent GPC support/date
   assessments alongside the original JSON tree; explicit safe diagnostic export.
