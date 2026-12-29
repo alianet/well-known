@@ -593,6 +593,19 @@
     "oneOf": [{"required": ["jwks"]}, {"required": ["jwks_uri"]}],
     "examples": [{"issuer": "https://example.com", "jwks_uri": "https://example.com/keys"}]
   },
+  "gnap-as-rs": {
+    "type": "object",
+    "properties": {
+      "grant_request_endpoint": {"type": "string", "minLength": 1},
+      "introspection_endpoint": {"type": "string", "minLength": 1},
+      "resource_registration_endpoint": {"type": "string", "minLength": 1},
+      "token_formats_supported": {"type": "array", "minItems": 1, "items": {"type": "string", "enum": ["jwt-signed", "jwt-encrypted", "macaroon", "biscuit", "zcap"]}},
+      "key_proofs_supported": {"type": "array", "minItems": 1, "items": {"type": "string", "enum": ["httpsig", "mtls", "jwsd", "jws"]}}
+    },
+    "required": ["grant_request_endpoint"],
+    "additionalProperties": false,
+    "examples": [{"grant_request_endpoint": "https://example.com/grant"}]
+  },
   "private-token-issuer-directory": {
     "type": "object",
     "properties": {

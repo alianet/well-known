@@ -11,7 +11,6 @@ easy-proxy
 ecips
 enterprise-network-security
 enterprise-transport-security
-gnap-as-rs
 gs1resolver
 host-meta
 host-meta.json

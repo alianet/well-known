@@ -17,6 +17,7 @@ enum Route: string
     case MatrixServer = 'matrix/server';
 
     case JwtVcIssuer = 'jwt-vc-issuer';
+    case GnapAsRs = 'gnap-as-rs';
     case PrivateTokenIssuerDirectory = 'private-token-issuer-directory';
     case SsfConfiguration = 'ssf-configuration';
     case Uma2Configuration = 'uma2-configuration';

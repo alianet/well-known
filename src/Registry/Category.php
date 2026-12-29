@@ -17,7 +17,7 @@ enum Category: string
         return match ($suffix) {
             'agent-card.json', 'api-catalog', 'ashrae', 'csvm', 'host-meta', 'host-meta.json', 'ic-domains',
             'nodeinfo','open-resource-discovery', 'rd', 'terraform.json', 'webfinger' => self::Discovery,
-            'assetlinks.json', 'did.json', 'did-configuration.json', 'hoba', 'idp-proxy', 'jwt-vc-issuer',
+            'assetlinks.json', 'did.json', 'did-configuration.json', 'gnap-as-rs', 'hoba', 'idp-proxy', 'jwt-vc-issuer',
             'nfv-oauth-server-configuration', 'oauth-authorization-server', 'oauth-protected-resource',
             'openid-configuration', 'openid-federation', 'private-token-issuer-directory', 'ssf-configuration',
             'uma2-configuration', 'webauthn' => self::Identity,

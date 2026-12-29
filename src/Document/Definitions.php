@@ -283,6 +283,16 @@ final class Definitions
                 limit: $discoveryLimit,
                 privateKeyMessage: 'Issuer metadata must exclude private keys.',
             ),
+            Standard::GnapAsRs->value => new StandardDefinition(
+                'https://www.rfc-editor.org/rfc/rfc9767.html#section-3.1',
+                new DocumentMetadata('RFC 9767 §3.1', 'complete-scoped'),
+                GnapAsRs::data(...),
+                OriginRule::Https,
+                'GNAP discovery requires HTTPS.',
+                limit: $discoveryLimit,
+                privateKeyMessage: 'GNAP discovery must exclude private keys.',
+                binding: GnapAsRs::bind(...),
+            ),
             Standard::PrivateTokenIssuerDirectory->value => new StandardDefinition(
                 'https://www.rfc-editor.org/rfc/rfc9578.html#section-4',
                 new DocumentMetadata('RFC 9578 §4', 'complete-scoped'),

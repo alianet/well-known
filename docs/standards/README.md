@@ -34,6 +34,7 @@ See the [supported URI catalog](../../README.md#supported-well-known-uris) for m
 - [`did-configuration.json`](did-configuration.json.md)
 - [`did.json`](did.json.md)
 - [`genid`](genid.md)
+- [`gnap-as-rs`](gnap-as-rs.md)
 - [`hoba`](hoba.md)
 - [`idp-proxy`](idp-proxy.md)
 - [`jwks.json`](jwks.json.md)

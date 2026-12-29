@@ -54,7 +54,7 @@ The L0 column describes catalog metadata. Categories are assigned by this librar
 | <code>est</code> | permanent | security | L0 | <code>[RFC 7030]; [RFC 9148]</code> |
 | <code>funding-manifest-urls</code> | provisional | other | L0 | <code>[https://fundingjson.org/]</code> |
 | <code>genid</code> | permanent | other | L0 | <code>[RDF 1.1 Concepts and Abstract Syntax]</code> |
-| <code>gnap-as-rs</code> | permanent | other | L0 | <code>[RFC 9767, Section 3.1]</code> |
+| <code>gnap-as-rs</code> | permanent | identity | L0 | <code>[RFC 9767, Section 3.1]</code> |
 | <code>gpc.json</code> | provisional | other | L0 | <code>[Global Privacy Control (GPC)]</code> |
 | <code>gs1resolver</code> | permanent | other | L0 | <code>[GS1 Digital Link, Section 7.11]</code> |
 | <code>hoba</code> | permanent | identity | L0 | <code>[RFC 7486, Section 6]</code> |

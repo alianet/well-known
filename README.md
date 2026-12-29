@@ -134,6 +134,7 @@ OAuth and OpenID Connect discovery support static publication for root identifie
 | `/.well-known/did-configuration.json` | Domain linkage credentials for decentralized identifiers. | L2 | C0 | Static, Dynamic | Fields | [Guide](docs/standards/did-configuration.json.md) |
 | `/.well-known/did.json` | Domain-level did:web identity document. | L2 | C0 | Static, Dynamic | Fields | [Guide](docs/standards/did.json.md) |
 | `/.well-known/genid/{id}` | RDF Skolem IRI lookup for replaced blank nodes. | L3 | C0 | Dynamic, Redirect | Route options | [Guide](docs/standards/genid.md) |
+| `/.well-known/gnap-as-rs` | GNAP authorization server discovery for resource servers. | L2 | C0 | Static, Dynamic | Fields | [Guide](docs/standards/gnap-as-rs.md) |
 | `/.well-known/hoba/{operation}` | Origin-bound authentication with application-managed keys and challenges. | L3 | C0 | Dynamic, Redirect | Route options | [Guide](docs/standards/hoba.md) |
 | `/.well-known/idp-proxy/{protocol}` | Application JavaScript for WebRTC identity providers. | L3 | C0 | Dynamic, Redirect | Route options | [Guide](docs/standards/idp-proxy.md) |
 | `/.well-known/jwks.json` | Public JSON Web Key Set at a conventional path. | L2 | C0 | Static, Dynamic | Fields | [Guide](docs/standards/jwks.json.md) |

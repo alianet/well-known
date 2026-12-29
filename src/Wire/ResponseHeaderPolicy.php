@@ -96,6 +96,7 @@ final readonly class ResponseHeaderPolicy
             Standard::JwtVcIssuer->value => new self(
                 new HeaderRule(self::TYPE, HeaderRequirement::Required, 'draft-ietf-oauth-sd-jwt-vc-28 §4.2', ['application/json']),
             ),
+            Standard::GnapAsRs->value => new self($json),
             Standard::PrivateTokenIssuerDirectory->value => new self(
                 new HeaderRule(self::TYPE, HeaderRequirement::Required, 'RFC 9578 §4', ['application/private-token-issuer-directory']),
             ),

@@ -17,6 +17,7 @@ enum Standard: string implements EndpointDefinition, DocumentProvider, Validator
     case AppleAssociation = 'apple-app-site-association';
 
     case JwtVcIssuer = 'jwt-vc-issuer';
+    case GnapAsRs = 'gnap-as-rs';
     case PrivateTokenIssuerDirectory = 'private-token-issuer-directory';
     case SsfConfiguration = 'ssf-configuration';
     case Uma2Configuration = 'uma2-configuration';

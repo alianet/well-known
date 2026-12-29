@@ -39,6 +39,7 @@ $groups = [
         'idp-proxy' => 'Application JavaScript for WebRTC identity providers.',
         'hoba' => 'Origin-bound authentication with application-managed keys and challenges.',
         'jwt-vc-issuer' => 'SD-JWT VC issuer metadata and public key discovery.',
+        'gnap-as-rs' => 'GNAP authorization server discovery for resource servers.',
         'private-token-issuer-directory' => 'Privacy Pass issuer request URL and public token keys.',
         'ssf-configuration' => 'Shared Signals Framework transmitter metadata.',
         'uma2-configuration' => 'UMA 2.0 authorization server metadata.',
