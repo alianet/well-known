@@ -9,12 +9,14 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
-- Offline Wire v1 parsing: bounded, lossless JSON trees, 25 JSON document
+- Add opt-in [SD-JWT VC issuer metadata](docs/standards/jwt-vc-issuer.md) with inline or referenced public keys.
+
+- Offline Wire v1 parsing: bounded, lossless JSON trees, 26 JSON document
   profiles, 11 text profiles and explicit opaque-file retention. Preserve
   unknown fields and number lexemes without fetching linked resources.
 - Separate parse outcomes, source diagnostics and exact local identity
   comparison. Parsing establishes neither trust nor protocol authorization.
-- Response header requirements for successful document GETs across all 39
+- Response header requirements for successful document GETs across all 40
   document standards, with explicit single-value/list and case comparison.
 - Structurally assessed JWKS candidates and independent GPC support/date
   assessments alongside the original JSON tree; explicit safe diagnostic export.

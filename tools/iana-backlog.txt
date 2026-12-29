@@ -18,7 +18,6 @@ host-meta
 host-meta.json
 hosting-provider
 jmap
-jwt-vc-issuer
 keybase.txt
 knx
 nfv-oauth-server-configuration

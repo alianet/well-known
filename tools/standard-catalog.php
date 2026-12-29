@@ -38,6 +38,7 @@ $groups = [
         'ni' => 'Retrieval of public objects by digest.',
         'idp-proxy' => 'Application JavaScript for WebRTC identity providers.',
         'hoba' => 'Origin-bound authentication with application-managed keys and challenges.',
+        'jwt-vc-issuer' => 'SD-JWT VC issuer metadata and public key discovery.',
         'oauth-authorization-server' => 'OAuth authorization server metadata.',
         'oauth-protected-resource' => 'OAuth protected resource metadata.',
         'openid-configuration' => 'OpenID Connect provider discovery.',

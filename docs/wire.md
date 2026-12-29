@@ -183,7 +183,7 @@ select their mode explicitly. Existing policy requirements and values are retain
 
 ### Coverage
 
-The policy covers all 39 document standards. It excludes service routes,
+The policy covers all 40 document standards. It excludes service routes,
 HEAD, OPTIONS, redirect hops and error responses. The same rules apply in
 strict, development and testing profiles. Publisher defaults such as
 `no-store` do not establish a requirement for readers.
@@ -195,6 +195,7 @@ strict, development and testing profiles. Publisher defaults such as
 | Recommended text/plain | mta-sts.txt, atproto-did | [RFC 8461 §3.2](https://www.rfc-editor.org/rfc/rfc8461.html#section-3.2) recommends checking the type. The [AT Protocol handle method](https://atproto.com/specs/handle#https-well-known-method) permits tolerant readers. |
 | Required application/json | assetlinks.json, gpc.json, webauthn, terraform.json, http-opportunistic | [Digital Asset Links](https://developers.google.com/digital-asset-links/v1/create-statement), [GPC §4.1](https://www.w3.org/TR/2026/WD-gpc-20260924/#gpc-support-representation), [WebAuthn 3](https://www.w3.org/TR/2026/REC-webauthn-3-20260825/#sctn-validating-related-origins), [Terraform discovery](https://developer.hashicorp.com/terraform/internals/remote-service-discovery), [RFC 8164 §2.3](https://www.rfc-editor.org/rfc/rfc8164.html#section-2.3). |
 | Required application/json | open-resource-discovery | [ORD 1.18.0](https://github.com/open-resource-discovery/specification/blob/v1.18.0/docs/spec-v1/index.md#ord-configuration-endpoint) requires the UTF-8 charset parameter. Cache recommendations depend on deployment context. |
+| Required application/json | jwt-vc-issuer | [SD-JWT VC draft 28 §4.2](https://datatracker.ietf.org/doc/html/draft-ietf-oauth-sd-jwt-vc-28#section-4.2). |
 | Required application/json | OAuth authorization server, protected resource, OpenID configuration | [RFC 8414 §3.2](https://www.rfc-editor.org/rfc/rfc8414.html#section-3.2), [RFC 9728 §3.2](https://www.rfc-editor.org/rfc/rfc9728.html#section-3.2). [OIDC Discovery §4](https://openid.net/specs/openid-connect-discovery-1_0.html#ProviderConfig) recommends browser access using CORS or equivalent means. Missing CORS is advisory. |
 | Required application/json | matrix/client | [Matrix 1.19 discovery and CORS](https://spec.matrix.org/v1.19/client-server-api/#server-discovery) recommends origin, methods and headers. The policy covers GET only. |
 | Recommended application/json | matrix/server | [Matrix 1.19 server discovery](https://spec.matrix.org/v1.19/server-server-api/#getwell-knownmatrixserver) allows JSON parsing regardless of type. |
@@ -236,6 +237,7 @@ foreach ($result->value()?->children() ?? [] as $statement) {
 
 | Standard | Structural checks in profile v1 |
 | --- | --- |
+| JwtVcIssuer | Exact issuer comparison and one public JWK Set or JWK Set URL. See [SD-JWT VC metadata](standards/jwt-vc-issuer.md). |
 | OpenId, OAuthServer | Issuer, grant-dependent endpoints, response types, individual RFC 6749 §3.3 scope tokens, authentication algorithms, PAR, mTLS aliases, logout and CIBA. OpenID also requires JWKS URI, subject types and RS256 support. |
 | OAuthResource | Resource identifier (query permitted), authorization servers, localized names and links, individual RFC 6749 §3.3 scope tokens, token and algorithm metadata. |
 | Jwks | Public RSA, EC including secp256k1, OKP and AKP (ML-DSA-44/65/87), key operations, certificate fields and lifecycle metadata. Unsupported/incomplete public keys are skipped with warnings in the assessed view; raw nodes remain. |

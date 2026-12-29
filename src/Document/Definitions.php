@@ -272,6 +272,17 @@ final class Definitions
                 'The strict Apple publication policy requires HTTPS on port 443 at a qualified DNS name.',
                 limit: new SizeLimit(131072, 'The association file exceeds 128 KiB.'),
             ),
+            Standard::JwtVcIssuer->value => new StandardDefinition(
+                'https://datatracker.ietf.org/doc/html/draft-ietf-oauth-sd-jwt-vc-28#section-4',
+                new DocumentMetadata('draft-ietf-oauth-sd-jwt-vc-28 §§3–4', 'extended'),
+                JwtVcIssuer::data(...),
+                OriginRule::Https,
+                'SD-JWT VC requires HTTPS at the issuer origin.',
+                pathStrategy: PathStrategy::WellKnownBeforeIdentifierPath,
+                cacheControl: 'public, max-age=300',
+                limit: $discoveryLimit,
+                privateKeyMessage: 'Issuer metadata must exclude private keys.',
+            ),
             Standard::OAuthServer->value => new StandardDefinition(
                 'https://www.rfc-editor.org/rfc/rfc8414.html',
                 new DocumentMetadata('RFC 8414 §§2–3 and applicable registered metadata', 'extended'),

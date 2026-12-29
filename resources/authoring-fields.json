@@ -553,6 +553,18 @@
     "additionalProperties": false,
     "required": ["names"]
   },
+  "jwt-vc-issuer": {
+    "type": "object",
+    "properties": {
+      "issuer": {"type": "string", "minLength": 1},
+      "jwks_uri": {"type": "string", "minLength": 1},
+      "jwks": {"type": "object"}
+    },
+    "additionalProperties": false,
+    "required": ["issuer"],
+    "oneOf": [{"required": ["jwks"]}, {"required": ["jwks_uri"]}],
+    "examples": [{"issuer": "https://example.com", "jwks_uri": "https://example.com/keys"}]
+  },
   "oauth-authorization-server": {
     "type": "object",
     "properties": {

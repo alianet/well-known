@@ -14,6 +14,7 @@ final readonly class JsonDocumentParser implements WireParser
 {
     private const array REFERENCES = [
         Standard::OpenId->value => 'OpenID Connect Discovery 1.0 §3 / CIBA Core §4',
+        Standard::JwtVcIssuer->value => 'draft-ietf-oauth-sd-jwt-vc-28 §4',
         Standard::OAuthServer->value => 'RFC 8414 §2',
         Standard::OAuthResource->value => 'RFC 9728 §2',
         Standard::Jwks->value => 'RFC 7517 §§4–5 / RFC 7518 §6',

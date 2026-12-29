@@ -90,6 +90,9 @@ final readonly class ResponseHeaderPolicy
             Standard::Gpc->value => new self(
                 new HeaderRule(self::TYPE, HeaderRequirement::Required, 'GPC WD 2026-09-24 §4.1', ['application/json']),
             ),
+            Standard::JwtVcIssuer->value => new self(
+                new HeaderRule(self::TYPE, HeaderRequirement::Required, 'draft-ietf-oauth-sd-jwt-vc-28 §4.2', ['application/json']),
+            ),
             Standard::OAuthServer->value => new self(
                 new HeaderRule(self::TYPE, HeaderRequirement::Required, 'RFC 8414 §3.2', ['application/json']),
             ),

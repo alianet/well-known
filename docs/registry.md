@@ -65,7 +65,7 @@ The L0 column describes catalog metadata. Categories are assigned by this librar
 | <code>ic-domains</code> | provisional | discovery | L0 | <code>[https://docs.internetcomputer.org/building-apps/frontends/custom-domains/using-custom-domains#step-2-create-a-file-named-ic-domains-in-your-canister-under-the-well-known-directory-containing-the-custom-domain]</code> |
 | <code>idp-proxy</code> | permanent | identity | L0 | <code>[RFC 8827]</code> |
 | <code>jmap</code> | permanent | mail | L0 | <code>[RFC 8620, Section 2.2]</code> |
-| <code>jwt-vc-issuer</code> | permanent | other | L0 | <code>[RFC-ietf-oauth-sd-jwt-vc-28, Section 4]</code> |
+| <code>jwt-vc-issuer</code> | permanent | identity | L0 | <code>[RFC-ietf-oauth-sd-jwt-vc-28, Section 4]</code> |
 | <code>keybase.txt</code> | permanent | other | L0 | <code>[https://keybase.io/__/keybase_well_known]</code> |
 | <code>knx</code> | provisional | other | L0 | <code>[https://knxcloud.org/index.php/s/jdZXpCC3EolQgH2/download]</code> |
 | <code>looking-glass</code> | permanent | other | L0 | <code>[RFC 8522, Section 2]</code> |

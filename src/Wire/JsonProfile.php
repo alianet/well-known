@@ -41,7 +41,7 @@ final class JsonProfile
             $this->legacy($standard, $root, $bytes);
         } else {
             match ($standard) {
-                Standard::OpenId, Standard::OAuthServer, Standard::OAuthResource, Standard::Jwks, Standard::DidWeb
+                Standard::OpenId, Standard::JwtVcIssuer, Standard::OAuthServer, Standard::OAuthResource, Standard::Jwks, Standard::DidWeb
                     => $this->identity($standard, $root, $mime),
                 default => $this->apply($standard, $root),
             };

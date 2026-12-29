@@ -36,6 +36,7 @@ See the [supported URI catalog](../../README.md#supported-well-known-uris) for m
 - [`hoba`](hoba.md)
 - [`idp-proxy`](idp-proxy.md)
 - [`jwks.json`](jwks.json.md)
+- [`jwt-vc-issuer`](jwt-vc-issuer.md)
 - [`ni`](ni.md)
 - [`nostr.json`](nostr.json.md)
 - [`oauth-authorization-server`](oauth-authorization-server.md)

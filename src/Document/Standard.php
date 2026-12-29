@@ -16,6 +16,7 @@ enum Standard: string implements EndpointDefinition, DocumentProvider, Validator
     case MtaSts = 'mta-sts.txt';
     case AppleAssociation = 'apple-app-site-association';
 
+    case JwtVcIssuer = 'jwt-vc-issuer';
     case OAuthServer = 'oauth-authorization-server';
     case OAuthResource = 'oauth-protected-resource';
     case OpenId = 'openid-configuration';

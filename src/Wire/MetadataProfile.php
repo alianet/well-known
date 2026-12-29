@@ -39,6 +39,10 @@ final readonly class MetadataProfile
 
     public function check(Standard $standard, JsonValue $root): void
     {
+        if ($standard === Standard::JwtVcIssuer) {
+            $this->jwtVcIssuer($root);
+            return;
+        }
         $this->rules->text($root, 'signed_metadata', static fn(string $s): bool
             => preg_match('/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\z/', $s) === 1, true);
         if ($standard === Standard::OAuthResource) {
@@ -216,6 +220,27 @@ final readonly class MetadataProfile
             }
 
             $this->rules->invalid($item);
+        }
+    }
+
+    private function jwtVcIssuer(JsonValue $root): void
+    {
+        $this->rules->text($root, 'issuer', fn(string $url): bool => $this->issuer($url)
+            && preg_match('~/(?:\.{1,2})(?:/|$)~D', $url) === 0);
+        if ($root->member('jwks') === null) {
+            $this->rules->text($root, 'jwks_uri', $this->endpoint(...));
+            return;
+        }
+        if ($root->member('jwks_uri') !== null) {
+            $this->rules->invalid($root);
+        }
+        $set = $this->rules->field($root, 'jwks', JsonKind::Object);
+        if ($set === null) {
+            return;
+        }
+        $keys = new JwkProfile($this->rules);
+        foreach ($this->rules->objects($set, 'keys') as $key) {
+            $keys->key($key);
         }
     }
 

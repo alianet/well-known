@@ -43,6 +43,11 @@ final class AuthoringSchema
         /** @var array<string, array<string, mixed>> $documents */
         $documents = json_decode($json, true, flags: \JSON_THROW_ON_ERROR);
 
+        /** @var array<string, mixed> $properties */
+        $properties = $documents[Standard::JwtVcIssuer->value]['properties'];
+        $properties['jwks'] = $documents[Standard::Jwks->value];
+        $documents[Standard::JwtVcIssuer->value]['properties'] = $properties;
+
         return new self($documents);
     }
 
