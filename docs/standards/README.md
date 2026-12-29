@@ -44,6 +44,7 @@ See the [supported URI catalog](../../README.md#supported-well-known-uris) for m
 - [`oauth-protected-resource`](oauth-protected-resource.md)
 - [`openid-configuration`](openid-configuration.md)
 - [`openid-federation`](openid-federation.md)
+- [`private-token-issuer-directory`](private-token-issuer-directory.md)
 - [`ssf-configuration`](ssf-configuration.md)
 - [`uma2-configuration`](uma2-configuration.md)
 - [`webauthn`](webauthn.md)

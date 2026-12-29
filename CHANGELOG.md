@@ -9,6 +9,8 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Support opt-in RFC 9578 publication of the [Privacy Pass issuer directory](docs/standards/private-token-issuer-directory.md).
+
 - Support byte-preserving OpenID Federation Entity Configuration publication with dynamic tenant paths, structural checks for hints, metadata and trust mark entries, and dynamic expiry.
 
 - Add opt-in [DID Configuration](docs/standards/did-configuration.json.md) for domain linkage credentials with extensible context URI and type lists.

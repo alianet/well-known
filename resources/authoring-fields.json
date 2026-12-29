@@ -593,6 +593,28 @@
     "oneOf": [{"required": ["jwks"]}, {"required": ["jwks_uri"]}],
     "examples": [{"issuer": "https://example.com", "jwks_uri": "https://example.com/keys"}]
   },
+  "private-token-issuer-directory": {
+    "type": "object",
+    "properties": {
+      "issuer-request-uri": {"type": "string", "minLength": 1},
+      "token-keys": {
+        "type": "array", "minItems": 1,
+        "items": {
+          "type": "object",
+          "properties": {
+            "token-type": {"type": "integer", "minimum": 0, "maximum": 65535, "not": {"enum": [0, 682, 4402, 11926, 15571, 17523, 23139, 27954, 32575, 36103, 37227, 42660, 48811, 50163, 55874, 59716, 61527]}},
+            "token-key": {"type": "string", "pattern": "^[A-Za-z0-9_-]+={0,2}$", "maxLength": 512},
+            "not-before": {"type": "integer", "minimum": 0}
+          },
+          "required": ["token-type", "token-key"],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": ["issuer-request-uri", "token-keys"],
+    "additionalProperties": false,
+    "examples": [{"issuer-request-uri": "/request", "token-keys": [{"token-type": 1, "token-key": "A6qHyiK-iwU3jrHHHvMgrXRuHTtii6ebmFn3QeCCVCo4VQLyXb9VKWw6VF44cnYKtw=="}]}]
+  },
   "ssf-configuration": {
     "type": "object",
     "properties": {

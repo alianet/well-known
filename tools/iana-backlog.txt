@@ -25,7 +25,6 @@ openbindings
 openorg
 oslc
 posh
-private-token-issuer-directory
 pvd
 reload-config
 resourcesync

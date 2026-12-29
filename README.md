@@ -144,6 +144,7 @@ OAuth and OpenID Connect discovery support static publication for root identifie
 | `/.well-known/oauth-protected-resource` | OAuth protected resource metadata. | L2 | C0 | Static, Dynamic | Fields | [Guide](docs/standards/oauth-protected-resource.md) |
 | `/.well-known/openid-configuration` | OpenID Connect provider discovery. | L2 | C0 | Static, Dynamic | Fields | [Guide](docs/standards/openid-configuration.md) |
 | `/.well-known/openid-federation` | Supplied OpenID Federation Entity Configuration JWT. | L1 | C0 | Static, Dynamic | Fields | [Guide](docs/standards/openid-federation.md) |
+| `/.well-known/private-token-issuer-directory` | Privacy Pass issuer request URL and public token keys. | L2 | C0 | Static, Dynamic | Fields | [Guide](docs/standards/private-token-issuer-directory.md) |
 | `/.well-known/ssf-configuration` | Shared Signals Framework transmitter metadata. | L2 | C0 | Static, Dynamic | Fields | [Guide](docs/standards/ssf-configuration.md) |
 | `/.well-known/uma2-configuration` | UMA 2.0 authorization server metadata. | L2 | C0 | Static, Dynamic | Fields | [Guide](docs/standards/uma2-configuration.md) |
 | `/.well-known/webauthn` | Related origins for a WebAuthn relying party ID. | L2 | C0 | Static, Dynamic | Fields | [Guide](docs/standards/webauthn.md) |

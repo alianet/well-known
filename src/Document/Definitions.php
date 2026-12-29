@@ -283,6 +283,17 @@ final class Definitions
                 limit: $discoveryLimit,
                 privateKeyMessage: 'Issuer metadata must exclude private keys.',
             ),
+            Standard::PrivateTokenIssuerDirectory->value => new StandardDefinition(
+                'https://www.rfc-editor.org/rfc/rfc9578.html#section-4',
+                new DocumentMetadata('RFC 9578 §4', 'complete-scoped'),
+                PrivateTokenIssuerDirectory::data(...),
+                OriginRule::Https,
+                'Strict Privacy Pass directory publication requires HTTPS.',
+                mediaType: 'application/private-token-issuer-directory',
+                cacheControl: 'public, max-age=300',
+                limit: $discoveryLimit,
+                privateKeyMessage: 'The issuer directory must exclude private keys.',
+            ),
             Standard::SsfConfiguration->value => new StandardDefinition(
                 'https://openid.net/specs/openid-sharedsignals-framework-1_0.html#section-7',
                 new DocumentMetadata('OpenID Shared Signals Framework 1.0 §7', 'extended'),

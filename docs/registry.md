@@ -92,7 +92,7 @@ The L0 column describes catalog metadata. Categories are assigned by this librar
 | <code>pki-validation</code> | permanent | security | L0 | <code>[Section 3.2.2.4.6 of version 1.3.8 of the CA/Browser Forum’s Baseline Requirements Certificate Policy for the Issuance and Management of Publicly-Trusted Certificates (“Baseline Requirements”)]</code> |
 | <code>posh</code> | permanent | other | L0 | <code>[RFC 7711]</code> |
 | <code>privacy-sandbox-attestations.json</code> | deprecated | security | L0 | <code>[https://github.com/privacysandbox/attestation]</code> |
-| <code>private-token-issuer-directory</code> | permanent | other | L0 | <code>[RFC 9578]</code> |
+| <code>private-token-issuer-directory</code> | permanent | identity | L0 | <code>[RFC 9578]</code> |
 | <code>probing.txt</code> | permanent | other | L0 | <code>[RFC 9511]</code> |
 | <code>pvd</code> | permanent | other | L0 | <code>[RFC 8801]</code> |
 | <code>rd</code> | permanent | discovery | L0 | <code>[RFC 9176]</code> |
