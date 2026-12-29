@@ -408,6 +408,16 @@ final class Definitions
                 'The strict NodeInfo publication policy requires HTTPS at the discovery origin.',
                 limit: $discoveryLimit,
             ),
+            Standard::DidConfiguration->value => new StandardDefinition(
+                'https://identity.foundation/well-known-did-configuration/resources/did-configuration/',
+                new DocumentMetadata('DIF Well Known DID Configuration 1.0.0', 'extended'),
+                DidConfiguration::data(...),
+                OriginRule::Https,
+                'DIF DID Configuration requires HTTPS.',
+                binding: DidConfiguration::bind(...),
+                limit: $discoveryLimit,
+                privateKeyMessage: 'Private keys cannot be published.',
+            ),
             Standard::DidWeb->value => new StandardDefinition(
                 'https://w3c-ccg.github.io/did-method-web/',
                 new DocumentMetadata(

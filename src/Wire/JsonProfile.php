@@ -37,6 +37,8 @@ final class JsonProfile
         $list = \in_array($standard, [Standard::AssetLinks, Standard::TrafficAdvice, Standard::TdmRep, Standard::HttpOpportunistic], true);
         if ($root->kind !== ($list ? JsonKind::Array : JsonKind::Object)) {
             $this->invalid($root, ParseCode::InvalidShape);
+        } elseif ($standard === Standard::DidConfiguration) {
+            $this->domainLinkage($standard, $root, $bytes);
         } elseif (\in_array($standard, [Standard::Mud, Standard::Tpcd, Standard::RelatedWebsiteSet, Standard::PrivacySandboxAttestations], true)) {
             $this->legacy($standard, $root, $bytes);
         } else {
@@ -176,6 +178,17 @@ final class JsonProfile
     public function warning(#[SensitiveParameter] JsonValue $node, ParseCode $code, string $message): void
     {
         $this->issues[] = new Diagnostic($code, $node->line, $message, $this->reference, Severity::Warning);
+    }
+
+    private function domainLinkage(Standard $standard, #[SensitiveParameter] JsonValue $root, #[SensitiveParameter] string $bytes): void
+    {
+        $data = json_decode($bytes, true);
+        if (\is_array($data) && $root->member('linked_dids')?->kind === JsonKind::Array
+            && $standard->validate($standard->provide($data), profile: $this->profile)->isValid()) {
+            return;
+        }
+
+        $this->invalid($root);
     }
 
     /** @return ParseResult<JsonValue|null> */

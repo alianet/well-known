@@ -46,6 +46,7 @@ $groups = [
         'openid-configuration' => 'OpenID Connect provider discovery.',
         'jwks.json' => 'Public JSON Web Key Set at a conventional path.',
         'webauthn' => 'Related origins for a WebAuthn relying party ID.',
+        'did-configuration.json' => 'Domain linkage credentials for decentralized identifiers.',
         'did.json' => 'Domain-level did:web identity document.',
         'nostr.json' => 'Nostr names, public keys and relay hints with browser CORS.',
         'atproto-did' => 'AT Protocol handle to DID mapping.',

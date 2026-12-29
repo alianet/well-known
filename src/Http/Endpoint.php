@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Alianet\WellKnown\Http;
 
+use Alianet\WellKnown\Document\DidConfiguration;
 use Alianet\WellKnown\Document\Document;
 use Alianet\WellKnown\Document\Fields;
 use Alianet\WellKnown\Document\InvalidDocument;
@@ -48,9 +49,11 @@ final readonly class Endpoint
             ResponsePolicy::forRoute($route, $document),
             $path,
             $origin,
-            expiresAt: self::hasExpiry($standard) && $rendered !== null
-                ? (new Fields($document->fields, $standard->reference()))->date('expires')
-                : null,
+            expiresAt: match (true) {
+                $standard === Standard::DidConfiguration => DidConfiguration::expiresAt(new Fields($document->fields, $standard->reference())),
+                self::hasExpiry($standard) && $rendered !== null => (new Fields($document->fields, $standard->reference()))->date('expires'),
+                default => null,
+            },
         );
     }
 

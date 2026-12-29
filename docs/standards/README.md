@@ -31,6 +31,7 @@ See the [supported URI catalog](../../README.md#supported-well-known-uris) for m
 ## Authentication and identity
 
 - [`atproto-did`](atproto-did.md)
+- [`did-configuration.json`](did-configuration.json.md)
 - [`did.json`](did.json.md)
 - [`genid`](genid.md)
 - [`hoba`](hoba.md)

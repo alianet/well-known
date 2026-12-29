@@ -277,6 +277,19 @@
     "additionalProperties": false,
     "required": ["did"]
   },
+  "did-configuration.json": {
+    "type": "object",
+    "properties": {
+      "@context": {"enum": ["https://identity.foundation/.well-known/did-configuration/v1"]},
+      "linked_dids": {
+        "type": "array",
+        "minItems": 1,
+        "items": {"oneOf": [{"type": "string", "minLength": 1}, {"type": "object", "required": ["@context", "type", "issuer", "issuanceDate", "expirationDate", "credentialSubject", "proof"]}]}
+      }
+    },
+    "required": ["@context", "linked_dids"],
+    "additionalProperties": false
+  },
   "did.json": {
     "type": "object",
     "properties": {

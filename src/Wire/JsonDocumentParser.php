@@ -20,6 +20,7 @@ final readonly class JsonDocumentParser implements WireParser
         Standard::OAuthServer->value => 'RFC 8414 §2',
         Standard::OAuthResource->value => 'RFC 9728 §2',
         Standard::Jwks->value => 'RFC 7517 §§4–5 / RFC 7518 §6',
+        Standard::DidConfiguration->value => 'DIF DID Configuration 1.0.0 §§3–4',
         Standard::DidWeb->value => 'DID Core 1.0 §§5–6',
         Standard::AssetLinks->value => 'Digital Asset Links v1, Statement List Syntax',
         Standard::AppleAssociation->value => 'Apple Associated Domains, details / QA1916',

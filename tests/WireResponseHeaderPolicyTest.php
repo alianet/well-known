@@ -164,7 +164,7 @@ final class WireResponseHeaderPolicyTest extends TestCase
 
     public function testComparisonContractForEveryRule(): void
     {
-        self::assertCount(42, Standard::cases());
+        self::assertCount(43, Standard::cases());
         foreach (Standard::cases() as $standard) {
             foreach (ResponseHeaderPolicy::forStandard($standard)->rules as $rule) {
                 $expected = match (true) {

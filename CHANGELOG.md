@@ -9,6 +9,8 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Add opt-in [DID Configuration](docs/standards/did-configuration.json.md) for domain linkage credentials with extensible context URI and type lists.
+
 - Add opt-in [SSF 1.0 transmitter metadata](docs/standards/ssf-configuration.md) with final and Implementer's Draft version labels.
 - Add opt-in [UMA 2.0 discovery](docs/standards/uma2-configuration.md) with issuer-relative routing.
 

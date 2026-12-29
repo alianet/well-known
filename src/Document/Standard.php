@@ -28,6 +28,7 @@ enum Standard: string implements EndpointDefinition, DocumentProvider, Validator
     case ApiCatalog = 'api-catalog';
     case Funding = 'funding-manifest-urls';
     case NodeInfo = 'nodeinfo';
+    case DidConfiguration = 'did-configuration.json';
     case DidWeb = 'did.json';
     case Nostr = 'nostr.json';
     case Atproto = 'atproto-did';

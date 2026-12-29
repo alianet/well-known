@@ -104,6 +104,8 @@ references for the scope of these mechanisms.
 
 ## Response headers for document GETs
 
+The [DID Configuration](standards/did-configuration.json.md) JSON profile checks credential structure and current validity. Bind the document to the publication origin separately. Signature verification remains external.
+
 Use `Wire\ResponseHeaderPolicy` for the final successful GET of a
 `Document\Standard`. A reader can enumerate `$policy->rules` or look up a
 field, parameter or directive by name. Lookup is ASCII case-insensitive.

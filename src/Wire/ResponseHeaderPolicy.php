@@ -142,6 +142,7 @@ final readonly class ResponseHeaderPolicy
             Standard::Jwks->value => new self(
                 new HeaderRule(self::TYPE, HeaderRequirement::Recommended, 'RFC 9110 §8.3 / RFC 7517 §8.5', ['application/jwk-set+json', 'application/json']),
             ),
+            Standard::DidConfiguration->value => new self($json),
             Standard::DidWeb->value => new self(
                 new HeaderRule(self::TYPE, HeaderRequirement::Recommended, 'RFC 9110 §8.3 / DID Core 1.0 §6', ['application/json', 'application/did+json', 'application/did+ld+json']),
                 new HeaderRule(self::ORIGIN, HeaderRequirement::Recommended, 'did:web, CORS Policy Considerations', ['*'], comparison: HeaderValueComparison::SingleExact),
