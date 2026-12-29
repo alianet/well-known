@@ -75,7 +75,7 @@ The L0 column describes catalog metadata. Categories are assigned by this librar
 | <code>microsoft-identity-association.json</code> |  | identity | L0 | <code>https://learn.microsoft.com/en-us/entra/identity-platform/howto-configure-publisher-domain</code> |
 | <code>mta-sts.txt</code> | permanent | mail | L0 | <code>[RFC 8461]</code> |
 | <code>mud</code> | obsoleted | security | L0 |  |
-| <code>nfv-oauth-server-configuration</code> | permanent | other | L0 | <code>[ETSI GS NFV-SEC 022 V2.7.1]</code> |
+| <code>nfv-oauth-server-configuration</code> | permanent | identity | L0 | <code>[ETSI GS NFV-SEC 022 V2.7.1]</code> |
 | <code>ni</code> | permanent | other | L0 | <code>[RFC 6920]</code> |
 | <code>nodeinfo</code> | provisional | discovery | L0 | <code>[https://nodeinfo.diaspora.software/]</code> |
 | <code>nostr.json</code> | provisional | other | L0 | <code>[https://github.com/nostr-protocol/nips/blob/master/05.md]</code> |

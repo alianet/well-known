@@ -35,10 +35,12 @@ final class WireResponseHeaderPolicyTest extends TestCase
     public function testEveryDocumentHasAnExplicitContentTypePolicy(): void
     {
         $required = [
-            Standard::OpenIdFederation, Standard::Security, Standard::Probing, Standard::ReputeTemplate, Standard::TorRelayRsa, Standard::TorRelayEd25519,
-            Standard::AssetLinks, Standard::Gpc, Standard::JwtVcIssuer, Standard::PrivateTokenIssuerDirectory, Standard::SsfConfiguration, Standard::Uma2Configuration, Standard::OAuthServer, Standard::OAuthResource, Standard::OpenId,
-            Standard::WebAuthn, Standard::MatrixClient, Standard::HttpOpportunistic, Standard::Terraform,
-            Standard::OpenResourceDiscovery, Standard::ApiCatalog, Standard::TrafficAdvice,
+            Standard::OpenIdFederation, Standard::Security, Standard::Probing, Standard::ReputeTemplate,
+            Standard::TorRelayRsa, Standard::TorRelayEd25519, Standard::AssetLinks, Standard::Gpc,
+            Standard::JwtVcIssuer, Standard::PrivateTokenIssuerDirectory, Standard::SsfConfiguration,
+            Standard::Uma2Configuration, Standard::NfvOAuthServer, Standard::OAuthServer, Standard::OAuthResource,
+            Standard::OpenId, Standard::WebAuthn, Standard::MatrixClient, Standard::HttpOpportunistic,
+            Standard::Terraform, Standard::OpenResourceDiscovery, Standard::ApiCatalog, Standard::TrafficAdvice,
         ];
         $opaque = [Standard::AppleMerchant, Standard::AppleMerchantTxt, Standard::DntPolicy];
 
@@ -79,7 +81,10 @@ final class WireResponseHeaderPolicyTest extends TestCase
         self::assertSame(HeaderRequirement::Recommended, $mta->rule('Content-Type')?->requirement);
         self::assertSame(['utf-8', 'us-ascii'], $mta->rule('Content-Type', 'charset')?->values);
         foreach ([Standard::MtaSts, Standard::Microsoft, Standard::Probing] as $standard) {
-            self::assertSame(HeaderRequirement::Optional, ResponseHeaderPolicy::forStandard($standard)->rule('Content-Type', 'charset')?->requirement);
+            self::assertSame(
+                HeaderRequirement::Optional,
+                ResponseHeaderPolicy::forStandard($standard)->rule('Content-Type', 'charset')?->requirement
+            );
         }
 
         $catalog = ResponseHeaderPolicy::forStandard(Standard::ApiCatalog);
@@ -110,8 +115,13 @@ final class WireResponseHeaderPolicyTest extends TestCase
         }
         $matrix = ResponseHeaderPolicy::forStandard(Standard::MatrixClient);
         self::assertSame(['GET'], $matrix->rule('Access-Control-Allow-Methods')?->values);
-        self::assertSame(['X-Requested-With', 'Content-Type', 'Authorization'], $matrix->rule('Access-Control-Allow-Headers')?->values);
-        self::assertNull(ResponseHeaderPolicy::forStandard(Standard::MatrixServer)->rule('Access-Control-Allow-Origin'));
+        self::assertSame(
+            ['X-Requested-With', 'Content-Type', 'Authorization'],
+            $matrix->rule('Access-Control-Allow-Headers')?->values
+        );
+        self::assertNull(
+            ResponseHeaderPolicy::forStandard(Standard::MatrixServer)->rule('Access-Control-Allow-Origin')
+        );
     }
 
     public function testAdditionalCacheRecommendations(): void
@@ -122,7 +132,10 @@ final class WireResponseHeaderPolicyTest extends TestCase
         self::assertSame(HeaderRequirement::Recommended, $policy->rule('etag')?->requirement);
         self::assertSame(HeaderRequirement::Optional, $policy->rule('Last-Modified')?->requirement);
         self::assertNull($policy->rule('Retry-After'));
-        self::assertSame(HeaderRequirement::Recommended, ResponseHeaderPolicy::forStandard(Standard::ReputeTemplate)->rule('Expires')?->requirement);
+        self::assertSame(
+            HeaderRequirement::Recommended,
+            ResponseHeaderPolicy::forStandard(Standard::ReputeTemplate)->rule('Expires')?->requirement
+        );
     }
 
     public function testOfflineParsingKeepsItsOwnMissingTypeAndToleranceRules(): void
@@ -131,14 +144,29 @@ final class WireResponseHeaderPolicyTest extends TestCase
             $parser = new JsonDocumentParser(Standard::AssetLinks, $profile);
             $input = '[{"include":"https://example.org/list"}]';
             self::assertSame(ParseOutcome::Parsed, $parser->parse($input, self::context(null))->outcome);
-            self::assertSame(ParseOutcome::Parsed, $parser->parse($input, self::context('Application/JSON'))->outcome);
-            self::assertSame(ParseOutcome::Unsupported, $parser->parse($input, self::context('text/html'))->outcome);
+            self::assertSame(
+                ParseOutcome::Parsed,
+                $parser->parse($input, self::context('Application/JSON'))->outcome
+            );
+            self::assertSame(
+                ParseOutcome::Unsupported,
+                $parser->parse($input, self::context('text/html'))->outcome
+            );
             $matrix = new JsonDocumentParser(Standard::MatrixServer, $profile);
-            self::assertSame(ParseOutcome::Parsed, $matrix->parse('{"m.server":"example.org"}', self::context('text/plain'))->outcome);
+            self::assertSame(
+                ParseOutcome::Parsed,
+                $matrix->parse('{"m.server":"example.org"}', self::context('text/plain'))->outcome
+            );
             $at = new TextParser(Standard::Atproto, $profile);
-            self::assertSame(ParseOutcome::Parsed, $at->parse('did:web:example.org', self::context('application/octet-stream'))->outcome);
+            self::assertSame(
+                ParseOutcome::Parsed,
+                $at->parse('did:web:example.org', self::context('application/octet-stream'))->outcome
+            );
             $text = new TextParser(Standard::ReputeTemplate, $profile);
-            self::assertSame(ParseOutcome::Unsupported, $text->parse('invalid', self::context('text/html'))->outcome);
+            self::assertSame(
+                ParseOutcome::Unsupported,
+                $text->parse('invalid', self::context('text/html'))->outcome
+            );
         }
     }
 
@@ -164,7 +192,7 @@ final class WireResponseHeaderPolicyTest extends TestCase
 
     public function testComparisonContractForEveryRule(): void
     {
-        self::assertCount(45, Standard::cases());
+        self::assertCount(46, Standard::cases());
         foreach (Standard::cases() as $standard) {
             foreach (ResponseHeaderPolicy::forStandard($standard)->rules as $rule) {
                 $expected = match (true) {

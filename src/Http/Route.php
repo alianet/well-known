@@ -20,6 +20,7 @@ enum Route: string
     case PrivateTokenIssuerDirectory = 'private-token-issuer-directory';
     case SsfConfiguration = 'ssf-configuration';
     case Uma2Configuration = 'uma2-configuration';
+    case NfvOAuthServer = 'nfv-oauth-server-configuration';
     case OAuthServer = 'oauth-authorization-server';
     case OAuthResource = 'oauth-protected-resource';
     case OpenId = 'openid-configuration';

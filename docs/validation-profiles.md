@@ -48,6 +48,7 @@ snapshot. Keep the public root and private state directory paired.
 | [`apple-developer-merchantid-domain-association.txt`](standards/apple-developer-merchantid-domain-association.txt.md) | HTTPS on port 443 with a qualified DNS name | [Apple TN3103](https://developer.apple.com/documentation/technotes/tn3103-apple-pay-on-the-web-troubleshooting-guide) |
 | [SD-JWT VC issuer](standards/jwt-vc-issuer.md) | HTTPS issuer and JWK Set URL | Draft 28 §§3–4. Development and testing accept HTTP with warnings. |
 | [SSF](standards/ssf-configuration.md) | HTTPS issuer and endpoints | Development and testing accept HTTP issuers with warnings. |
+| [NFV OAuth](standards/nfv-oauth-server-configuration.md) | HTTPS issuer and endpoints | Development and testing allow HTTP issuers with warnings. Service URLs still require HTTPS. |
 | [UMA 2.0](standards/uma2-configuration.md) | HTTPS issuer and claims endpoint | UMA Grant §2. Development and testing accept HTTP issuers with warnings. |
 | [OAuth authorization server](standards/oauth-authorization-server.md#publication-origins) | HTTPS on the configured issuer origin, with DNS names or IP literals on any valid port | RFC 8414 §§2–3. Development and testing accept HTTP with warnings. |
 | [OAuth protected resource](standards/oauth-protected-resource.md#publication-origins) | HTTPS on the resource origin, with DNS names or IP literals on any valid port | RFC 9728 §§1.2 and 3. Development and testing accept HTTP with warnings. |

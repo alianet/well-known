@@ -29,7 +29,7 @@ enum IdentityMatch
     private static function field(Standard $standard): ?string
     {
         return match ($standard) {
-            Standard::OpenId, Standard::JwtVcIssuer, Standard::SsfConfiguration, Standard::Uma2Configuration, Standard::OAuthServer => 'issuer',
+            Standard::OpenId, Standard::JwtVcIssuer, Standard::SsfConfiguration, Standard::Uma2Configuration, Standard::NfvOAuthServer, Standard::OAuthServer => 'issuer',
             Standard::OAuthResource => 'resource',
             Standard::DidWeb => 'id',
             default => null,

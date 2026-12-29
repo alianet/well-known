@@ -58,8 +58,8 @@ final class Definitions
                 OriginRule::Https,
                 'RFC 9116 requires HTTPS for security.txt discovery.',
                 mediaType: 'text/plain; charset=utf-8',
-                binding: self::canonical(...),
                 originReference: 'https://www.rfc-editor.org/rfc/rfc9116.html#section-3',
+                binding: self::canonical(...),
             ),
             Standard::AssetLinks->value => new StandardDefinition(
                 'https://developers.google.com/digital-asset-links/v1/statements',
@@ -314,6 +314,17 @@ final class Definitions
                 pathStrategy: PathStrategy::WellKnownAfterIdentifierPath,
                 cors: true,
                 limit: $discoveryLimit,
+            ),
+            Standard::NfvOAuthServer->value => new StandardDefinition(
+                'https://www.etsi.org/deliver/etsi_gs/NFV-SEC/001_099/022/02.07.01_60/gs_NFV-SEC022v020701p.pdf',
+                new DocumentMetadata('ETSI GS NFV-SEC 022 V2.7.1 §5.1.4', 'extended'),
+                NfvOAuthMetadata::data(...),
+                OriginRule::Https,
+                'NFV discovery requires HTTPS at the issuer origin.',
+                pathStrategy: PathStrategy::WellKnownBeforeIdentifierPath,
+                cors: true,
+                limit: $discoveryLimit,
+                privateKeyMessage: 'NFV metadata must contain only public information.',
             ),
             Standard::OAuthServer->value => new StandardDefinition(
                 'https://www.rfc-editor.org/rfc/rfc8414.html',

@@ -19,7 +19,6 @@ hosting-provider
 jmap
 keybase.txt
 knx
-nfv-oauth-server-configuration
 ojobpub.json
 openbindings
 openorg

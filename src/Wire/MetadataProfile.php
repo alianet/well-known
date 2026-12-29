@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Alianet\WellKnown\Wire;
 
+use Alianet\WellKnown\Document\NfvOAuthMetadata;
 use Alianet\WellKnown\Document\OAuthMetadata;
 use Alianet\WellKnown\Document\SsfConfiguration;
 use Alianet\WellKnown\Document\Standard;
@@ -52,21 +53,16 @@ final readonly class MetadataProfile
             return;
         }
 
-        $this->rules->text($root, 'issuer', $this->issuer(...));
-        foreach (self::FLAGS as $name) {
-            $this->rules->field($root, $name, JsonKind::Boolean, true);
-        }
-        foreach (self::ENDPOINTS as $name) {
-            $this->rules->text($root, $name, $this->endpoint(...), true);
-        }
-        foreach (['service_documentation', 'op_policy_uri', 'op_tos_uri'] as $name) {
-            $this->rules->text($root, $name, fn(string $s): bool => $this->rules->url($s, false), true);
-        }
+        $this->serverFields($root);
         if ($standard === Standard::Uma2Configuration) {
             $this->rules->text($root, 'claims_interaction_endpoint', $this->endpoint(...), true);
             if ($root->member('uma_profiles_supported') !== null) {
                 $this->rules->strings($root, 'uma_profiles_supported', EndpointUri::hasAbsoluteUriSyntax(...));
             }
+        }
+        if ($standard === Standard::NfvOAuthServer) {
+            $this->nfv($root);
+            return;
         }
         $this->lists($root);
         $this->grants($root, $standard === Standard::OpenId);
@@ -93,6 +89,57 @@ final readonly class MetadataProfile
         foreach ($this->rules->objects($root, 'authorization_schemes') as $scheme) {
             $this->rules->text($scheme, 'spec_urn', static fn(string $s): bool
                 => preg_match(SsfConfiguration::SCHEME, $s) === 1 && EndpointUri::hasAbsoluteUriSyntax($s));
+        }
+    }
+
+    private function serverFields(JsonValue $root): void
+    {
+        $this->rules->text($root, 'issuer', $this->issuer(...));
+        foreach (self::FLAGS as $name) {
+            $this->rules->field($root, $name, JsonKind::Boolean, true);
+        }
+        foreach (self::ENDPOINTS as $name) {
+            $this->rules->text($root, $name, $this->endpoint(...), true);
+        }
+        foreach (['service_documentation', 'op_policy_uri', 'op_tos_uri'] as $name) {
+            $this->rules->text($root, $name, fn(string $s): bool => $this->rules->url($s, false), true);
+        }
+    }
+
+    private function nfv(JsonValue $root): void
+    {
+        foreach (['token_endpoint', 'jwks_uri', NfvOAuthMetadata::MTLS] as $name) {
+            $this->requireField($root, $name);
+        }
+        if ($root->member(NfvOAuthMetadata::MTLS)?->scalar() === false) {
+            $this->rules->invalid($root);
+        }
+        $this->nfvLists($root);
+    }
+
+    private function nfvLists(JsonValue $root): void
+    {
+        foreach (NfvOAuthMetadata::REQUIRED_LISTS as $name => $required) {
+            $this->listField($root, $name);
+            if (\in_array($required, self::items($root, $name), true)) {
+                continue;
+            }
+
+            $this->rules->invalid($root);
+        }
+        foreach (NfvOAuthMetadata::OPTIONAL_LISTS as $name) {
+            if ($root->member($name) === null) {
+                continue;
+            }
+
+            $this->listField($root, $name);
+        }
+        foreach (NfvOAuthMetadata::FORBID_NONE as $name) {
+            if (!\in_array('none', self::items($root, $name), true)) {
+                continue;
+            }
+
+            $this->rules->invalid($root);
         }
     }
 

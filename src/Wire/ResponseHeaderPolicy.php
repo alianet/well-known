@@ -105,6 +105,9 @@ final readonly class ResponseHeaderPolicy
             Standard::Uma2Configuration->value => new self(
                 new HeaderRule(self::TYPE, HeaderRequirement::Required, 'UMA 2.0 Grant §2 / RFC 8414 §3.2', ['application/json']),
             ),
+            Standard::NfvOAuthServer->value => new self(
+                new HeaderRule(self::TYPE, HeaderRequirement::Required, 'ETSI GS NFV-SEC 022 V2.7.1 §5.1.4', ['application/json']),
+            ),
             Standard::OAuthServer->value => new self(
                 new HeaderRule(self::TYPE, HeaderRequirement::Required, 'RFC 8414 §3.2', ['application/json']),
             ),

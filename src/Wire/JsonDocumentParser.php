@@ -17,6 +17,7 @@ final readonly class JsonDocumentParser implements WireParser
         Standard::JwtVcIssuer->value => 'draft-ietf-oauth-sd-jwt-vc-28 §4',
         Standard::SsfConfiguration->value => 'OpenID SSF 1.0 §7',
         Standard::Uma2Configuration->value => 'UMA 2.0 Grant §2 / RFC 8414 §2',
+        Standard::NfvOAuthServer->value => 'ETSI GS NFV-SEC 022 V2.7.1 §5.1.4',
         Standard::OAuthServer->value => 'RFC 8414 §2',
         Standard::OAuthResource->value => 'RFC 9728 §2',
         Standard::Jwks->value => 'RFC 7517 §§4–5 / RFC 7518 §6',

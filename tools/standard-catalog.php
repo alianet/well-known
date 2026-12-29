@@ -42,6 +42,7 @@ $groups = [
         'private-token-issuer-directory' => 'Privacy Pass issuer request URL and public token keys.',
         'ssf-configuration' => 'Shared Signals Framework transmitter metadata.',
         'uma2-configuration' => 'UMA 2.0 authorization server metadata.',
+        'nfv-oauth-server-configuration' => 'ETSI NFV OAuth server metadata.',
         'oauth-authorization-server' => 'OAuth authorization server metadata.',
         'oauth-protected-resource' => 'OAuth protected resource metadata.',
         'openid-configuration' => 'OpenID Connect provider discovery.',

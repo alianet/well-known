@@ -38,6 +38,7 @@ See the [supported URI catalog](../../README.md#supported-well-known-uris) for m
 - [`idp-proxy`](idp-proxy.md)
 - [`jwks.json`](jwks.json.md)
 - [`jwt-vc-issuer`](jwt-vc-issuer.md)
+- [`nfv-oauth-server-configuration`](nfv-oauth-server-configuration.md)
 - [`ni`](ni.md)
 - [`nostr.json`](nostr.json.md)
 - [`oauth-authorization-server`](oauth-authorization-server.md)

@@ -37,6 +37,32 @@ final class OAuthMetadata
         return preg_match('/\A[\x21\x23-\x5b\x5d-\x7e]+\z/', $value) === 1;
     }
 
+    /**
+     * @param list<string> $keys
+     *
+     * @return array<string, non-empty-list<string>>
+     */
+    public static function optionalLists(Fields $fields, array $keys, bool $omitEmpty): array
+    {
+        $data = [];
+        foreach ($keys as $key) {
+            if (!$fields->has($key) || ($omitEmpty && $fields->map($key) === [])) {
+                continue;
+            }
+
+            $data[$key] = self::listValues($fields, $key);
+        }
+
+        return $data;
+    }
+
+    public static function serverUrl(Fields $fields, string $key): string
+    {
+        $informational = \in_array($key, ['service_documentation', 'op_policy_uri', 'op_tos_uri'], true);
+
+        return self::httpUrl($fields, $key, !$informational);
+    }
+
     /** @return array<string, string|list<string>> */
     private static function serverData(Standard $standard, Fields $fields, ValidationProfile $profile): array
     {
@@ -64,25 +90,6 @@ final class OAuthMetadata
 
         if ($standard !== Standard::OpenId) {
             self::validateJwtAuthentication($fields, $data);
-        }
-
-        return $data;
-    }
-
-    /**
-     * @param list<string> $keys
-     *
-     * @return array<string, non-empty-list<string>>
-     */
-    private static function optionalLists(Fields $fields, array $keys, bool $omitEmpty): array
-    {
-        $data = [];
-        foreach ($keys as $key) {
-            if (!$fields->has($key) || ($omitEmpty && $fields->map($key) === [])) {
-                continue;
-            }
-
-            $data[$key] = self::listValues($fields, $key);
         }
 
         return $data;
@@ -317,13 +324,6 @@ final class OAuthMetadata
         }
 
         return [$required, $optional];
-    }
-
-    private static function serverUrl(Fields $fields, string $key): string
-    {
-        $informational = \in_array($key, ['service_documentation', 'op_policy_uri', 'op_tos_uri'], true);
-
-        return self::httpUrl($fields, $key, !$informational);
     }
 
     private static function httpUrl(Fields $fields, string $key, bool $httpsRequired): string
