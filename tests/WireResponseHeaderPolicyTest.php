@@ -36,7 +36,7 @@ final class WireResponseHeaderPolicyTest extends TestCase
     {
         $required = [
             Standard::Security, Standard::Probing, Standard::ReputeTemplate, Standard::TorRelayRsa, Standard::TorRelayEd25519,
-            Standard::AssetLinks, Standard::Gpc, Standard::JwtVcIssuer, Standard::Uma2Configuration, Standard::OAuthServer, Standard::OAuthResource, Standard::OpenId,
+            Standard::AssetLinks, Standard::Gpc, Standard::JwtVcIssuer, Standard::SsfConfiguration, Standard::Uma2Configuration, Standard::OAuthServer, Standard::OAuthResource, Standard::OpenId,
             Standard::WebAuthn, Standard::MatrixClient, Standard::HttpOpportunistic, Standard::Terraform,
             Standard::OpenResourceDiscovery, Standard::ApiCatalog, Standard::TrafficAdvice,
         ];
@@ -164,7 +164,7 @@ final class WireResponseHeaderPolicyTest extends TestCase
 
     public function testComparisonContractForEveryRule(): void
     {
-        self::assertCount(41, Standard::cases());
+        self::assertCount(42, Standard::cases());
         foreach (Standard::cases() as $standard) {
             foreach (ResponseHeaderPolicy::forStandard($standard)->rules as $rule) {
                 $expected = match (true) {

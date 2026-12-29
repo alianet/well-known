@@ -93,6 +93,9 @@ final readonly class ResponseHeaderPolicy
             Standard::JwtVcIssuer->value => new self(
                 new HeaderRule(self::TYPE, HeaderRequirement::Required, 'draft-ietf-oauth-sd-jwt-vc-28 §4.2', ['application/json']),
             ),
+            Standard::SsfConfiguration->value => new self(
+                new HeaderRule(self::TYPE, HeaderRequirement::Required, 'OpenID SSF 1.0 §7.2', ['application/json']),
+            ),
             Standard::Uma2Configuration->value => new self(
                 new HeaderRule(self::TYPE, HeaderRequirement::Required, 'UMA 2.0 Grant §2 / RFC 8414 §3.2', ['application/json']),
             ),

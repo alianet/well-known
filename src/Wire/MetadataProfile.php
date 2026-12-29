@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Alianet\WellKnown\Wire;
 
 use Alianet\WellKnown\Document\OAuthMetadata;
+use Alianet\WellKnown\Document\SsfConfiguration;
 use Alianet\WellKnown\Document\Standard;
 use Alianet\WellKnown\Http\EndpointUri;
 use Alianet\WellKnown\Wire\Model\JsonKind;
@@ -70,6 +71,29 @@ final readonly class MetadataProfile
         $this->lists($root);
         $this->grants($root, $standard === Standard::OpenId);
         $this->dependencies($root);
+    }
+
+    public function ssf(JsonValue $root): void
+    {
+        $this->rules->text($root, 'issuer', $this->issuer(...));
+        $this->rules->text($root, 'spec_version', static fn(string $s): bool => preg_match(SsfConfiguration::VERSION, $s) === 1, true);
+        $this->rules->text($root, 'default_subjects', static fn(string $s): bool => \in_array($s, ['ALL', 'NONE'], true), true);
+        foreach (SsfConfiguration::ENDPOINTS as $key) {
+            $this->rules->text($root, $key, SsfConfiguration::endpoint(...), true);
+        }
+        if ($root->member('delivery_methods_supported') !== null) {
+            $this->rules->strings($root, 'delivery_methods_supported', static fn(string $s): bool => preg_match(SsfConfiguration::METHOD, $s) === 1);
+        }
+        if ($root->member('critical_subject_members') !== null) {
+            $this->rules->strings($root, 'critical_subject_members', static fn(string $s): bool => preg_match('/\p{Cc}/u', $s) === 0);
+        }
+        if ($root->member('authorization_schemes') === null) {
+            return;
+        }
+        foreach ($this->rules->objects($root, 'authorization_schemes') as $scheme) {
+            $this->rules->text($scheme, 'spec_urn', static fn(string $s): bool
+                => preg_match(SsfConfiguration::SCHEME, $s) === 1 && EndpointUri::hasAbsoluteUriSyntax($s));
+        }
     }
 
     private function lists(JsonValue $root): void

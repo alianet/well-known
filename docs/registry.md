@@ -103,7 +103,7 @@ The L0 column describes catalog metadata. Categories are assigned by this librar
 | <code>sbom</code> | permanent | security | L0 | <code>[RFC 9472]</code> |
 | <code>scitt-keys</code> | permanent | other | L0 | <code>[RFC 10103]</code> |
 | <code>security.txt</code> | permanent | security | L0 | <code>[RFC 9116]</code> |
-| <code>ssf-configuration</code> | provisional | other | L0 | <code>[https://openid.net/specs/openid-sharedsignals-framework-1_0-ID2.html]</code> |
+| <code>ssf-configuration</code> | provisional | identity | L0 | <code>[https://openid.net/specs/openid-sharedsignals-framework-1_0-ID2.html]</code> |
 | <code>ssh-known-hosts</code> | provisional | other | L0 | <code>[https://c2sp.org/well-known-ssh-hosts]</code> |
 | <code>sshfp</code> | provisional | other | L0 | <code>[https://sshfp.github.io/sshfp.html]</code> |
 | <code>stun-key</code> | permanent | security | L0 | <code>[RFC 7635]</code> |

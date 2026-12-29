@@ -283,6 +283,16 @@ final class Definitions
                 limit: $discoveryLimit,
                 privateKeyMessage: 'Issuer metadata must exclude private keys.',
             ),
+            Standard::SsfConfiguration->value => new StandardDefinition(
+                'https://openid.net/specs/openid-sharedsignals-framework-1_0.html#section-7',
+                new DocumentMetadata('OpenID Shared Signals Framework 1.0 §7', 'extended'),
+                SsfConfiguration::data(...),
+                OriginRule::Https,
+                'SSF requires HTTPS at the issuer origin.',
+                pathStrategy: PathStrategy::WellKnownBeforeIdentifierPath,
+                limit: $discoveryLimit,
+                privateKeyMessage: 'Transmitter metadata must exclude private keys.',
+            ),
             Standard::Uma2Configuration->value => new StandardDefinition(
                 'https://docs.kantarainitiative.org/uma/wg/rec-oauth-uma-grant-2.0.html#as-config',
                 new DocumentMetadata('UMA 2.0 Grant §2 and RFC 8414 §2', 'extended'),

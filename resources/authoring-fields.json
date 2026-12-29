@@ -565,6 +565,26 @@
     "oneOf": [{"required": ["jwks"]}, {"required": ["jwks_uri"]}],
     "examples": [{"issuer": "https://example.com", "jwks_uri": "https://example.com/keys"}]
   },
+  "ssf-configuration": {
+    "type": "object",
+    "properties": {
+      "issuer": {"type": "string", "minLength": 1},
+      "jwks_uri": {"type": "string", "minLength": 1},
+      "configuration_endpoint": {"type": "string", "minLength": 1},
+      "status_endpoint": {"type": "string", "minLength": 1},
+      "add_subject_endpoint": {"type": "string", "minLength": 1},
+      "remove_subject_endpoint": {"type": "string", "minLength": 1},
+      "verification_endpoint": {"type": "string", "minLength": 1},
+      "spec_version": {"type": "string", "pattern": "^1_0(?:-ID[1-9][0-9]*)?$"},
+      "default_subjects": {"type": "string", "enum": ["ALL", "NONE"]},
+      "delivery_methods_supported": {"type": "array", "items": {"type": "string", "enum": ["urn:ietf:rfc:8935", "urn:ietf:rfc:8936"]}},
+      "critical_subject_members": {"type": "array", "items": {"type": "string", "minLength": 1}},
+      "authorization_schemes": {"type": "array", "items": {"type": "object", "properties": {"spec_urn": {"type": "string", "format": "uri"}}, "required": ["spec_urn"], "additionalProperties": false}}
+    },
+    "additionalProperties": false,
+    "required": ["issuer"],
+    "examples": [{"issuer": "https://example.com", "spec_version": "1_0", "jwks_uri": "https://example.com/keys", "delivery_methods_supported": ["urn:ietf:rfc:8935"]}]
+  },
   "uma2-configuration": {
     "type": "object",
     "properties": {

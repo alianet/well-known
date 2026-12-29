@@ -33,7 +33,6 @@ reload-config
 resourcesync
 sbom
 scitt-keys
-ssf-configuration
 ssh-known-hosts
 sshfp
 tea

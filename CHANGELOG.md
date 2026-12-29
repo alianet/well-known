@@ -9,6 +9,7 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Add opt-in [SSF 1.0 transmitter metadata](docs/standards/ssf-configuration.md) with final and Implementer's Draft version labels.
 - Add opt-in [UMA 2.0 discovery](docs/standards/uma2-configuration.md) with issuer-relative routing.
 
 - Add opt-in [SD-JWT VC issuer metadata](docs/standards/jwt-vc-issuer.md) with inline or referenced public keys.
