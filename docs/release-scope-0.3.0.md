@@ -5,7 +5,7 @@ nine external services and one historical catalog entry. Version 0.3.0 adds
 eight document profiles and offline readers. All consumer levels remain C0.
 Each guide explains the supported operations and their limits.
 
-The [coverage report](capabilities.md#iana-coverage) counts 66 of 108 IANA
+The [coverage report](capabilities.md#iana-coverage) counts 66 of 113 IANA
 suffixes as handled. It includes external services. Both `matrix` and
 `tor-relay` have two profiles under a single registration. The default
 [registry](registry.md) also contains six vendor and convention entries.
