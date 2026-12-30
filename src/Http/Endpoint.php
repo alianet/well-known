@@ -153,7 +153,9 @@ final readonly class Endpoint
 
     private static function hasExpiry(Standard $standard): bool
     {
-        return $standard === Standard::OpenIdFederation || $standard === Standard::Security || $standard === Standard::Probing;
+        return \in_array($standard, [
+            Standard::OpenIdFederation, Standard::DidConfiguration, Standard::Security, Standard::Probing,
+        ], true);
     }
 
     private static function renderDiscovery(

@@ -152,6 +152,26 @@ final class OpenIdFederationTest extends TestCase
         }
     }
 
+    public function testClaimDiagnosticsIdentifyTheProblem(): void
+    {
+        $standard = Standard::OpenIdFederation;
+        $now = new DateTimeImmutable('@150');
+        foreach ([
+            [['authority_hints' => []], [], 'invalid_hints'],
+            [['metadata' => ['openid_provider' => ['issuer' => null]]], [], 'invalid_metadata'],
+            [['trust_marks' => [['trust_mark' => 'x']]], [], 'invalid_marks'],
+            [['crit' => ['custom']], [], 'unsupported_claim'],
+            [['jwks' => ['keys' => (object) []]], [], 'invalid_keys'],
+            [['jwks' => ['keys' => [self::KEY + ['d' => 'x']]]], [], 'invalid_json'],
+            // Paths below come from the token, so these stay generic.
+            [[], ['SECRET-MARKER' => true], 'invalid_jwt'],
+            [[], ['kid' => 'two'], 'invalid_jwt'],
+        ] as [$claims, $header, $code]) {
+            $issue = $standard->validate($standard->provide(['content' => self::jwt($claims, $header)]), $now)->issues[0];
+            self::assertSame([$code, 'content'], [$issue->code, $issue->path]);
+        }
+    }
+
     public function testLimitsAndInvalidTokens(): void
     {
         $standard = Standard::OpenIdFederation;

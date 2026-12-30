@@ -22,12 +22,28 @@ final class DidConfiguration
     /** @return array<string, mixed> */
     public static function data(Fields $fields, ValidationProfile $profile, ?DateTimeImmutable $now): array
     {
+        $data = self::structure($fields, $profile);
+        $now ??= new DateTimeImmutable();
+        foreach (self::entries($fields) as [$vc]) {
+            self::current($vc, $now);
+        }
+
+        return $data;
+    }
+
+    /**
+     * Clock-independent checks shared with the offline reader.
+     *
+     * @return array<string, mixed>
+     */
+    public static function structure(Fields $fields, ValidationProfile $profile): array
+    {
         $fields->only('@context', 'linked_dids');
         if ($fields->string('@context') !== self::CONTEXT) {
             $fields->fail('@context', 'invalid_context', 'Expected the DIF DID Configuration v1 context.');
         }
 
-        $origin = self::check($fields, $now ?? new DateTimeImmutable());
+        $origin = self::check($fields);
         if ($origin->scheme !== 'https') {
             if ($profile === ValidationProfile::Strict) {
                 $fields->fail('linked_dids', 'invalid_origin', 'Domain linkage requires HTTPS.');
@@ -40,7 +56,7 @@ final class DidConfiguration
 
     public static function bind(Fields $fields, PublicationContext $context): void
     {
-        if (self::check($fields, null)->key() === Origin::fromString($context->origin)->key()) {
+        if (self::check($fields)->key() === Origin::fromString($context->origin)->key()) {
             return;
         }
 
@@ -73,11 +89,11 @@ final class DidConfiguration
         }
     }
 
-    private static function check(Fields $fields, ?DateTimeImmutable $now): Origin
+    private static function check(Fields $fields): Origin
     {
         $origin = null;
         foreach (self::entries($fields) as $path => [$vc, $claims]) {
-            $current = self::credential($vc, $claims, $now);
+            $current = self::credential($vc, $claims);
             if ($origin !== null && $current->key() !== $origin->key()) {
                 $fields->fail($path, 'origin_mismatch', 'All credentials must share one origin.');
             }
@@ -87,7 +103,7 @@ final class DidConfiguration
         return $origin ?? throw new LogicException('Expected a non-empty credential list.');
     }
 
-    private static function credential(Fields $vc, ?Fields $claims, ?DateTimeImmutable $now): Origin
+    private static function credential(Fields $vc, ?Fields $claims): Origin
     {
         $vc->only('@context', 'type', 'issuer', 'issuanceDate', 'expirationDate', 'credentialSubject', 'proof');
         self::credentialTerms($vc);
@@ -102,8 +118,8 @@ final class DidConfiguration
 
         $start = $vc->date('issuanceDate');
         $end = $vc->date('expirationDate');
-        if ($start >= $end || ($now !== null && ($now < $start || $now >= $end))) {
-            $vc->fail('expirationDate', 'invalid_validity', 'The credential must be current.');
+        if ($start >= $end) {
+            $vc->fail('expirationDate', 'invalid_validity', 'Expected expiration after issuance.');
         }
         if ($claims === null) {
             self::proof($vc->object('proof'));
@@ -114,6 +130,18 @@ final class DidConfiguration
         }
 
         return $origin;
+    }
+
+    private static function current(Fields $vc, DateTimeImmutable $now): void
+    {
+        if ($now >= $vc->date('expirationDate')) {
+            $vc->fail('expirationDate', 'expired', 'The credential has expired.');
+        }
+        if ($now >= $vc->date('issuanceDate')) {
+            return;
+        }
+
+        $vc->fail('issuanceDate', 'invalid_validity', 'The credential is not valid yet.');
     }
 
     private static function credentialTerms(Fields $vc): void

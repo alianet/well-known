@@ -32,3 +32,4 @@ Optional token formats are `jwt-signed`, `jwt-encrypted`, `macaroon`, `biscuit` 
 Optional proof methods are `httpsig`, `mtls`, `jwsd` and `jws`. Omit empty lists.
 Core enforces non-empty lists and a 256 KiB document limit. It does not fetch URLs,
 verify deployed capabilities, issue grants or implement protected GNAP operations.
+The [Wire API](../wire.md) supplies header rules for this document but no reader.

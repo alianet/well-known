@@ -1,4 +1,4 @@
-# Offline JSON and text parsing (unreleased)
+# Offline JSON and text parsing
 
 `Alianet\WellKnown\Wire\WireParser` receives bytes and an immutable
 `ParseContext`. A minimal context is `new ParseContext()`, selecting Wire
@@ -41,11 +41,10 @@ not scan UTF-8, decode JSON, parse text, or validate document fields. Document
 protocol versions remain governed by their individual profiles, which may also
 report `UnsupportedVersion`; the diagnostic reference distinguishes the layer.
 
-The constructor retains parameter order and names:
+The constructor parameters are, in order,
 `evaluatedAt`, `specificationRevision`, `profileVersion`, `retrievalUri`,
-`mediaType`, `parameters`, `limits`. Existing positional and named calls and
-public readonly properties remain available. The first two properties are now
-nullable; integrations consuming contexts from other callers must handle null.
+`mediaType`, `parameters`, `limits`. The first two properties are nullable.
+Integrations consuming contexts from other callers must handle null.
 For explicit selection without metadata, use `new ParseContext(profileVersion: 1)`.
 
 No parser uses `evaluatedAt` to assess time or freshness, authenticates the
@@ -103,8 +102,6 @@ See PHP's [magic methods](https://www.php.net/manual/en/language.oop5.magic.php)
 references for the scope of these mechanisms.
 
 ## Response headers for document GETs
-
-The [DID Configuration](standards/did-configuration.json.md) JSON profile checks credential structure and current validity. Bind the document to the publication origin separately. Signature verification remains external.
 
 Use `Wire\ResponseHeaderPolicy` for the final successful GET of a
 `Document\Standard`. A reader can enumerate `$policy->rules` or look up a
@@ -179,13 +176,12 @@ The comparison does not interpret CORS wildcards as authorization, validate URI
 syntax, enforce cache semantics or check request credentials. Those checks remain
 with the consumer. Only evaluate parameter presence/value when its parent field
 is present. Missing offline metadata is not an empty parsed field value.
-The constructor appends `comparison` after the existing arguments, defaulting to
-`SingleAsciiInsensitive`; callers creating custom case-sensitive/list rules must
-select their mode explicitly. Existing policy requirements and values are retained.
+The `comparison` argument defaults to `SingleAsciiInsensitive`; callers creating
+custom case-sensitive/list rules must select their mode explicitly.
 
 ### Coverage
 
-The policy covers all 41 document standards. It excludes service routes,
+The policy covers all 47 document standards. It excludes service routes,
 HEAD, OPTIONS, redirect hops and error responses. The same rules apply in
 strict, development and testing profiles. Publisher defaults such as
 `no-store` do not establish a requirement for readers.
@@ -207,8 +203,9 @@ strict, development and testing profiles. Publisher defaults such as
 | Required application/trafficadvice+json | traffic-advice | [Traffic Advice §5](https://buettner.github.io/private-prefetch-proxy/traffic-advice.html#fetching) checks the media type essence. |
 | Recommended, with alternatives | jwks.json, did.json, mud | See `contentType->values` for the accepted JSON representations. [did:web](https://w3c-ccg.github.io/did-method-web/) recommends cross-origin access. No issuer or OIDC context is assumed for a standalone JWK Set. |
 | Recommended application/json | agent-card.json, nostr.json, microsoft-identity-association.json | [A2A 1.0.1 §8.6](https://a2a-protocol.org/v1.0.1/specification/) recommends Cache-Control with max-age and ETag, with optional Last-Modified. [NIP-05](https://github.com/nostr-protocol/nips/blob/master/05.md) recommends wildcard CORS. [Microsoft Entra](https://learn.microsoft.com/en-us/entra/identity-platform/howto-configure-publisher-domain#verify-a-new-domain-for-your-app) accepts UTF-8. |
-| Recommended application/json | apple-app-site-association, nodeinfo discovery, tdmrep.json, privacy-sandbox-attestations.json, related-website-set.json, tpcd/grace-period.json | General HTTP recommendation for known representations. The [NodeInfo](https://nodeinfo.diaspora.software/protocol.html) versioned profile belongs on the linked payload. |
+| Recommended application/json | apple-app-site-association, did-configuration.json, gnap-as-rs, nodeinfo discovery, tdmrep.json, privacy-sandbox-attestations.json, related-website-set.json, tpcd/grace-period.json | General HTTP recommendation for known representations. The [NodeInfo](https://nodeinfo.diaspora.software/protocol.html) versioned profile belongs on the linked payload. |
 | Recommended text/plain | trust.txt, csvm, funding-manifest-urls, ic-domains | General HTTP recommendation for known representations. |
+| Required application/private-token-issuer-directory | private-token-issuer-directory | [RFC 9578 §4](https://www.rfc-editor.org/rfc/rfc9578.html#section-4). |
 | Required application/entity-statement+jwt | openid-federation | OpenID Federation 1.0 §9.2. |
 | Optional, unconstrained | Apple merchant files and dnt-policy.txt | Opaque retention only. |
 
@@ -249,6 +246,7 @@ foreach ($result->value()?->children() ?? [] as $statement) {
 | OpenId, OAuthServer | Issuer, grant-dependent endpoints, response types, individual RFC 6749 §3.3 scope tokens, authentication algorithms, PAR, mTLS aliases, logout and CIBA. OpenID also requires JWKS URI, subject types and RS256 support. |
 | OAuthResource | Resource identifier (query permitted), authorization servers, localized names and links, individual RFC 6749 §3.3 scope tokens, token and algorithm metadata. |
 | Jwks | Public RSA, EC including secp256k1, OKP and AKP (ML-DSA-44/65/87), key operations, certificate fields and lifecycle metadata. Unsupported/incomplete public keys are skipped with warnings in the assessed view; raw nodes remain. |
+| DidConfiguration | DIF context and domain linkage credentials as objects or compact JWTs, sharing one origin. A malformed entry invalidates the document. See [validity and binding](#did-configuration-validity-and-binding). |
 | DidWeb | Root or path did:web, controllers, aliases, services, embedded and referenced methods, public JWK and [bounded Multikey formats](#multikey-format-scope). |
 | AssetLinks | Android package and fingerprints, web origins, standalone include URLs. Dynamic relation extensions remain opaque. |
 | AppleAssociation | Modern appIDs or appID with components, legacy appID with paths, apps lists for webcredentials, appclips and activitycontinuation. No pattern evaluation. |
@@ -270,6 +268,10 @@ Missing MIME is accepted. Supply application/json except for ApiCatalog
 and Mud (application/mud+json or application/json). MatrixServer ignores MIME.
 Pass parameters separately. All documents still require UTF-8.
 
+GnapAsRs and PrivateTokenIssuerDirectory have publication profiles and header
+rules but no reader; this parser returns `unsupported` for both. Use `JsonParser`
+for a GNAP document when a generic JSON tree is enough.
+
 An unsupported version yields `unsupported` without a model. A supported
 alternative alongside a future interface, service or discovery relation
 remains readable. No version is selected and no linked payload is retrieved.
@@ -277,6 +279,15 @@ The optional second constructor argument defaults to `ValidationProfile::Strict`
 Development and testing allow local HTTP for designated HTTPS references.
 These checks never authorize access, prove an association or establish full
 schema or protocol compliance. The offline profiles alone leave coverage at C0.
+
+### DID Configuration validity and binding
+
+The [DID Configuration](standards/did-configuration.json.md) profile checks structure
+only. It requires `issuanceDate` before `expirationDate` but never compares them
+with the current time or `evaluatedAt`. Expired and future credentials therefore
+parse. DIF treats entries as independent, so evaluate each period with your own
+clock and skip only the affected entry. Compare `credentialSubject.origin` with
+the retrieval origin and verify signatures separately.
 
 ### Identity and public keys
 
@@ -744,20 +755,20 @@ not replace ORD's distinct publication URL policy. These helpers are internal.
 `SensitiveParameter` hides annotated arguments in PHP exception traces; it does
 not sanitize logging, stored values or explicitly exported data.
 
-## Consumer migration checklist
+## Consumer checklist
 
 Keep transport, header assessment, parsing and authorization as distinct results.
 A parsed document can contain warnings and unassessed data. In particular,
-migrate JWKS candidate selection from raw `keys` to `jwkSet()->keys()` and GPC
-decisions from raw members to `gpc()`. A generic success flag cannot replace
+take JWKS candidates from `jwkSet()->keys()` instead of raw `keys` and GPC
+decisions from `gpc()` instead of raw members. A generic success flag cannot replace
 those assessments. Callers must still apply their own trust and usage policy.
 
 Header consumers implementing their own comparison must honor each rule's
 `comparison`, including custom rules; splitting values correctly is separate
-from checking alternatives or complete token containment. Preserve existing
-syntax, presence and ambiguity checks when adopting `matchesValues()`.
+from checking alternatives or complete token containment. Check syntax,
+presence and ambiguity before calling `matchesValues()`.
 Handle nullable context metadata and additive diagnostic codes without assuming
 that a human-readable message is a stable identifier. Test integrations with
 mixed supported/future keys, incomplete keys, empty assessed sets and custom
-header rules before upgrading. These are integration requirements, not claims
+header rules. These are integration requirements, not claims
 that a separately distributed client already implements them.

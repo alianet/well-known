@@ -1,4 +1,4 @@
-# Public API for Core 0.2.0
+# Public API for Core 0.3.0
 
 The namespace is `Alianet\WellKnown`. PHP ^8.3 and the date, filter, hash,
 json, pcre and random platform extensions are required. No third-party runtime
@@ -13,7 +13,7 @@ specifies collection shapes; native `array` alone is not the whole input contrac
 | `Registry` | `Registry::default`, `fromIanaCsv`, `fromSnapshots`, `removedOn`, `get`, `all`, `byCategory`, `search`; immutable `Entry`, `Category`, `Status`. Lookups use exact registry suffixes, not concrete resource IDs. Caller owns supplied CSV streams; the bundled snapshot is offline. |
 | `Capability` | `RegistryCoverage::forRegistry` reports current suffix coverage. `ResourceCatalog::get/all/forRegistration` and its descriptor/enums describe concrete publication resources, modes, paths and C0 consumer scope. Registry presence does not imply implementation. |
 | `Configuration` | `AuthoringSchema::load`, field/catalog inspection, static and mixed schema export, `RedirectRoute::assess`, `InvalidRouteConfiguration`. Metadata does not replace contextual validation. |
-| `Document` | `Configuration::fromArray` with separate `documents` and `routes` maps, `Document`, `Standard`, `EndpointDefinition`, `DocumentProvider`, `Validator`, `Renderer`, `RenderedDocument`, `ValidationIssue`, `ValidationResult`, `Severity`, `ValidationProfile`, `InvalidDocument`. Authoring, validation and rendering are offline. |
+| `Document` | `Configuration::fromArray` with separate `documents` and `routes` maps, `Document`, `Standard`, `EndpointDefinition`, `DocumentProvider`, `Validator`, `Renderer`, `RenderedDocument`, `ValidationIssue`, `ValidationResult`, `Severity`, `ValidationProfile`, `InvalidDocument`, `PrivacyPassTokenType`. Authoring, validation and rendering are offline. |
 | `Publication` | `PublicationAssessor::document/route`, `PublicationAssessment`, `AssessmentStatus`, `UnsupportedPublication`. Separate document validity, origin policy, mode eligibility and strict local checks; deployment readiness remains not evaluated. |
 | `Http` | `Origin`, `Endpoint` factories, `Route`, `EndpointContext`, `EndpointResolver::resolve`, `EndpointResult`, `ResponsePolicy`, `WebFingerProvider`, `WebFingerRecord`, `AcmeChallengeStore`, `AcmeChallenge`, `AppSpecific`, `AppSpecificFile`, `AppSpecificStore`, `Ashrae`, `Brski`, `BrskiHandler`, `Cmp`, `CmpHandler`, `Coap`, `CoapEap`, `CyclicTrigger`, `CyclicTriggerHandler`, `Dots`, `Edhoc`, `Est`, `EstHandler`, `Genid`, `GenidHandler`, `GenidDescription`, `Hoba`, `HobaHandler`, `IdpProxy`, `IdpProxyHandler`, `LookingGlass`, `LookingGlassHandler`, `Masque`, `Mercure`, `Ni`, `NiHandler`, `NiObject`, `OhttpGateway`, `OhttpGatewayHandler`, `PkiValidation`, `PkiValidationHandler`, `PkiProof`, `Rd`, `StunKey`, `StunKeyHandler`, `Thread`, `ServiceProvider`, `ServiceDefinition`, `ServiceResolver`, `ServicePath`, `PathParameter`. Adapters select a trusted origin, preserve raw path/query bytes and emit the returned result. |
 | `StaticPublishing` | `PublicationPlan::fromConfiguration/path`, `FilesystemGenerator` constructor and diff/dryRun/check/generate/clean, `Change`, `ChangeKind`, `PublicationFailed`. Files and response policies share relative path keys. Hosting must apply the supplied response policy. |
@@ -93,39 +93,38 @@ See [documents](documents.md), [HTTP](http.md), [static publication](static-publ
 [authoring schema](authoring-schema.md) and [profiles](validation-profiles.md)
 for complete inputs, operational boundaries and examples.
 
-## Unreleased Wire API
+## Wire API
 
-The [Wire API](wire.md) adds `WireParser`, `JsonParser`, `JsonDocumentParser`,
-`TextParser`, `ParseContext`, `ParseLimits`, `ParseResult`, `ParseOutcome`,
-`ParseCode`, `Diagnostic`, `IdentityMatch`, `OpaqueFile`, the
+The [Wire API](wire.md), added in 0.3.0, comprises `WireParser`, `JsonParser`,
+`JsonDocumentParser`, `TextParser`, `ParseContext`, `ParseLimits`, `ParseResult`,
+`ParseOutcome`, `ParseCode`, `Diagnostic`, `IdentityMatch`, `OpaqueFile`, the
 `Wire\Model` value types, `ResponseHeaderPolicy`, `HeaderRule`,
 `HeaderRequirement` and `HeaderValueComparison`. `JwkSetAssessment` and
 `GpcAssessment` are separate assessed views, not replacements for the raw tree.
 Internal readers, profile families, base58/DER helpers and their budgets are
 implementation details, not extension points.
 
-Existing positional and named arguments retain their order and names.
-`ParseContext::$evaluatedAt` and `$specificationRevision` now accept null and
-default to null; metadata does not select a specification or assess freshness.
+`ParseContext::$evaluatedAt` and `$specificationRevision` are nullable
+informational metadata. They do not select a specification or assess freshness.
 `profileVersion` defaults to 1. Custom parsers should follow the documented
-byte-limit/version/representation precedence. `HeaderRule` appends `comparison`
-with a `SingleAsciiInsensitive` default; compare parsed tokens with
-`matchesValues()` and assess field presence separately.
+byte-limit/version/representation precedence. `HeaderRule::$comparison` defaults
+to `SingleAsciiInsensitive`; compare parsed tokens with `matchesValues()` and
+assess field presence separately.
 
-`ParseResult` appends optional `jwkSet` and `gpc` arguments. Consumers must use
-`jwkSet()->keys()` for assessed JWKS candidates, handle an empty candidate list,
-and use nullable `gpc()` members for known support/date values. Raw nodes can
-contain skipped keys and invalid GPC members. Neither view establishes trust.
-Use `safeDiagnostics()` for logging; the debug view now contains that summary.
-Whole-object export remains unsafe. New `ParseCode` cases are additive but
-affect exhaustive enum matches; human messages are not stable identifiers.
+Consumers must use `jwkSet()->keys()` for assessed JWKS candidates, handle an
+empty candidate list, and use nullable `gpc()` members for known support/date
+values. Raw nodes can contain skipped keys and invalid GPC members. Neither view
+establishes trust. Use `safeDiagnostics()` for logging; the debug view contains
+the same summary. Whole-object export remains unsafe. Later releases may add
+`ParseCode` cases, so provide a default in enum matches. Human messages are not
+stable identifiers.
 
-The [scope matrix](release-scope-unreleased.md) distinguishes these additions
-from released publication support. No consumer level is raised by this API.
+The [scope matrix](release-scope-0.3.0.md#reader-scope) lists reader limits.
+No consumer level is raised by this API.
 
 ## Pre-1.0 change policy
 
-Core remains pre-1.0. Within 0.2.x preserve supported signatures, constructor parameter names (including named
+Core remains pre-1.0. Within 0.3.x preserve supported signatures, constructor parameter names (including named
 arguments), DTO properties, enum values, collection shapes and diagnostic codes
 where possible. Additive behavior still requires regression and impact review.
 Necessary security or confirmed compliance corrections may tighten acceptance;

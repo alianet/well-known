@@ -86,8 +86,12 @@ final class OpenIdFederation
             self::keys($claims, $header->string('kid'), $alg);
 
             return $claims;
-        } catch (InvalidDocument) {
-            // Never propagate paths derived from untrusted JWT member names.
+        } catch (InvalidDocument $error) {
+            // Fixed diagnostics use this exact path. Never propagate paths derived from untrusted JWT member names.
+            if ($error->issue->path === 'content') {
+                throw $error;
+            }
+
             $fields->fail('content', 'invalid_jwt', 'Invalid Entity Configuration header, claims or public keys.');
         }
     }

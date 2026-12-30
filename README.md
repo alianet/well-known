@@ -43,7 +43,7 @@ the supported filesystem scope.
 It neither loads YAML nor installs web routes; adapters own trusted request mapping
 and response emission. All endpoints are disabled until explicitly enabled.
 
-Read the [supported publication profiles](docs/release-scope-0.2.0.md),
+Read the [supported publication profiles](docs/release-scope-0.3.0.md),
 [validation profiles](docs/validation-profiles.md), [roadmap](docs/roadmap.md)
 and [security policy](SECURITY.md). Core performs no network requests,
 signature verification or trust/ownership assurance. Rendering is not proof
@@ -57,8 +57,8 @@ of protocol interoperability or vendor acceptance.
 - Framework-neutral HTTP results with origin isolation and per-resource policies.
 - Origin-bound HTTP services and configurable redirects.
 - Strict production validation and explicit development/testing profiles.
-- Unreleased [bounded offline Wire readers](docs/wire.md) and document GET
-  header rules, with a separate [reader scope matrix](docs/release-scope-unreleased.md).
+- [Bounded offline Wire readers](docs/wire.md) and document GET header rules
+  within a documented [reader scope](docs/release-scope-0.3.0.md#reader-scope).
 
 ## Quick start
 
@@ -82,7 +82,7 @@ trusted origin. Review contacts and expiry before enabling an endpoint.
 ## Documentation
 
 Start with [documents](docs/documents.md), [static publishing](docs/static-publishing.md)
-and [HTTP discovery](docs/http.md). See the [profile matrix](docs/release-scope-0.2.0.md),
+and [HTTP discovery](docs/http.md). See the [profile matrix](docs/release-scope-0.3.0.md),
 [public API](docs/public-api.md), [authoring schema](docs/authoring-schema.md) and
 [validation profiles](docs/validation-profiles.md) for integration contracts.
 
@@ -94,7 +94,7 @@ and [HTTP discovery](docs/http.md). See the [profile matrix](docs/release-scope-
 
 Publication is opt-in. Core levels describe catalog entries (L0), proof publication (L1), validated and rendered documents (L2), and HTTP lookups or redirects (L3). Consumer level C0 records catalog metadata for offline consumers.
 
-Unreleased [Wire readers](docs/wire.md) add bounded offline JSON/text parsing and document GET header rules. See the [reader scope matrix](docs/release-scope-unreleased.md); publication and consumer levels below are unchanged.
+[Wire readers](docs/wire.md) add bounded offline JSON/text parsing and document GET header rules. See the [reader scope](docs/release-scope-0.3.0.md#reader-scope). Reading support does not change the levels below.
 
 The registry also lists resources without a publication profile. Each of `matrix` and `tor-relay` has two supported paths below. Neither base path has an endpoint.
 
@@ -282,7 +282,7 @@ document with the selected origin, mode, profile and clock.
 
 ## Releases
 
-Review the [changelog](CHANGELOG.md) and the [0.2.0 release notes](docs/release-notes/0.2.0.md).
+Review the [changelog](CHANGELOG.md) and the [0.3.0 release notes](docs/release-notes/0.3.0.md).
 
 ## Development
 
@@ -309,7 +309,7 @@ Third-party material retains its original terms; see [third-party notices](THIRD
 See the [public API boundary and pre-1.0 change policy](docs/public-api.md) for
 supported integration points and compatibility guarantees.
 
-The [Core 0.2.0 feature scope](docs/release-scope-0.2.0.md) records supported profiles, exclusions and the limited Apple Pay scope.
+The [Core 0.3.0 feature scope](docs/release-scope-0.3.0.md) records supported profiles, exclusions and the limited Apple Pay scope.
 
 Core documentation can be checked in a standalone checkout with
 `php tools/standard-catalog.php --check`. This verifies the Core catalog

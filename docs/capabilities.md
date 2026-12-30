@@ -1,16 +1,16 @@
 # Resource capabilities
 
-The unreleased [offline JSON and text parsers](wire.md) include
-[25 JSON document profiles](wire.md#json-document-profiles),
+The [offline JSON and text parsers](wire.md) include
+[30 JSON document profiles](wire.md#json-document-profiles),
 [11 text profiles](wire.md#text-files) and explicit opaque retention.
 Readers can inspect [response header rules](wire.md#response-headers-for-document-gets)
-for all 39 document standards. The [Multikey format matrix](wire.md#multikey-format-scope)
+for all 47 document standards. The [Multikey format matrix](wire.md#multikey-format-scope)
 records all 23 supported public codecs, exact fixed material sizes, the bounded
 variable RSA DER format, and the explicit Cryptid share profile. These are wire
 checks, not cryptographic suitability checks. All resource-specific consumer
 levels remain C0; parsing does not qualify network retrieval or a complete
-consumer protocol. See the [unreleased scope matrix](release-scope-unreleased.md)
-and [API changes](public-api.md#unreleased-wire-api).
+consumer protocol. See the [scope matrix](release-scope-0.3.0.md#reader-scope)
+and [public API](public-api.md#wire-api).
 
 Use the concrete catalog to inspect what Core can publish. Looking up metadata leaves publication disabled until an application configures and enables it.
 

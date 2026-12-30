@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Alianet\WellKnown\Wire;
 
+use Alianet\WellKnown\Document\DidConfiguration;
+use Alianet\WellKnown\Document\Fields;
 use Alianet\WellKnown\Document\InvalidDocument;
 use Alianet\WellKnown\Document\Severity;
 use Alianet\WellKnown\Document\Standard;
@@ -46,7 +48,7 @@ final class JsonProfile
         if ($root->kind !== ($list ? JsonKind::Array : JsonKind::Object)) {
             $this->invalid($root, ParseCode::InvalidShape);
         } elseif ($standard === Standard::DidConfiguration) {
-            $this->domainLinkage($standard, $root, $bytes);
+            $this->domainLinkage($root, $bytes);
         } elseif (\in_array($standard, [Standard::Mud, Standard::Tpcd, Standard::RelatedWebsiteSet, Standard::PrivacySandboxAttestations], true)) {
             $this->legacy($standard, $root, $bytes);
         } else {
@@ -188,15 +190,21 @@ final class JsonProfile
         $this->issues[] = new Diagnostic($code, $node->line, $message, $this->reference, Severity::Warning);
     }
 
-    private function domainLinkage(Standard $standard, #[SensitiveParameter] JsonValue $root, #[SensitiveParameter] string $bytes): void
+    private function domainLinkage(#[SensitiveParameter] JsonValue $root, #[SensitiveParameter] string $bytes): void
     {
+        (new JwkProfile($this))->guard($root);
         $data = json_decode($bytes, true);
-        if (\is_array($data) && $root->member('linked_dids')?->kind === JsonKind::Array
-            && $standard->validate($standard->provide($data), profile: $this->profile)->isValid()) {
+        if (!\is_array($data) || $root->member('linked_dids')?->kind !== JsonKind::Array) {
+            $this->invalid($root);
             return;
         }
 
-        $this->invalid($root);
+        // Structure only: the caller evaluates validity periods with its own clock.
+        try {
+            DidConfiguration::structure(new Fields($data, $this->reference), $this->profile);
+        } catch (InvalidDocument) {
+            $this->invalid($root);
+        }
     }
 
     /** @return ParseResult<JsonValue|null> */

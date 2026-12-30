@@ -106,6 +106,76 @@ final class DidConfigurationTest extends TestCase
         $standard->publicationPath($document, 'https://example.com:8443');
     }
 
+    public function testExpiredCredentialKeepsOtherResourcesAvailable(): void
+    {
+        $standard = Standard::DidConfiguration;
+        $expiry = new DateTimeImmutable('2030-01-01T00:00:00Z');
+        $expired = ['expirationDate' => '2030-01-01T00:00:00Z'] + self::VC;
+        $current = self::VC + ['proof' => self::PROOF];
+        $gpc = Standard::Gpc->provide(['gpc' => true, 'lastUpdate' => '2026-12-03']);
+        $request = new EndpointContext(self::ORIGIN, 'GET', $standard->path());
+        foreach ([$expired + ['proof' => self::PROOF], self::jwt(self::HEADER, ['vc' => $expired] + self::CLAIMS)] as $entry) {
+            $document = $standard->provide(['@context' => self::CONTEXT, 'linked_dids' => [$current, $entry]]);
+            foreach (ValidationProfile::cases() as $profile) {
+                self::assertTrue($standard->validate($document, $expiry->modify('-1 second'), $profile)->isValid());
+                self::assertSame('expired', $standard->validate($document, $expiry, $profile)->issues[0]->code);
+
+                // Per-request runtimes rebuild every endpoint after expiry.
+                $resolver = new EndpointResolver([self::ORIGIN => [
+                    Endpoint::discovery($document, self::ORIGIN, $profile, $expiry),
+                    Endpoint::discovery($gpc, self::ORIGIN, $profile, $expiry),
+                ]]);
+                $result = $resolver->resolve($request, $expiry);
+                self::assertSame([503, ''], [$result?->statusCode, $result?->body]);
+                $other = new EndpointContext(self::ORIGIN, 'GET', Standard::Gpc->path());
+                self::assertSame(200, $resolver->resolve($other, $expiry)?->statusCode);
+            }
+        }
+    }
+
+    public function testExpiryDoesNotHideOtherDefects(): void
+    {
+        $standard = Standard::DidConfiguration;
+        $now = new DateTimeImmutable('2030-01-01T00:00:00Z');
+        $valid = self::VC + ['proof' => self::PROOF];
+        $expired = ['expirationDate' => '2029-01-01T00:00:00Z'] + $valid;
+        $future = ['issuanceDate' => '2031-01-01T00:00:00Z'] + $valid;
+        foreach ([
+            'invalid_subject' => [$expired, ['issuer' => 'did:example:bob'] + $valid],
+            'invalid_validity' => [$future],
+            'unknown_field' => [$expired, ['id' => 'forbidden'] + $valid],
+        ] as $code => $entries) {
+            $document = $standard->provide(['@context' => self::CONTEXT, 'linked_dids' => $entries]);
+            self::assertSame($code, $standard->validate($document, $now)->issues[0]->code);
+            try {
+                Endpoint::discovery($document, self::ORIGIN, now: $now);
+                self::fail('Accepted a defective document.');
+            } catch (InvalidDocument $error) {
+                self::assertSame($code, $error->issue->code);
+            }
+        }
+    }
+
+    public function testReaderIgnoresValidityPeriods(): void
+    {
+        $valid = self::VC + ['proof' => self::PROOF];
+        $past = ['expirationDate' => '2025-06-01T00:00:00Z'] + $valid;
+        $future = ['issuanceDate' => '2098-01-01T00:00:00Z'] + $valid;
+        $reversed = ['issuanceDate' => '2099-01-01T00:00:00Z'] + $valid;
+        $parser = new JsonDocumentParser(Standard::DidConfiguration);
+        foreach ([null, new DateTimeImmutable('2025-03-01'), new DateTimeImmutable('2100-01-01')] as $evaluatedAt) {
+            $context = new ParseContext($evaluatedAt);
+            foreach ([[$past], [$future], [$valid, $past, $future]] as $entries) {
+                $bytes = json_encode(['@context' => self::CONTEXT, 'linked_dids' => $entries], \JSON_THROW_ON_ERROR);
+                self::assertSame(ParseOutcome::Parsed, $parser->parse($bytes, $context)->outcome);
+            }
+            foreach ([$reversed, ['proof' => ['privateKeyJwk' => ['d' => 'x']] + self::PROOF] + self::VC] as $entry) {
+                $bytes = json_encode(['@context' => self::CONTEXT, 'linked_dids' => [$entry]], \JSON_THROW_ON_ERROR);
+                self::assertSame(ParseOutcome::Invalid, $parser->parse($bytes, $context)->outcome);
+            }
+        }
+    }
+
     public function testLocalOriginsAndInvalidEntries(): void
     {
         $standard = Standard::DidConfiguration;

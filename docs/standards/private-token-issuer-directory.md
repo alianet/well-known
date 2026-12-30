@@ -43,4 +43,5 @@ cannot verify that the material is a public key — the issuer alone is responsi
 genuine public keys. A private key supplied for an unknown type would be served as given.** Code
 points the IANA Privacy Pass Token Type registry marks RESERVED (`0x0000`, `0x02AA`, `0x1132`, …)
 are rejected, as they must never be published. It limits the directory to 256 KiB. It does not
-validate curve membership, key ownership or issuance behavior.
+validate curve membership, key ownership or issuance behavior. The [Wire API](../wire.md)
+supplies header rules for this document but no reader.

@@ -184,7 +184,7 @@ a trusted key. [RFC 9116 §§3–5](https://www.rfc-editor.org/rfc/rfc9116.html#
 
 ## Wire consumption
 
-The unreleased [TextParser](../wire.md#text-files) reads unsigned or
+The [TextParser](../wire.md#text-files) reads unsigned or
 OpenPGP-framed files, preserves ordered contacts and extensions, and checks
 syntax without verifying signatures, freshness or canonical retrieval identity.
 It has a broader URI syntax profile than the publication subset above.
